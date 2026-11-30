@@ -28,6 +28,7 @@ import disableTools from './disableTools';
 import displayErrorMessage from './displayErrorMessage';
 import downloadPdf from './downloadPdf';
 import applyDeprecatedCoreAliases from 'helpers/applyDeprecatedCoreAliases';
+import createInstanceCore from 'helpers/createInstanceCore';
 import enableAllElements from './enableAllElements';
 import enableElement from './enableElement';
 import enableElements from './enableElements';
@@ -645,13 +646,11 @@ export default (store, instanceDocViewerKey, instanceI18n, instanceRootNode) => 
   const instanceId = store.getState().viewer.instanceId;
   const documentViewer = core.getDocumentViewer(documentViewerKey, instanceId);
 
-  const instanceCore = {
-    ...objForWebViewerCore,
-    ...window.Core,
+  const instanceCore = createInstanceCore(objForWebViewerCore, window.Core, {
     documentViewer,
     annotationManager: documentViewer.getAnnotationManager(),
     getDocumentViewers: () => core.getDocumentViewers(instanceId),
-  };
+  });
 
   // Defined after the spread above so that the deprecation warnings only fire when a user reads the alias.
   applyDeprecatedCoreAliases(instanceCore);
