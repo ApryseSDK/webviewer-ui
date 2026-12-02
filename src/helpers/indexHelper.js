@@ -149,7 +149,7 @@ export function setupSpamToggleHelpers() {
   };
 }
 
-function createFullAPIReady(state) {
+export function createFullAPIReady(state) {
   if (!state.advanced.fullAPI && !state.viewer.isAccessibleMode) {
     return Promise.resolve();
   }
@@ -160,7 +160,7 @@ function createFullAPIReady(state) {
     ? `${window.webViewerPath}core/pdf/PDFNet.js`
     : '../core/pdf/PDFNet.js';
 
-  if (state.viewer.isAccessibleMode) {
+  if (state.viewer.isAccessibleMode && !state.advanced.fullAPI) {
     console.warn('FullAPI is required for accessibleMode. It has been automatically enabled to ensure accesible reading order mode will work.');
   }
 

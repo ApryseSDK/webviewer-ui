@@ -6,6 +6,7 @@ import getRootNode, { resetRootNode, setRootNode } from 'helpers/getRootNode';
 import loadScript from 'helpers/loadScript';
 import {
   buildInstanceCleanup,
+  createFullAPIReady,
   createInstanceStoreAndPersistor,
   createInstanceI18n,
   destroyUIInstance,
@@ -127,6 +128,32 @@ describe('setupCorePathsAndLoadLeanScript', () => {
     await setupCorePathsAndLoadLeanScript();
 
     expect(loadScript).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('createFullAPIReady', () => {
+  const accessibleWarning = expect.stringContaining('FullAPI is required for accessibleMode');
+  let warnSpy;
+
+  beforeEach(() => {
+    window.Core = { ...window.Core, enableFullPDF: jest.fn() };
+    warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    warnSpy.mockRestore();
+  });
+
+  it('should not warn about accessibleMode when fullAPI is already enabled', async () => {
+    await createFullAPIReady({ advanced: { fullAPI: true }, viewer: { isAccessibleMode: true } });
+
+    expect(warnSpy).not.toHaveBeenCalledWith(accessibleWarning);
+  });
+
+  it('should warn about accessibleMode when fullAPI is not enabled', async () => {
+    await createFullAPIReady({ advanced: { fullAPI: false }, viewer: { isAccessibleMode: true } });
+
+    expect(warnSpy).toHaveBeenCalledWith(accessibleWarning);
   });
 });
 
