@@ -16,7 +16,7 @@ import getRootNode, { getInstanceNode } from 'helpers/getRootNode';
 
 import './PageReplacementModal.scss';
 
-const isValidUrlRegex = new RegExp(/^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/, 'm');
+const isValidUrlRegex = new RegExp(/^(?:http(s)?:\/\/)?[\w-]+(?:\.[\w-]+)+(?::\d+)?(?:[/?#][^\s]*)?$/, 'm');
 const options = { loadAsPDF: true };
 
 const PageReplacementModal = ({
