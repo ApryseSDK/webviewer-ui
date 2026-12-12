@@ -11,6 +11,11 @@
   .modal-container {
     @include mobile {
       overflow: visible;
+
+      @media (max-height: 900px) {
+        max-height: 100%;
+        overflow-y: auto;
+      }
     }
   }
 

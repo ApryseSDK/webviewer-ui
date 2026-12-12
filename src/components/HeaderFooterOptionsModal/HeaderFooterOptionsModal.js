@@ -69,8 +69,12 @@ const HeaderFooterOptionsModal = () => {
     ]);
   };
 
-  useEffect(async () => {
-    if (isOpen) {
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+    // Effects must not return a Promise: React 18+ calls any non-undefined return value as the cleanup.
+    const loadHeaderFooterOptions = async () => {
       const pageNumber = HeaderFooterModalState.getPageNumber();
       const { headerDistanceToTop, footerDistanceToBottom } = await core.getOfficeEditor().getHeaderFooterMargins(pageNumber, currentUnit);
       setHeaderToTop(headerDistanceToTop);
@@ -85,10 +89,11 @@ const HeaderFooterOptionsModal = () => {
 
       const maxMargins = await core.getOfficeEditor().getMaxHeaderFooterDistance(pageNumber, LAYOUT_UNITS.PHYSICAL_POINT);
       setMaxMarginInPoints(maxMargins);
-    }
+    };
+    loadHeaderFooterOptions().catch((error) => console.error('Failed to load header/footer options: ', error));
   }, [isOpen]);
 
-  useEffect(async () => {
+  useEffect(() => {
     if (currentUnit === initialUnit) {
       return;
     }

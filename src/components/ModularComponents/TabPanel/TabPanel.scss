@@ -62,7 +62,7 @@
       }
 
       &:hover {
-        border: 1px solid var(--blue-6);
+        border: 1px solid var(--tab-panel-hover-border);
         background: var(--faded-component-background);
         z-index: 1;
         box-shadow: none;
@@ -71,7 +71,7 @@
       // Button.scss clears the hover box-shadow and background on mobile; this is more specific so the tab border stays visible
       @include mobile {
         &:hover:not(:disabled):not(.disabled):not(.active) {
-          border: 1px solid var(--blue-6);
+          border: 1px solid var(--tab-panel-hover-border);
           background: var(--faded-component-background);
           box-shadow: none;
         }

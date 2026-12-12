@@ -100,7 +100,17 @@ module.exports = {
       }
     ],
     'no-case-declarations': 'off',
-    'no-restricted-syntax': 'off',
+    'no-restricted-syntax': [
+      'error',
+      {
+        'selector': 'Literal[value=/var\\(--(blue|gray|grey|yellow|red|green|orange|purple)(-\\d+)?[,)]/]',
+        'message': 'Do not use raw palette variables (--blue-N, --gray-N, ...). Use a semantic CSS variable defined in the theme files.'
+      },
+      {
+        'selector': 'TemplateElement[value.raw=/var\\(--(blue|gray|grey|yellow|red|green|orange|purple)(-\\d+)?[,)]/]',
+        'message': 'Do not use raw palette variables (--blue-N, --gray-N, ...). Use a semantic CSS variable defined in the theme files.'
+      }
+    ],
     'no-new': 'off',
     'symbol-description': 'off',
     'comma-dangle': 'off',
@@ -191,6 +201,7 @@ module.exports = {
       }]
     }],
     'custom/no-hex-colors': 'error',
+    'custom/no-invalid-effect-return': 'error',
     'custom/use-core-hook-in-components': 'error',
     'no-restricted-imports': ['error', {
       'paths': [{

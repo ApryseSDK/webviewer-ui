@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Ändra storlek på panelen",
+    "resizeNamedPanel": "Ändra storlek på panelen {{panelName}}",
+    "resizeNamedPanelValue": "Panelen {{panelName}}, {{width}} pixlar",
+    "resizePanelValue": "{{width}} pixlar",
     "type": {
       "caret": "Markör",
       "custom": "Anpassad",
@@ -1154,7 +1158,7 @@
     "valid": "giltig",
     "invalid": "ogiltig",
     "unknown": "okänd",
-    "title": "{{typ}} egenskaper",
+    "title": "{{type}} egenskaper",
     "header": {
       "documentIntegrity": "Dokumentintegritet",
       "identitiesTrust": "Identiteter och tillit",
@@ -1198,7 +1202,7 @@
     "Signature": "Signatur",
     "by": "förbi",
     "on": "på",
-    "disallowedChange": "Ej tillåten ändring: {{typ}}, objnum: {{objnum}}",
+    "disallowedChange": "Ej tillåten ändring: {{type}}, objnum: {{objnum}}",
     "unsignedSignatureField": "Osignerat signaturfält: {{fieldName}}",
     "signatureProperties": "Signaturegenskaper",
     "trustVerification": {
@@ -1574,6 +1578,11 @@
     "wrap": "Sjal",
     "overflow": "Svämma över",
     "clip": "Klämma",
+    "sort": "Sortera",
+    "sortAscending": "Sortera stigande",
+    "sortDescending": "Sortera fallande",
+    "sortByColumnAscending": "Sortera efter kolumn {{column}} (stigande)",
+    "sortByColumnDescending": "Sortera efter kolumn {{column}} (fallande)",
     "fontSize": {
       "dropdownLabel": "Fontstorlek"
     },

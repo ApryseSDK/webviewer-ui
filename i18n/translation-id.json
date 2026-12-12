@@ -309,8 +309,8 @@
     "passwordRequired": "Kata sandi diperlukan",
     "enterPasswordPlaceholder": "Masukkan kata kunci",
     "preparingToPrint": "Bersiap untuk mencetak...",
-    "annotationReplyCount": "{{hitung}} Balas",
-    "annotationReplyCount_plural": "{{hitung}} Balasan",
+    "annotationReplyCount": "{{count}} Balas",
+    "annotationReplyCount_plural": "{{count}} Balasan",
     "printTotalPageCount": "Total: {{count}} halaman",
     "printTotalPageCount_plural": "Total: {{count}} halaman",
     "processing": "Pengolahan...",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Ubah ukuran panel",
+    "resizeNamedPanel": "Ubah ukuran panel {{panelName}}",
+    "resizeNamedPanelValue": "Panel {{panelName}}, {{width}} piksel",
+    "resizePanelValue": "{{width}} piksel",
     "type": {
       "caret": "kekurangan",
       "custom": "Kebiasaan",
@@ -1574,6 +1578,11 @@
     "wrap": "Membungkus",
     "overflow": "Meluap",
     "clip": "Klip",
+    "sort": "Urutkan",
+    "sortAscending": "Urutkan menaik",
+    "sortDescending": "Urutkan menurun",
+    "sortByColumnAscending": "Urutkan menurut kolom {{column}} (menaik)",
+    "sortByColumnDescending": "Urutkan menurut kolom {{column}} (menurun)",
     "fontSize": {
       "dropdownLabel": "Ukuran Font"
     },

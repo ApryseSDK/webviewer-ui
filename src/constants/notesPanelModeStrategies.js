@@ -8,6 +8,7 @@ import {
   SPREADSHEET_EDITOR_SORT_STRATEGIES,
 } from 'constants/sortStrategies';
 import core from 'core';
+import { postOfficeEditorCommentReply } from 'helpers/officeEditorCommentHelper';
 
 /**
  * Enum of NotesPanel modes used to resolve a mode strategy.
@@ -44,6 +45,17 @@ const baseModeStrategy = {
   // Sort strategy keys offered by the header sort dropdown.
   getSortStrategyKeys: ({ isAnnotationNumberingEnabled } = {}) =>
     isAnnotationNumberingEnabled ? BASE_SORT_STRATEGIES_WITH_NUMBER : BASE_SORT_STRATEGIES,
+  // Whether an editor's current mode prevents replying to this annotation.
+  isReplyViewOnly: () => false,
+  // Whether the local autosave workflow applies to this reply.
+  supportsReplyAutosave: () => true,
+  // Whether submitting a reply should temporarily suppress autosave.
+  shouldLockReplyAutosave: () => true,
+  // Dispatches replies to editor-managed comment APIs or to the default reply path.
+  postReply: async ({ postDefaultReply } = {}) => {
+    await postDefaultReply();
+    return true;
+  },
 };
 
 // "default" (PDF/viewer) mode only overrides where it diverges from the base.
@@ -54,6 +66,23 @@ const defaultModeStrategy = {
 // "officeEditor" mode overrides only the methods it actually cares about.
 const officeEditorModeStrategy = {
   ...baseModeStrategy,
+  isReplyViewOnly: ({ isOfficeEditorCommentAnnotation, officeEditorEditMode } = {}) =>
+    isOfficeEditorCommentAnnotation && (
+      officeEditorEditMode === OfficeEditorEditMode.VIEW_ONLY || officeEditorEditMode === OfficeEditorEditMode.PREVIEW
+    ),
+  supportsReplyAutosave: ({ isOfficeEditorCommentAnnotation } = {}) => !isOfficeEditorCommentAnnotation,
+  shouldLockReplyAutosave: ({ isOfficeEditorCommentAnnotation } = {}) => !isOfficeEditorCommentAnnotation,
+  postReply: async ({ isOfficeEditorCommentAnnotation, annotation, text, core: replyCore, onEditorReplyPosted, postDefaultReply } = {}) => {
+    if (!isOfficeEditorCommentAnnotation) {
+      await postDefaultReply();
+      return true;
+    }
+    const didPost = await postOfficeEditorCommentReply({ annotation, text, core: replyCore });
+    if (didPost) {
+      onEditorReplyPosted?.();
+    }
+    return didPost;
+  },
   showReviewFooter: ({ isMultiSelectMode, dataElement, notesCount } = {}) =>
     !isMultiSelectMode
     && dataElement === DataElements.OFFICE_EDITOR_REVIEW_PANEL
@@ -80,6 +109,25 @@ const officeEditorModeStrategy = {
 // "spreadsheet" mode overrides its own footer and view-only behavior.
 const spreadsheetEditorModeStrategy = {
   ...baseModeStrategy,
+  isReplyViewOnly: ({ isSpreadsheetEditorCommentAnnotation, spreadsheetEditorEditMode } = {}) =>
+    isSpreadsheetEditorCommentAnnotation && spreadsheetEditorEditMode === SpreadsheetEditorEditMode.VIEW_ONLY,
+  postReply: async ({ isSpreadsheetEditorCommentAnnotation, annotation, text, core: replyCore, documentViewerKey, onEditorReplyPosted, postDefaultReply } = {}) => {
+    if (!isSpreadsheetEditorCommentAnnotation) {
+      await postDefaultReply();
+      return true;
+    }
+    const commentManager = replyCore
+      ?.getDocumentViewer?.(documentViewerKey)
+      ?.getSpreadsheetEditorManager?.()
+      ?.getCommentManager?.();
+    if (typeof commentManager?.addReply !== 'function') {
+      console.warn('Spreadsheet comment manager is unavailable; failed to post reply');
+      return false;
+    }
+    await commentManager.addReply(annotation.Id, text);
+    onEditorReplyPosted?.();
+    return true;
+  },
   showCommentFooter: ({ isMultiSelectMode, dataElement, spreadsheetEditorEditMode } = {}) =>
     !isMultiSelectMode
     && spreadsheetEditorEditMode !== SpreadsheetEditorEditMode.VIEW_ONLY

@@ -325,7 +325,7 @@
     "searchSuggestionsPlaceholder": "Поисковые предложения",
     "signHere": "Распишетесь здесь",
     "insertTextHere": "Вставьте текст здесь",
-    "imageSignatureAcceptedFileTypes": "Только {{acceptFileTypes}} принимаются",
+    "imageSignatureAcceptedFileTypes": "Только {{acceptedFileTypes}} принимаются",
     "signatureRequired": "Для продолжения необходимы подпись и инициалы.",
     "enterMeasurement": "Введите измерение между двумя точками",
     "errorEnterMeasurement": "Введенное вами число недействительно, вы можете ввести такие значения, как 7,5 или 7 1/2.",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Изменить размер панели",
+    "resizeNamedPanel": "Изменить размер панели «{{panelName}}»",
+    "resizeNamedPanelValue": "Панель «{{panelName}}», {{width}} пикселей",
+    "resizePanelValue": "{{width}} пикселей",
     "type": {
       "caret": "не хватает",
       "custom": "Обычай",
@@ -1574,6 +1578,11 @@
     "wrap": "Сворачивать",
     "overflow": "Переполнение",
     "clip": "Клип",
+    "sort": "Сортировать",
+    "sortAscending": "Сортировать по возрастанию",
+    "sortDescending": "Сортировать по убыванию",
+    "sortByColumnAscending": "Сортировать по столбцу {{column}} (по возрастанию)",
+    "sortByColumnDescending": "Сортировать по столбцу {{column}} (по убыванию)",
     "fontSize": {
       "dropdownLabel": "Размер шрифта"
     },

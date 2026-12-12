@@ -6,22 +6,23 @@ import englishTranslation from '../i18n/translation-en.json';
 import frenchTranslation from '../i18n/translation-fr.json';
 import urduTranslation from '../i18n/translation-ur.json';
 import simplifiedChineseTranslation from '../i18n/translation-zh_cn.json';
+import flattenTranslations from '../src/helpers/flattenTranslations';
 
 const resources = {
   bn: {
-    translation: bengaliTranslation,
+    translation: flattenTranslations(bengaliTranslation),
   },
   en: {
-    translation: englishTranslation,
+    translation: flattenTranslations(englishTranslation),
   },
   fr: {
-    translation: frenchTranslation,
+    translation: flattenTranslations(frenchTranslation),
   },
   ur: {
-    translation: urduTranslation,
+    translation: flattenTranslations(urduTranslation),
   },
   zh_cn: {
-    translation: simplifiedChineseTranslation,
+    translation: flattenTranslations(simplifiedChineseTranslation),
   },
 };
 const languages = Object.keys(resources);

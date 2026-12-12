@@ -130,3 +130,53 @@ describe('Multi-viewer zoom', () => {
     expect(screen.getByRole('textbox').value).toBe('200');
   });
 });
+
+describe('Typed zoom values', () => {
+  const renderContainer = (documentType) => {
+    jest.spyOn(core, 'getDocument').mockReturnValue({ getType: () => documentType });
+    jest.spyOn(core, 'getZoom').mockReturnValue(1);
+    jest.spyOn(core, 'addEventListener').mockImplementation(() => {});
+    jest.spyOn(core, 'removeEventListener').mockImplementation(() => {});
+    const Wrapped = withProviders(ZoomControlsContainer, {
+      viewer: {
+        isMultiViewerMode: false,
+        activeDocumentViewerKey: 1,
+        flyoutMap: {},
+        openElements: {},
+        customElementSizes: {},
+      },
+    });
+    render(<Wrapped />);
+  };
+
+  const submitZoomValue = (value) => {
+    const input = screen.getByRole('textbox');
+    userEvent.clear(input);
+    userEvent.type(input, value);
+    fireEvent.keyDown(input, { key: 'Enter', code: 'Enter' });
+  };
+
+  beforeEach(() => {
+    zoomHelpers.zoomTo.mockClear();
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  it('should zoom to 10% when a lower value is entered in Office Editor', () => {
+    renderContainer('officeEditor');
+
+    submitZoomValue('5');
+
+    expect(zoomHelpers.zoomTo).toHaveBeenCalledWith(0.1);
+  });
+
+  it('should zoom to the entered value outside Office Editor', () => {
+    renderContainer('pdf');
+
+    submitZoomValue('2');
+
+    expect(zoomHelpers.zoomTo).toHaveBeenCalledWith(0.02);
+  });
+});

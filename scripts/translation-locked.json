@@ -1,0 +1,104 @@
+{
+  "ar": [
+    "option.toolbarGroup.toolbarGroup-Redact",
+    "warning.redaction.applyTile",
+    "redactionPanel.redactionItems",
+    "redactionPanel.redactionItem.regionRedaction",
+    "stylePanel.headings.redactionFill",
+    "redactionPanel.redactAllMarked",
+    "redactionPanel.redactionCounter",
+    "accessibility.landmarks.topHeader",
+    "accessibility.landmarks.leftHeader",
+    "accessibility.landmarks.rightHeader",
+    "accessibility.landmarks.bottomHeader",
+    "option.settings.annotations",
+    "stylePanel.headings.annotation",
+    "option.slider.thickness",
+    "action.modal",
+    "message.renderErrors.componentType.modal",
+    "option.settings.theme",
+    "formField.formFieldPopup.indicatorPlaceHolders.CheckBoxFormField"
+  ],
+  "zh_cn": [
+    "option.pageTransition.reader",
+    "option.annotationColor.StrokeColor",
+    "option.slider.thickness"
+  ],
+  "nl": [
+    "warning.extractPage.confirmBtn",
+    "component.pageControls",
+    "digitalSignatureModal.valid",
+    "option.slider.thickness",
+    "action.isOpen",
+    "formField.formFieldPopup.multiSelect",
+    "formField.types.combobox"
+  ],
+  "ja": [
+    "option.toolbarGroup.toolbarGroup-Redact",
+    "option.slider.thickness",
+    "option.annotationColor.StrokeColor",
+    "component.toolsHeader",
+    "component.toolsButton",
+    "stylePanel.headings.tool",
+    "action.post",
+    "spreadsheetEditor.borderLabel",
+    "spreadsheetEditor.borders",
+    "stylePanel.borderStyle.dropdownLabel",
+    "formulas.PIESPLINES.parameters.border.name"
+  ],
+  "de": [
+    "option.slider.thickness",
+    "option.annotationColor.StrokeColor",
+    "option.state.open",
+    "option.state.resolved",
+    "option.state.accepted",
+    "option.state.rejected",
+    "rubberStamp.Completed",
+    "option.state.completed",
+    "option.state.cancelled",
+    "option.state.set",
+    "option.state.setBy",
+    "option.state.none",
+    "option.state.marked",
+    "option.state.unmarked"
+  ],
+  "ms": [
+    "tool.pan"
+  ],
+  "fr": [
+    "action.rotateClockwise",
+    "option.thumbnailPanel.rotateClockwise",
+    "action.rotateCounterClockwise",
+    "option.thumbnailPanel.rotateCounterClockwise",
+    "action.draw",
+    "action.type",
+    "option.filterAnnotModal.type",
+    "action.upload",
+    "action.redo",
+    "annotation.eraser"
+  ],
+  "hu": [
+    "option.searchPanel.wholeWordOnly"
+  ],
+  "pl": [
+    "action.currentPageIs",
+    "action.zoomChanged",
+    "action.draw",
+    "action.cancel",
+    "formField.formFieldPopup.cancel",
+    "action.close",
+    "component.noteGroupSection.close",
+    "saveModal.close",
+    "action.delete",
+    "option.thumbnailPanel.delete",
+    "action.add",
+    "action.apply",
+    "formField.formFieldPopup.apply",
+    "action.calibrate",
+    "option.measurement.scaleModal.calibrate",
+    "action.confirm",
+    "option.searchPanel.confirm",
+    "action.clear",
+    "action.redo"
+  ]
+}

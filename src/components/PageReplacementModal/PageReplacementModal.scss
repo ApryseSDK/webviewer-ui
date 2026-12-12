@@ -142,7 +142,7 @@
         padding: 16px 0px 16px 16px;
         border-radius: 4px;
         overflow: auto;
-        background-color: var(--gray-2);
+        background-color: var(--page-replacement-panel-background);
         display: flex;
         flex-wrap: wrap;
         gap: 16px;
@@ -185,7 +185,7 @@
 
       &:hover {
         @extend %icon-button-hover;
-        background: var(--gray-1);
+        background: var(--page-replacement-file-list-background);
       }
     }
 

@@ -172,7 +172,8 @@ const SignatureListPanel = ({ panelSize, dataElement = DataElements.SIGNATURE_LI
         currentlySelectedSignature={selectedSignatureIndex}
         isDeleteDisabled={isSignatureDeleteButtonDisabled}
         signatureMode={signatureMode}
-        panelSize={panelSize} />
+        panelSize={panelSize}
+        isFlyout={isFlyout} />
     </DataElementWrapper>
   );
 };

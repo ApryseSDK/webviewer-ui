@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "שינוי גודל הפאנל",
+    "resizeNamedPanel": "שינוי גודל הפאנל {{panelName}}",
+    "resizeNamedPanelValue": "פאנל {{panelName}}, {{width}} פיקסלים",
+    "resizePanelValue": "{{width}} פיקסלים",
     "type": {
       "caret": "קארט",
       "custom": "מותאם אישית",
@@ -1574,6 +1578,11 @@
     "wrap": "עֲטוֹף",
     "overflow": "גְלִישָׁה",
     "clip": "ְקַצֵץ",
+    "sort": "מיין",
+    "sortAscending": "מיין בסדר עולה",
+    "sortDescending": "מיין בסדר יורד",
+    "sortByColumnAscending": "מיין לפי עמודה {{column}} (עולה)",
+    "sortByColumnDescending": "מיין לפי עמודה {{column}} (יורד)",
     "fontSize": {
       "dropdownLabel": "גודל גופן"
     },

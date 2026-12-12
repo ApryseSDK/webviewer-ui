@@ -2,6 +2,7 @@ import i18next from 'i18next';
 import HttpApi from 'i18next-http-backend';
 import languageRules from '../constants/languageRules';
 import getAvailableLanguages from '../apis/getAvailableLanguages';
+import flattenTranslations from './flattenTranslations';
 
 // https://github.com/isaachinman/next-i18next/issues/562
 i18next.languages = getAvailableLanguages();
@@ -82,6 +83,7 @@ export default (state, i18n, documentViewer) => {
     backend: {
       loadPath: i18nURL,
       request: requestWithXmlHttpRequest,
+      parse: (data) => flattenTranslations(JSON.parse(data)),
     },
   };
 

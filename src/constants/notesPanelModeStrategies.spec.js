@@ -20,6 +20,20 @@ describe('notesPanelModeStrategies', () => {
       expect(strategy.showReviewFooter({})).toBe(false);
       expect(strategy.showCommentFooter({})).toBe(false);
     });
+
+    it('should support local reply autosave and lock autosave during submit', () => {
+      expect(strategy.supportsReplyAutosave()).toBe(true);
+      expect(strategy.shouldLockReplyAutosave()).toBe(true);
+    });
+
+    it('should allow reply submission unless general permissions block it', async () => {
+      const postDefaultReply = jest.fn();
+      const didPost = await strategy.postReply({ postDefaultReply });
+
+      expect(didPost).toBe(true);
+      expect(postDefaultReply).toHaveBeenCalledTimes(1);
+      expect(strategy.isReplyViewOnly()).toBe(false);
+    });
   });
 
   describe('office editor mode', () => {
@@ -27,6 +41,68 @@ describe('notesPanelModeStrategies', () => {
 
     afterEach(() => {
       jest.restoreAllMocks();
+    });
+
+    it('should route ordinary annotations through the default reply path', async () => {
+      const postDefaultReply = jest.fn();
+      const onEditorReplyPosted = jest.fn();
+
+      const didPost = await strategy.postReply({
+        isOfficeEditorCommentAnnotation: false,
+        postDefaultReply,
+        onEditorReplyPosted,
+      });
+
+      expect(didPost).toBe(true);
+      expect(postDefaultReply).toHaveBeenCalledTimes(1);
+      expect(onEditorReplyPosted).not.toHaveBeenCalled();
+    });
+
+    it('should post Office replies and clean up drafts only after success', async () => {
+      const addCommentReply = jest.fn().mockResolvedValue(undefined);
+      const onEditorReplyPosted = jest.fn();
+      const replyCore = {
+        getOfficeEditor: () => ({ getCommentManager: () => ({ addCommentReply }) }),
+      };
+
+      const didPost = await strategy.postReply({
+        isOfficeEditorCommentAnnotation: true,
+        annotation: { getCustomData: () => '42' },
+        text: 'Reply',
+        core: replyCore,
+        onEditorReplyPosted,
+      });
+
+      expect(didPost).toBe(true);
+      expect(addCommentReply).toHaveBeenCalledWith(42, 'Reply');
+      expect(onEditorReplyPosted).toHaveBeenCalledTimes(1);
+
+      addCommentReply.mockRejectedValueOnce(new Error('posting failed'));
+      jest.spyOn(console, 'warn').mockImplementation(() => {});
+      await expect(strategy.postReply({
+        isOfficeEditorCommentAnnotation: true,
+        annotation: { getCustomData: () => '42' },
+        text: 'Reply',
+        core: replyCore,
+        onEditorReplyPosted,
+      })).resolves.toBe(false);
+      expect(onEditorReplyPosted).toHaveBeenCalledTimes(1);
+    });
+
+    it('should support local autosave for ordinary annotations but not Office comments', () => {
+      expect(strategy.supportsReplyAutosave({ isOfficeEditorCommentAnnotation: false })).toBe(true);
+      expect(strategy.supportsReplyAutosave({ isOfficeEditorCommentAnnotation: true })).toBe(false);
+    });
+
+    it('should skip the autosave submit lock only for Office comment replies', () => {
+      expect(strategy.shouldLockReplyAutosave({ isOfficeEditorCommentAnnotation: true })).toBe(false);
+      expect(strategy.shouldLockReplyAutosave({ isOfficeEditorCommentAnnotation: false })).toBe(true);
+    });
+
+    it('should use Office reply policy only for Office comments', () => {
+      expect(strategy.isReplyViewOnly({ isOfficeEditorCommentAnnotation: true, officeEditorEditMode: OfficeEditorEditMode.VIEW_ONLY })).toBe(true);
+      expect(strategy.isReplyViewOnly({ isOfficeEditorCommentAnnotation: true, officeEditorEditMode: OfficeEditorEditMode.PREVIEW })).toBe(true);
+      expect(strategy.isReplyViewOnly({ isOfficeEditorCommentAnnotation: false, officeEditorEditMode: OfficeEditorEditMode.VIEW_ONLY })).toBe(false);
     });
 
     describe('showReviewFooter', () => {
@@ -136,12 +212,88 @@ describe('notesPanelModeStrategies', () => {
   describe('spreadsheet mode', () => {
     const strategy = strategies[NotesPanelMode.SPREADSHEET];
 
+    it('should support local reply autosave by default', () => {
+      expect(strategy.supportsReplyAutosave()).toBe(true);
+    });
+
+    it('should lock autosave during explicit reply submission', () => {
+      expect(strategy.shouldLockReplyAutosave()).toBe(true);
+    });
+
     it('never shows the review footer', () => {
       expect(strategy.showReviewFooter({
         isMultiSelectMode: false,
         dataElement: DataElements.SPREADSHEET_EDITOR_COMMENT_PANEL,
         notesCount: 1,
       })).toBe(false);
+    });
+
+    it('should route ordinary annotations through the default reply path', async () => {
+      const postDefaultReply = jest.fn();
+      const didPost = await strategy.postReply({
+        isSpreadsheetEditorCommentAnnotation: false,
+        postDefaultReply,
+      });
+
+      expect(didPost).toBe(true);
+      expect(postDefaultReply).toHaveBeenCalledTimes(1);
+    });
+
+    it('should use Spreadsheet reply policy only for Spreadsheet comments', () => {
+      expect(strategy.isReplyViewOnly({ isSpreadsheetEditorCommentAnnotation: true, spreadsheetEditorEditMode: SpreadsheetEditorEditMode.VIEW_ONLY })).toBe(true);
+      expect(strategy.isReplyViewOnly({ isSpreadsheetEditorCommentAnnotation: false, spreadsheetEditorEditMode: SpreadsheetEditorEditMode.VIEW_ONLY })).toBe(false);
+    });
+
+    it('should route replies to the viewer-specific Spreadsheet comment manager', async () => {
+      const addReply = jest.fn().mockResolvedValue(undefined);
+      const replyCore = {
+        getDocumentViewer: jest.fn(() => ({
+          getSpreadsheetEditorManager: () => ({ getCommentManager: () => ({ addReply }) }),
+        })),
+      };
+      const annotation = { Id: 'comment-1' };
+      const onEditorReplyPosted = jest.fn();
+
+      const didPost = await strategy.postReply({
+        isSpreadsheetEditorCommentAnnotation: true,
+        annotation,
+        text: 'Reply',
+        core: replyCore,
+        documentViewerKey: 2,
+        onEditorReplyPosted,
+      });
+
+      expect(didPost).toBe(true);
+      expect(replyCore.getDocumentViewer).toHaveBeenCalledWith(2);
+      expect(addReply).toHaveBeenCalledWith('comment-1', 'Reply');
+      expect(onEditorReplyPosted).toHaveBeenCalledTimes(1);
+    });
+
+    it.each([
+      ['Core is unavailable', undefined],
+      ['the document viewer is unavailable', { getDocumentViewer: () => undefined }],
+      ['the Spreadsheet editor manager is unavailable', { getDocumentViewer: () => ({}) }],
+      ['the comment manager is unavailable', { getDocumentViewer: () => ({ getSpreadsheetEditorManager: () => ({}) }) }],
+      ['the comment manager cannot add replies', { getDocumentViewer: () => ({ getSpreadsheetEditorManager: () => ({ getCommentManager: () => ({}) }) }) }],
+    ])('should return false without falling back when %s', async (_description, replyCore) => {
+      const postDefaultReply = jest.fn();
+      const onEditorReplyPosted = jest.fn();
+      const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+      const didPost = await strategy.postReply({
+        isSpreadsheetEditorCommentAnnotation: true,
+        annotation: { Id: 'comment-1' },
+        text: 'Reply',
+        core: replyCore,
+        documentViewerKey: 2,
+        postDefaultReply,
+        onEditorReplyPosted,
+      });
+
+      expect(didPost).toBe(false);
+      expect(postDefaultReply).not.toHaveBeenCalled();
+      expect(onEditorReplyPosted).not.toHaveBeenCalled();
+      warn.mockRestore();
     });
 
     describe('showCommentFooter', () => {

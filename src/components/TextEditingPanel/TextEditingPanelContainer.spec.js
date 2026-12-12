@@ -6,439 +6,24 @@ import rootReducer from 'reducers/rootReducer';
 import useCore from 'hooks/useCore';
 import core from 'core';
 import * as getRootNodeModule from 'src/helpers/getRootNode';
-import handleSelectionChange from './TextEditingPanelHelpers/handleSelectionChange';
-import getFontInfo from './TextEditingPanelHelpers/getFontInfo';
-import updateContentEditingFonts from './TextEditingPanelHelpers/updateContentEditingFonts';
 import TextEditingPanelContainer from './TextEditingPanelContainer';
-import applyPropertyChange from './TextEditingPanelHelpers/applyPropertyChange';
+import TextEditingPanel from './TextEditingPanel';
+import selectors from 'selectors';
+import DataElements from 'constants/dataElement';
 
 jest.mock('core');
 jest.mock('hooks/useCore');
+jest.mock('./TextEditingPanel', () => ({ __esModule: true, default: jest.fn(() => null) }));
 
 // eslint-disable-next-line custom/no-hex-colors
 const testColorHex = '#FF0000';
-
-describe('applyPropertyChange', () => {
-  let instance;
-
-  beforeEach(() => {
-    instance = {
-      Core: {
-        ContentEdit: {
-          alignContents: jest.fn(),
-          setContentFont: jest.fn(),
-          setContentFontSize: jest.fn(),
-          setTextAttributes: jest.fn(),
-        },
-      },
-    };
-  });
-
-  it('should only use the paragraph command for a selected content box alignment', () => {
-    const selectedContentBox = {};
-
-    applyPropertyChange({ instance, selectedContentBox, property: 'TextAlign', value: 'Center' });
-
-    expect(instance.Core.ContentEdit.alignContents).toHaveBeenCalledWith(selectedContentBox, 'Center');
-    expect(instance.Core.ContentEdit.setTextAttributes).not.toHaveBeenCalled();
-  });
-
-  it('should retain the generic text attribute fallback without a selected content box', () => {
-    applyPropertyChange({ instance, selectedContentBox: null, property: 'TextAlign', value: 'Center' });
-
-    expect(instance.Core.ContentEdit.alignContents).not.toHaveBeenCalled();
-    expect(instance.Core.ContentEdit.setTextAttributes).toHaveBeenCalledWith({ textAlign: 'Center' });
-  });
-
-  it('should retain the generic text attribute update for font changes', () => {
-    const selectedContentBox = {};
-
-    applyPropertyChange({ instance, selectedContentBox, property: 'Font', value: 'Arial' });
-
-    expect(instance.Core.ContentEdit.setContentFont).toHaveBeenCalledWith(selectedContentBox, 'Arial');
-    expect(instance.Core.ContentEdit.setTextAttributes).toHaveBeenCalledWith({ fontName: 'Arial' });
-  });
-
-  it('should update the selected content box and generic text attributes for font size changes', () => {
-    const selectedContentBox = {};
-
-    applyPropertyChange({ instance, selectedContentBox, property: 'FontSize', value: '16' });
-
-    expect(instance.Core.ContentEdit.setContentFontSize).toHaveBeenCalledWith(selectedContentBox, '16');
-    expect(instance.Core.ContentEdit.setTextAttributes).toHaveBeenCalledWith({ fontSize: '16' });
-  });
-
-  it('should ignore unsupported properties', () => {
-    applyPropertyChange({ instance, selectedContentBox: {}, property: 'UnsupportedProperty', value: 'value' });
-
-    expect(instance.Core.ContentEdit.alignContents).not.toHaveBeenCalled();
-    expect(instance.Core.ContentEdit.setContentFont).not.toHaveBeenCalled();
-    expect(instance.Core.ContentEdit.setContentFontSize).not.toHaveBeenCalled();
-    expect(instance.Core.ContentEdit.setTextAttributes).not.toHaveBeenCalled();
-  });
-});
-
-describe('handleSelectionChange', () => {
-  let mockContentEditorRef;
-  let mockInstance;
-  let mockSetSelectionMode;
-  let mockSetFonts;
-  let mockSetTextEditProperties;
-  let mockSetFormat;
-  let mockHandleColorChange;
-
-  beforeEach(() => {
-    mockSetSelectionMode = jest.fn();
-    mockSetFonts = jest.fn();
-    mockSetTextEditProperties = jest.fn();
-    mockSetFormat = jest.fn();
-    mockHandleColorChange = jest.fn();
-
-    mockContentEditorRef = {
-      current: {
-        getTextAttributes: jest.fn().mockResolvedValue({
-          fontColor: testColorHex,
-          fontSize: 12,
-          fontName: 'Arial',
-          textAlign: 'left',
-          bold: false,
-          italic: false,
-          underline: false,
-        }),
-        getCachedTextAttributes: jest.fn().mockReturnValue(null),
-      },
-    };
-
-    mockInstance = {
-      Core: {
-        Annotations: {
-          Color: jest.fn((color) => ({ toHexString: () => color })),
-        },
-        ContentEdit: {
-          Types: {
-            TEXT: 'text',
-            OBJECT: 'object',
-          },
-        },
-      },
-    };
-  });
-
-  it('should call setSelectionMode with TEXT type when in content edit mode', async () => {
-    await handleSelectionChange({
-      setFonts: mockSetFonts,
-      handleColorChange: mockHandleColorChange,
-      setTextEditProperties: mockSetTextEditProperties,
-      setFormat: mockSetFormat,
-      setSelectionMode: mockSetSelectionMode,
-      contentEditorRef: mockContentEditorRef,
-      isInContentEditMode: true,
-      fonts: [],
-      instance: mockInstance,
-    });
-
-    expect(mockSetSelectionMode).toHaveBeenCalledWith('text');
-  });
-
-  it('should not call setSelectionMode when not in content edit mode', async () => {
-    await handleSelectionChange({
-      setFonts: mockSetFonts,
-      handleColorChange: mockHandleColorChange,
-      setTextEditProperties: mockSetTextEditProperties,
-      setFormat: mockSetFormat,
-      setSelectionMode: mockSetSelectionMode,
-      contentEditorRef: mockContentEditorRef,
-      isInContentEditMode: false,
-      fonts: [],
-      instance: mockInstance,
-    });
-
-    expect(mockSetSelectionMode).not.toHaveBeenCalled();
-  });
-
-  it('should set text properties and format before calling setSelectionMode', async () => {
-    const callOrder = [];
-    mockSetTextEditProperties.mockImplementation(() => callOrder.push('setTextEditProperties'));
-    mockSetFormat.mockImplementation(() => callOrder.push('setFormat'));
-    mockSetSelectionMode.mockImplementation(() => callOrder.push('setSelectionMode'));
-
-    await handleSelectionChange({
-      setFonts: mockSetFonts,
-      handleColorChange: mockHandleColorChange,
-      setTextEditProperties: mockSetTextEditProperties,
-      setFormat: mockSetFormat,
-      setSelectionMode: mockSetSelectionMode,
-      contentEditorRef: mockContentEditorRef,
-      isInContentEditMode: true,
-      fonts: [],
-      instance: mockInstance,
-    });
-
-    expect(callOrder).toEqual(['setTextEditProperties', 'setFormat', 'setSelectionMode']);
-  });
-
-  it('should call setFormat with correct attributes including color', async () => {
-    const mockAttributes = {
-      fontColor: testColorHex,
-      fontSize: 16,
-      fontName: 'Helvetica',
-      textAlign: 'center',
-      bold: true,
-      italic: false,
-      underline: true,
-    };
-
-    mockContentEditorRef.current.getTextAttributes.mockResolvedValue(mockAttributes);
-
-    await handleSelectionChange({
-      setFonts: mockSetFonts,
-      handleColorChange: mockHandleColorChange,
-      setTextEditProperties: mockSetTextEditProperties,
-      setFormat: mockSetFormat,
-      setSelectionMode: mockSetSelectionMode,
-      contentEditorRef: mockContentEditorRef,
-      isInContentEditMode: true,
-      fonts: [],
-      instance: mockInstance,
-    });
-
-    expect(mockSetFormat).toHaveBeenCalledWith({
-      fontSize: 16,
-      fontName: 'Helvetica',
-      textAlign: 'center',
-      bold: true,
-      italic: false,
-      underline: true,
-      fontColor: testColorHex,
-      color: expect.objectContaining({
-        toHexString: expect.any(Function),
-      }),
-    });
-  });
-
-  it('should add new font to fonts array if not already included', async () => {
-    mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-      fontColor: testColorHex,
-      fontSize: 12,
-      fontName: 'TimesNewRoman',
-      textAlign: 'left',
-    });
-
-    await handleSelectionChange({
-      setFonts: mockSetFonts,
-      handleColorChange: mockHandleColorChange,
-      setTextEditProperties: mockSetTextEditProperties,
-      setFormat: mockSetFormat,
-      setSelectionMode: mockSetSelectionMode,
-      contentEditorRef: mockContentEditorRef,
-      isInContentEditMode: true,
-      fonts: ['Arial', 'Helvetica'],
-      instance: mockInstance,
-    });
-
-    expect(mockSetFonts).toHaveBeenCalledWith(['Arial', 'Helvetica', 'TimesNewRoman']);
-  });
-
-  it('should not add font if already in fonts array', async () => {
-    mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-      fontColor: testColorHex,
-      fontSize: 12,
-      fontName: 'Arial',
-      textAlign: 'left',
-    });
-
-    await handleSelectionChange({
-      setFonts: mockSetFonts,
-      handleColorChange: mockHandleColorChange,
-      setTextEditProperties: mockSetTextEditProperties,
-      setFormat: mockSetFormat,
-      setSelectionMode: mockSetSelectionMode,
-      contentEditorRef: mockContentEditorRef,
-      isInContentEditMode: true,
-      fonts: ['Arial', 'Helvetica'],
-      instance: mockInstance,
-    });
-
-    expect(mockSetFonts).not.toHaveBeenCalled();
-  });
-
-  describe('getFontInfo', () => {
-    it('should extract font object with FontSize, Font, and TextAlign', async () => {
-      mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-        fontColor: testColorHex,
-        fontSize: 14,
-        fontName: 'Helvetica',
-        textAlign: 'center',
-        bold: true,
-      });
-
-      const result = await getFontInfo(
-        mockInstance,
-        mockContentEditorRef,
-      );
-
-      expect(result.fontObject).toEqual({
-        FontSize: 14,
-        Font: 'Helvetica',
-        TextAlign: 'center',
-      });
-    });
-
-    it('should create Color instance with fontColor from attributes', async () => {
-      // eslint-disable-next-line custom/no-hex-colors
-      const customColor = '#00FF00';
-      mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-        fontColor: customColor,
-        fontSize: 12,
-        fontName: 'Arial',
-        textAlign: 'left',
-      });
-
-      const result = await getFontInfo(
-        mockInstance,
-        mockContentEditorRef,
-      );
-
-      expect(mockInstance.Core.Annotations.Color).toHaveBeenCalledWith(customColor);
-      expect(result.color).toBeDefined();
-      expect(result.color.toHexString()).toBe(customColor);
-    });
-
-    it('should return attribute object with all text properties', async () => {
-      const mockAttributes = {
-        fontColor: testColorHex,
-        fontSize: 18,
-        fontName: 'Courier',
-        textAlign: 'right',
-        bold: true,
-        italic: true,
-        underline: false,
-      };
-
-      mockContentEditorRef.current.getTextAttributes.mockResolvedValue(mockAttributes);
-
-      const result = await getFontInfo(
-        mockInstance,
-        mockContentEditorRef,
-      );
-
-      expect(result.attribute).toEqual(mockAttributes);
-    });
-
-    it('should preserve the raw, uncleaned font name from attributes', async () => {
-      mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-        fontColor: testColorHex,
-        fontSize: 12,
-        fontName: 'ArialBoldItalic',
-        textAlign: 'left',
-      });
-
-      const result = await getFontInfo(
-        mockInstance,
-        mockContentEditorRef,
-      );
-
-      expect(result.fontObject.Font).toBe('ArialBoldItalic');
-    });
-
-    it('should return all three properties: fontObject, color, and attribute', async () => {
-      mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-        fontColor: testColorHex,
-        fontSize: 12,
-        fontName: 'Arial',
-        textAlign: 'left',
-      });
-
-      const result = await getFontInfo(
-        mockInstance,
-        mockContentEditorRef,
-      );
-
-      expect(result).toHaveProperty('fontObject');
-      expect(result).toHaveProperty('color');
-      expect(result).toHaveProperty('attribute');
-    });
-
-    it('should handle different text alignment values', async () => {
-      const alignments = ['left', 'center', 'right', 'justify'];
-
-      for (const alignment of alignments) {
-        mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-          fontColor: testColorHex,
-          fontSize: 12,
-          fontName: 'Arial',
-          textAlign: alignment,
-        });
-
-        const result = await getFontInfo(
-          mockInstance,
-          mockContentEditorRef,
-        );
-
-        expect(result.fontObject.TextAlign).toBe(alignment);
-      }
-    });
-
-    it('should not crash when fontName is a non-string value', async () => {
-      // Defensive regression test: getFontInfo must guard against any non-string
-      // fontName (e.g. [], null, undefined) and return '' instead of crashing.
-      mockContentEditorRef.current.getTextAttributes.mockResolvedValue({
-        fontColor: testColorHex,
-        fontSize: 12,
-        fontName: [],
-        textAlign: 'left',
-      });
-
-      const result = await getFontInfo(
-        mockInstance,
-        mockContentEditorRef,
-      );
-
-      expect(result.fontObject.Font).toBe('');
-    });
-  });
-});
-
-describe('updateContentEditingFonts', () => {
-  it('should not throw and should default to an empty font list when getContentEditingFonts resolves null', async () => {
-    const setFonts = jest.fn();
-    const instance = {
-      Core: {
-        ContentEdit: {
-          getContentEditingFonts: jest.fn().mockResolvedValue(null),
-        },
-      },
-    };
-
-    await expect(updateContentEditingFonts({ instance, setFonts })).resolves.toBeUndefined();
-
-    expect(setFonts).toHaveBeenCalledTimes(1);
-    const updaterFn = setFonts.mock.calls[0][0];
-    expect(updaterFn(['Arial'])).toEqual(['Arial']);
-  });
-
-  it('should merge newly discovered fonts with the existing list, without duplicates', async () => {
-    const setFonts = jest.fn();
-    const instance = {
-      Core: {
-        ContentEdit: {
-          getContentEditingFonts: jest.fn().mockResolvedValue(['Arial', 'Helvetica']),
-        },
-      },
-    };
-
-    await updateContentEditingFonts({ instance, setFonts });
-
-    const updaterFn = setFonts.mock.calls[0][0];
-    expect(updaterFn(['Arial'])).toEqual(['Arial', 'Helvetica']);
-  });
-});
 
 describe('TextEditingPanelContainer', () => {
   let store;
   let mockGetContentBoxAttributes;
   let mockAddEventListener;
   let mockIsInContentEditMode;
+  let mockSendToFront;
   const originalWindowInstance = window.instance;
   const originalWindowCore = window.Core;
 
@@ -498,6 +83,7 @@ describe('TextEditingPanelContainer', () => {
     });
     mockAddEventListener = jest.fn();
     mockIsInContentEditMode = jest.fn().mockReturnValue(true);
+    mockSendToFront = jest.fn();
 
     // useOnContentEditHistoryUndoRedoChanged imports the `core` singleton directly (not via useCore).
     core.getDocumentViewer.mockReturnValue({
@@ -511,7 +97,10 @@ describe('TextEditingPanelContainer', () => {
         removeEventListener: jest.fn(),
         getContentEditManager: () => ({ isInContentEditMode: mockIsInContentEditMode }),
         getDocumentViewer: () => ({
-          getContentEditManager: () => ({ getContentBoxAttributes: mockGetContentBoxAttributes }),
+          getContentEditManager: () => ({
+            getContentBoxAttributes: mockGetContentBoxAttributes,
+            sendToFront: mockSendToFront,
+          }),
           getContentEditHistoryManager: () => ({ canUndo: () => false, canRedo: () => false }),
         }),
       },
@@ -526,6 +115,12 @@ describe('TextEditingPanelContainer', () => {
           addEventListener: jest.fn(),
           removeEventListener: jest.fn(),
           getContentEditingFonts: jest.fn().mockResolvedValue([]),
+          setContentFont: jest.fn(),
+          setContentFontSize: jest.fn(),
+          alignContents: jest.fn(),
+          setTextAttributes: jest.fn(),
+          setTextColor: jest.fn(),
+          toggleBoldContents: jest.fn(),
         },
       },
     };
@@ -601,5 +196,319 @@ describe('TextEditingPanelContainer', () => {
     await act(async () => {});
 
     expect(mockGetContentBoxAttributes).toHaveBeenCalledTimes(1);
+  });
+
+  describe('panel handlers', () => {
+    const latestProps = () => TextEditingPanel.mock.calls[TextEditingPanel.mock.calls.length - 1][0];
+
+    async function renderWithSelectedBox() {
+      render(
+        <Provider store={store}>
+          <TextEditingPanelContainer />
+        </Provider>,
+      );
+      selectAnnotation(createMockAnnotation('box-1'));
+      await waitFor(() => expect(mockGetContentBoxAttributes).toHaveBeenCalledTimes(1));
+      await waitFor(() => expect(latestProps().textEditProperties.Font).toBe('Arial'));
+    }
+
+    let errorSpy;
+
+    beforeEach(() => {
+      errorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+      errorSpy.mockRestore();
+    });
+
+    it('should pass the content box attributes to the panel', async () => {
+      await renderWithSelectedBox();
+
+      expect(latestProps().contentSelectMode).toBe(true);
+      expect(latestProps().imageSelectMode).toBe(false);
+      expect(latestProps().textEditProperties).toMatchObject({ Font: 'Arial', FontSize: '12' });
+    });
+
+    it('should apply font changes to the selected content box', async () => {
+      await renderWithSelectedBox();
+
+      act(() => latestProps().handlePropertyChange('Font', 'Helvetica'));
+
+      expect(window.instance.Core.ContentEdit.setContentFont).toHaveBeenCalledWith(expect.anything(), 'Helvetica');
+    });
+
+    it('should store the alignment in the format', async () => {
+      await renderWithSelectedBox();
+
+      act(() => latestProps().handlePropertyChange('TextAlign', 'center'));
+
+      expect(window.instance.Core.ContentEdit.alignContents).toHaveBeenCalled();
+      expect(latestProps().format.textAlign).toBe('center');
+    });
+
+    it('should log and keep the format when applying a property fails', async () => {
+      await renderWithSelectedBox();
+      window.instance.Core.ContentEdit.alignContents.mockImplementation(() => {
+        throw new Error('failed');
+      });
+
+      act(() => latestProps().handlePropertyChange('TextAlign', 'center'));
+
+      expect(errorSpy).toHaveBeenCalled();
+      expect(latestProps().format.textAlign).not.toBe('center');
+    });
+
+    it('should toggle a text format and update the format state', async () => {
+      await renderWithSelectedBox();
+
+      act(() => latestProps().handleTextFormatChange('bold')());
+
+      expect(window.instance.Core.ContentEdit.toggleBoldContents).toHaveBeenCalled();
+      expect(latestProps().format.bold).toBe(true);
+    });
+
+    it('should not toggle a text format or update the format when no content box is selected', async () => {
+      render(
+        <Provider store={store}>
+          <TextEditingPanelContainer />
+        </Provider>,
+      );
+
+      act(() => latestProps().handleTextFormatChange('bold')());
+
+      expect(window.instance.Core.ContentEdit.toggleBoldContents).not.toHaveBeenCalled();
+      expect(latestProps().format.bold).toBeUndefined();
+    });
+
+    it('should log and keep the format when a toggle fails', async () => {
+      await renderWithSelectedBox();
+      window.instance.Core.ContentEdit.toggleBoldContents.mockImplementation(() => {
+        throw new Error('failed');
+      });
+
+      act(() => latestProps().handleTextFormatChange('bold')());
+
+      expect(errorSpy).toHaveBeenCalled();
+      expect(latestProps().format.bold).toBe(false);
+    });
+
+    it('should color the box and update the color in the format', async () => {
+      await renderWithSelectedBox();
+
+      await act(async () => latestProps().handleColorChange(null, testColorHex));
+
+      expect(window.instance.Core.ContentEdit.setTextColor).toHaveBeenCalledWith(expect.anything(), testColorHex);
+      expect(latestProps().format.color.toHexString()).toBe(testColorHex);
+    });
+
+    it('should log and keep the format color when applying a color fails', async () => {
+      await renderWithSelectedBox();
+      const colorBefore = latestProps().format.color;
+      window.instance.Core.ContentEdit.setTextColor.mockImplementation(() => {
+        throw new Error('failed');
+      });
+
+      await act(async () => latestProps().handleColorChange(null, testColorHex));
+
+      expect(errorSpy).toHaveBeenCalled();
+      expect(latestProps().format.color).toBe(colorBefore);
+    });
+
+    it('should send the selected box to the front', async () => {
+      await renderWithSelectedBox();
+
+      act(() => latestProps().handleZOrderChange('bringToFront'));
+
+      expect(mockSendToFront).toHaveBeenCalledWith('box-1');
+    });
+
+    it('should log when changing the z-order fails', async () => {
+      await renderWithSelectedBox();
+      mockSendToFront.mockImplementation(() => {
+        throw new Error('failed');
+      });
+
+      act(() => latestProps().handleZOrderChange('bringToFront'));
+
+      expect(errorSpy).toHaveBeenCalled();
+    });
+
+    it('should add the active color to the custom colors', async () => {
+      await renderWithSelectedBox();
+
+      act(() => latestProps().addActiveColor());
+
+      expect(latestProps().customColors).toHaveLength(1);
+    });
+
+    it('should keep the link button disabled and not open the link modal without an editor', async () => {
+      await renderWithSelectedBox();
+
+      expect(latestProps().disableLinkButton).toBe(true);
+      await act(async () => latestProps().handleAddLinkToText());
+
+      expect(selectors.isElementOpen(store.getState(), DataElements.LINK_MODAL)).toBe(false);
+    });
+
+    it('should open the link modal and prepare the selection when an editor is active', async () => {
+      await renderWithSelectedBox();
+      const editor = { insertHyperlink: jest.fn(), prepareHyperLinkSelection: jest.fn() };
+      fireContentBoxEditStarted(editor);
+
+      await act(async () => latestProps().handleAddLinkToText());
+      const preventDefault = jest.fn();
+      await act(async () => latestProps().handlePrepareAddLinkToText({ type: 'mousedown', preventDefault }));
+
+      expect(selectors.isElementOpen(store.getState(), DataElements.LINK_MODAL)).toBe(true);
+      expect(preventDefault).toHaveBeenCalled();
+      expect(editor.prepareHyperLinkSelection).toHaveBeenCalled();
+    });
+
+    it('should not prevent default on touchstart and should log when link preparation fails', async () => {
+      await renderWithSelectedBox();
+      const editor = {
+        insertHyperlink: jest.fn(),
+        prepareHyperLinkSelection: jest.fn().mockRejectedValue(new Error('failed')),
+      };
+      fireContentBoxEditStarted(editor);
+      const preventDefault = jest.fn();
+
+      await act(async () => latestProps().handlePrepareAddLinkToText({ type: 'touchstart', preventDefault }));
+
+      expect(preventDefault).not.toHaveBeenCalled();
+      expect(errorSpy).toHaveBeenCalled();
+    });
+
+    it('should clear the editor when the content box edit ends', async () => {
+      await renderWithSelectedBox();
+      const editor = { insertHyperlink: jest.fn() };
+      fireContentBoxEditStarted(editor);
+      expect(selectors.getContentBoxEditor(store.getState())).toBe(editor);
+      const endCall = mockAddEventListener.mock.calls.find(([eventName]) => eventName === 'contentBoxEditEnded');
+
+      act(() => endCall[1]());
+
+      expect(selectors.getContentBoxEditor(store.getState())).toBeNull();
+    });
+
+    async function fireSelectionChange(attributes) {
+      fireContentBoxEditStarted({
+        insertHyperlink: jest.fn(),
+        getCachedTextAttributes: () => attributes,
+      });
+      const handlers = mockAddEventListener.mock.calls.filter(([name]) => name === 'contentEditSelectionChange');
+
+      await act(async () => handlers[handlers.length - 1][1]());
+    }
+
+    it('should add a new font to the fonts and apply its color', async () => {
+      await renderWithSelectedBox();
+      expect(latestProps().fonts).toEqual(['Arial']);
+
+      await fireSelectionChange({ fontColor: testColorHex, fontSize: 20, fontName: 'Courier', textAlign: 'right' });
+
+      expect(latestProps().fonts).toEqual(['Arial', 'Courier']);
+      expect(window.instance.Core.ContentEdit.setTextColor).toHaveBeenCalledWith(expect.anything(), testColorHex);
+      expect(latestProps().textEditProperties).toEqual({ FontSize: 20, Font: 'Courier', TextAlign: 'right' });
+      expect(latestProps().format).toMatchObject({
+        fontName: 'Courier',
+        fontSize: 20,
+        textAlign: 'right',
+        fontColor: testColorHex,
+      });
+      expect(latestProps().format.color.toHexString()).toBe(testColorHex);
+    });
+
+    it('should switch the panel to text mode when the selection changes while an image box is selected', async () => {
+      render(
+        <Provider store={store}>
+          <TextEditingPanelContainer />
+        </Provider>,
+      );
+      selectAnnotation({ ...createMockAnnotation('image-1'), getContentEditType: () => 'object' });
+      await waitFor(() => expect(latestProps().imageSelectMode).toBe(true));
+      expect(latestProps().contentSelectMode).toBe(false);
+
+      await fireSelectionChange({ fontColor: testColorHex, fontSize: 20, fontName: 'Arial', textAlign: 'right' });
+
+      expect(latestProps().contentSelectMode).toBe(true);
+      expect(latestProps().imageSelectMode).toBe(false);
+    });
+
+    it('should leave the fonts and color unchanged when the selection uses a font already in the list', async () => {
+      await renderWithSelectedBox();
+
+      await fireSelectionChange({ fontColor: testColorHex, fontSize: 20, fontName: 'Arial', textAlign: 'right' });
+
+      expect(latestProps().fonts).toEqual(['Arial']);
+      expect(window.instance.Core.ContentEdit.setTextColor).not.toHaveBeenCalled();
+      expect(latestProps().textEditProperties).toEqual({ FontSize: 20, Font: 'Arial', TextAlign: 'right' });
+    });
+
+    it('should do nothing when there is no active editor', async () => {
+      await renderWithSelectedBox();
+      const handlers = mockAddEventListener.mock.calls.filter(([name]) => name === 'contentEditSelectionChange');
+
+      await act(async () => handlers[handlers.length - 1][1]());
+
+      expect(latestProps().textEditProperties.Font).toBe('Arial');
+      expect(latestProps().fonts).toEqual(['Arial']);
+      expect(window.instance.Core.ContentEdit.setTextColor).not.toHaveBeenCalled();
+    });
+
+    it('should do nothing when content edit mode is off', async () => {
+      await renderWithSelectedBox();
+      mockIsInContentEditMode.mockReturnValue(false);
+
+      await fireSelectionChange({ fontColor: testColorHex, fontSize: 20, fontName: 'Courier', textAlign: 'right' });
+
+      expect(latestProps().textEditProperties.Font).toBe('Arial');
+      expect(latestProps().fonts).toEqual(['Arial']);
+      expect(window.instance.Core.ContentEdit.setTextColor).not.toHaveBeenCalled();
+    });
+
+    it('should log when reading the selection fails', async () => {
+      await renderWithSelectedBox();
+      fireContentBoxEditStarted({
+        insertHyperlink: jest.fn(),
+        getCachedTextAttributes: () => {
+          throw new Error('failed');
+        },
+      });
+      const handlers = mockAddEventListener.mock.calls.filter(([name]) => name === 'contentEditSelectionChange');
+
+      await act(async () => handlers[handlers.length - 1][1]());
+
+      expect(errorSpy).toHaveBeenCalled();
+    });
+
+    it('should not keep the previous box properties when a later fetch fails', async () => {
+      await renderWithSelectedBox();
+      expect(latestProps().textEditProperties.Font).toBe('Arial');
+      mockGetContentBoxAttributes.mockRejectedValue(new Error('failed'));
+
+      selectAnnotation(createMockAnnotation('box-2'));
+
+      await waitFor(() => expect(latestProps().textEditProperties).toEqual({}));
+      expect(latestProps().format).toEqual({});
+    });
+
+    it('should show the new box with empty properties when the attribute fetch fails', async () => {
+      render(
+        <Provider store={store}>
+          <TextEditingPanelContainer />
+        </Provider>,
+      );
+      mockGetContentBoxAttributes.mockRejectedValue(new Error('failed'));
+
+      selectAnnotation(createMockAnnotation('box-1'));
+
+      await waitFor(() => expect(errorSpy).toHaveBeenCalled());
+      await waitFor(() => expect(latestProps().contentSelectMode).toBe(true));
+      expect(latestProps().textEditProperties).toEqual({});
+      expect(latestProps().format).toEqual({});
+      expect(selectors.isElementOpen(store.getState(), 'textEditingPanel')).toBe(true);
+    });
   });
 });

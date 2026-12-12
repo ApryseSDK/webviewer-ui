@@ -295,7 +295,7 @@
       width: calc(100% + 2.375rem);
       height: 1px;
       margin-inline-start: -1rem;
-      background: var(--gray-5);
+      background: var(--scale-overlay-divider);
       margin-top: 12px;
       margin-bottom: 16px;
     }
@@ -450,7 +450,7 @@
     width: calc(100% + 1.375rem);
     height: 1px;
     margin-inline-start: -1rem;
-    background: var(--gray-5);
+    background: var(--scale-overlay-divider);
     margin-top: 12px;
   }
 

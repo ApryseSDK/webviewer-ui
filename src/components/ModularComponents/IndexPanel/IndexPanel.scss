@@ -36,13 +36,13 @@
     padding: 0px;
     margin: 0px;
     .ListSeparator {
-      color: var(--gray-9);
+      color: var(--index-panel-text);
       font-weight: bold;
     }
   }
 
   .index-panel-footer {
-    border-top: 1.5px solid var(--gray-4);
+    border-top: 1.5px solid var(--index-panel-divider);
     padding-top: var(--padding-medium);
     padding-bottom: var(--padding-medium);
     display: flex;
@@ -61,10 +61,10 @@
       width: auto;
 
       span {
-        color: var(--blue-5);
+        color: var(--index-panel-accent);
 
         &:hover {
-          color: var(--blue-6);
+          color: var(--index-panel-hover-accent);
         }
       }
 
@@ -88,7 +88,7 @@
         &:hover,
         &:active,
         &:focus {
-          color: var(--blue-6);
+          color: var(--index-panel-hover-accent);
         }
       }
     }
@@ -126,8 +126,8 @@
     &:not([disabled]),
     &:not(.disabled) {
       &:hover {
-        background-color: var(--gray-2);
-        border: 1px solid var(--blue-6);
+        background-color: var(--index-panel-hover-background);
+        border: 1px solid var(--index-panel-hover-border);
       }
     }
   }
@@ -173,8 +173,8 @@
         }
 
         * {
-          fill: var(--gray-5);
-          color: var(--gray-5);
+          fill: var(--index-panel-icon);
+          color: var(--index-panel-icon);
         }
       }
     }

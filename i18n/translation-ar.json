@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "تغيير حجم اللوحة",
+    "resizeNamedPanel": "تغيير حجم لوحة {{panelName}}",
+    "resizeNamedPanelValue": "لوحة {{panelName}}، {{width}} بكسل",
+    "resizePanelValue": "{{width}} بكسل",
     "type": {
       "caret": "علامة الإقحام",
       "custom": "مخصص",
@@ -1574,6 +1578,11 @@
     "wrap": "التفاف",
     "overflow": "تجاوز",
     "clip": "قطع",
+    "sort": "فرز",
+    "sortAscending": "فرز تصاعدي",
+    "sortDescending": "فرز تنازلي",
+    "sortByColumnAscending": "فرز حسب العمود {{column}} (تصاعدي)",
+    "sortByColumnDescending": "فرز حسب العمود {{column}} (تنازلي)",
     "fontSize": {
       "dropdownLabel": "حجم الخط"
     },

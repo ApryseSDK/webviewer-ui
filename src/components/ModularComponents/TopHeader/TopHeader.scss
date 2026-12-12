@@ -2,7 +2,7 @@
   width: 100%;
 
   &.start {
-    background: var(--gray-0);
+    background: var(--header-background);
   }
 
   &.end {
@@ -18,7 +18,7 @@
 .TopHeader.stroke {
   border-bottom-width: 1px;
   border-bottom-style: solid;
-  border-bottom-color: var(--gray-4);
+  border-bottom-color: var(--header-divider);
 }
 
 .TopHeader:nth-child(1) {

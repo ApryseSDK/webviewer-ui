@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Redimensionați panoul",
+    "resizeNamedPanel": "Redimensionați panoul {{panelName}}",
+    "resizeNamedPanelValue": "Panoul {{panelName}}, {{width}} pixeli",
+    "resizePanelValue": "{{width}} pixeli",
     "type": {
       "caret": "Semn de omisiune",
       "custom": "Personalizat",
@@ -1163,9 +1167,9 @@
     },
     "documentPermission": {
       "noChangesAllowed": "{{editor}} a specificat că nu sunt permise modificări pentru acest document",
-      "formfillingSigningAllowed": "{{editorul}} a specificat că completarea formularului și semnarea sunt permise pentru acest document. Nu sunt permise alte modificări.",
-      "annotatingFormfillingSigningAllowed": "{{editorul}} a specificat că pentru acest document sunt permise completarea formularelor, semnarea și comentariile. Nu sunt permise alte modificări.",
-      "unrestricted": "{{editorul}} a specificat că nu există restricții pentru acest document."
+      "formfillingSigningAllowed": "{{editor}} a specificat că completarea formularului și semnarea sunt permise pentru acest document. Nu sunt permise alte modificări.",
+      "annotatingFormfillingSigningAllowed": "{{editor}} a specificat că pentru acest document sunt permise completarea formularelor, semnarea și comentariile. Nu sunt permise alte modificări.",
+      "unrestricted": "{{editor}} a specificat că nu există restricții pentru acest document."
     },
     "digestAlgorithm": {
       "preamble": "Algoritmul de digest care a fost folosit pentru a semna semnătura:",
@@ -1183,7 +1187,7 @@
       "unknown": "necunoscut."
     },
     "summaryBox": {
-      "summary": "Digital {{tip}} este {{status}}",
+      "summary": "Digital {{type}} este {{status}}",
       "signedBy": ", semnat de {{name}}"
     }
   },
@@ -1198,7 +1202,7 @@
     "Signature": "Semnătură",
     "by": "de",
     "on": "pe",
-    "disallowedChange": "Modificare nepermisă: {{tip}}, objnum: {{objnum}}",
+    "disallowedChange": "Modificare nepermisă: {{type}}, objnum: {{objnum}}",
     "unsignedSignatureField": "Câmp de semnătură nesemnat: {{fieldName}}",
     "signatureProperties": "Proprietăți semnături",
     "trustVerification": {
@@ -1574,6 +1578,11 @@
     "wrap": "Înfășurare",
     "overflow": "Depășire",
     "clip": "Clip",
+    "sort": "Sortare",
+    "sortAscending": "Sortare crescătoare",
+    "sortDescending": "Sortare descrescătoare",
+    "sortByColumnAscending": "Sortare după coloana {{column}} (crescător)",
+    "sortByColumnDescending": "Sortare după coloana {{column}} (descrescător)",
     "fontSize": {
       "dropdownLabel": "Dimensiunea fontului"
     },

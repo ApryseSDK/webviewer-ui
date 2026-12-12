@@ -2,6 +2,7 @@ import actions from 'actions';
 import core from 'core';
 import overlays from '../constants/overlays';
 import selectors from 'selectors';
+import DataElements from 'constants/dataElement';
 import { PRIORITY_TWO, PRIORITY_THREE } from 'constants/actionPriority';
 import { ELEMENTS_TO_DISABLE_IN_OFFICE_EDITOR, ELEMENTS_TO_ENABLE_IN_OFFICE_EDITOR } from 'constants/officeEditor';
 import { isOfficeEditorMode } from 'helpers/officeEditor';
@@ -81,6 +82,7 @@ export default (store, documentViewerKey) => () => {
     dispatch(actions.enableElements(
       ELEMENTS_TO_DISABLE_IN_SPREADSHEET_EDITOR,
     ));
+    dispatch(actions.disableElement(DataElements.INLINE_COMMENT_POPUP, PRIORITY_TWO));
     dispatch(actions.disableElements(
       ELEMENTS_TO_ENABLE_IN_SPREADSHEET_EDITOR,
       PRIORITY_THREE, // Since we enable replace with PRIORITY_THREE we need to disable with the same priority.

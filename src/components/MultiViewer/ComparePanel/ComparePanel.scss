@@ -12,17 +12,17 @@ $padding-inner: 16px;
     display: flex;
     position: relative;
     box-sizing: border-box;
-    border: 1px solid var(--gray-6);
+    border: 1px solid var(--compare-panel-border);
     border-radius: 4px;
     height: 28px;
     align-items: center;
     justify-content: flex-end;
     color: var(--text-color);
     padding: 6px 2px 6px 6px;
-    background: var(--gray-0);
+    background: var(--compare-panel-background);
 
     &:focus-within {
-      border: 1px solid var(--blue-5);
+      border: 1px solid var(--multi-viewer-accent);
     }
 
     .Icon {

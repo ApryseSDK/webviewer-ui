@@ -24,10 +24,6 @@ const ErrorModal = () => {
   const dispatch = useDispatch();
   const [t] = useTranslation();
 
-  const isTrialError = (message) => {
-    return message?.includes('dev.apryse.com');
-  };
-
   useEffect(() => {
     if (isOpen) {
       dispatch(
@@ -50,16 +46,9 @@ const ErrorModal = () => {
 
   const closeErrorModal = () => {
     dispatch(actions.closeElement(DataElements.ERROR_MODAL));
-    if (isTrialError(message)) {
-      window.open('https://dev.apryse.com', '_blank');
-    }
   };
 
-  let buttonLabel = t('action.ok');
-
-  if (isTrialError(message)) {
-    buttonLabel = 'Get trial key';
-  }
+  const buttonLabel = t('action.ok');
 
   return isDisabled ? null : (
     <div

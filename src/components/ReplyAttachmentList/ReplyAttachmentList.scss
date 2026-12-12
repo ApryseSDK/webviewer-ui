@@ -4,7 +4,7 @@
   cursor: default;
 
   .reply-attachment {
-    background-color: var(--gray-1);
+    background-color: var(--reply-attachment-background);
     border-radius: 4px;
     cursor: pointer;
     pointer-events: auto;
@@ -69,7 +69,7 @@
         min-width: 24px;
 
         &:hover {
-          background-color: var(--blue-1);
+          background-color: var(--reply-attachment-hover-background);
         }
 
         .Icon {

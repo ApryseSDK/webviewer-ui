@@ -536,6 +536,8 @@ describe('two WebViewer instances on the same page', () => {
         arePagesAltered: () => false,
         getType: () => Promise.resolve('image'),
         getDocumentCompletePromise: () => Promise.resolve(),
+        addEventListener: () => {},
+        removeEventListener: () => {},
       });
       jest.spyOn(first.documentViewer, 'closeDocument').mockResolvedValue();
       jest.spyOn(first.documentViewer, 'loadDocument').mockResolvedValue();

@@ -4,10 +4,14 @@ import { configureStore } from '@reduxjs/toolkit';
 import MobilePanelWrapper from './MobilePanelWrapper';
 import { isMobileSize } from 'helpers/getDeviceSize';
 import { MockApp } from 'src/helpers/storybookHelper';
+import { expectScrolledIntoFullView } from 'src/helpers/storybookAssertions.test-helper';
 import { mockSavedSignatures } from 'src/components/SignaturePanel/mockedSignatures';
 import initialState from 'src/redux/initialState';
 import { mockHeadersNormalized, mockModularComponents } from '../AppStories/mockAppState';
-import { mobileStoryParameters, mobileStoryGlobals } from 'helpers/storybookParams';
+import { mobileStoryParameters, mobileStoryGlobals, tinyViewportStoryParameters, tinyViewportStoryGlobals } from 'helpers/storybookParams';
+import { within, expect } from 'storybook/test';
+import { getTranslatedText } from 'src/helpers/testTranslationHelper';
+import core from 'core';
 import { PANEL_SIZES } from 'constants/panel';
 
 const mobileWarningStyle = {
@@ -168,4 +172,75 @@ export const MobilePanelWithErrorBoundary = () => {
       </MobilePanelWrapper>
     </Provider>
   );
+};
+
+// In a tiny viewport (320×256) the panel must scroll to every element without a large empty area after the content
+const expectMobilePanelScrollsToEndWithSmallGap = (canvasElement) => {
+  const wrapper = canvasElement.querySelector('.MobilePanelWrapper');
+  const body = canvasElement.querySelector('.mobile-panel-body');
+  wrapper.scrollTop = wrapper.scrollHeight;
+  const gap = wrapper.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom;
+  expect(gap).toBeLessThanOrEqual(16);
+};
+
+export const MobilePanelWithThumbnailsPanelAtTinyViewport = () => (
+  <MockApp
+    initialState={{
+      ...createMobileState('thumbnailsPanel', { pageLabels: { 1: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] } }),
+      document: { ...initialState.document, totalPages: { 1: 10 } },
+    }}
+  />
+);
+MobilePanelWithThumbnailsPanelAtTinyViewport.parameters = tinyViewportStoryParameters;
+MobilePanelWithThumbnailsPanelAtTinyViewport.globals = tinyViewportStoryGlobals;
+MobilePanelWithThumbnailsPanelAtTinyViewport.tags = ['vitest'];
+MobilePanelWithThumbnailsPanelAtTinyViewport.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const thumbnailList = await canvas.findByRole('grid', { name: getTranslatedText('component.thumbnailsPanel') });
+  expectMobilePanelScrollsToEndWithSmallGap(canvasElement);
+
+  expectScrolledIntoFullView(canvas.getByRole('button', { name: getTranslatedText('action.zoomOut') }));
+  thumbnailList.scrollTop = thumbnailList.scrollHeight;
+  expectScrolledIntoFullView((await within(thumbnailList).findByText('10')).closest('[role="gridcell"]'));
+  expectScrolledIntoFullView(canvasElement.querySelector('.documentControlsContainer'));
+};
+
+const mockSearchResults = Array.from({ length: 20 }, (_, i) => ({
+  ambientStr: `Result ${i + 1}`,
+  resultStr: 'Result',
+  resultStrStart: 0,
+  resultStrEnd: 'Result'.length,
+  pageNum: 1,
+}));
+
+export const MobilePanelWithSearchPanelAtTinyViewport = () => (
+  <MockApp
+    initialState={{
+      ...createMobileState('searchPanel', { pageLabels: { 1: ['1'] } }),
+      search: { ...initialState.search, value: 'Result', status: 'SEARCH_DONE' },
+    }}
+  />
+);
+MobilePanelWithSearchPanelAtTinyViewport.parameters = tinyViewportStoryParameters;
+MobilePanelWithSearchPanelAtTinyViewport.globals = tinyViewportStoryGlobals;
+MobilePanelWithSearchPanelAtTinyViewport.tags = ['vitest'];
+MobilePanelWithSearchPanelAtTinyViewport.beforeEach = () => {
+  const { getDocumentViewer, getDocumentViewers } = core;
+  const documentViewer = { ...getDocumentViewer(), getPageSearchResults: () => mockSearchResults, getActiveSearchResult: () => undefined };
+  core.getDocumentViewer = () => documentViewer;
+  core.getDocumentViewers = () => [documentViewer];
+  return () => {
+    core.getDocumentViewer = getDocumentViewer;
+    core.getDocumentViewers = getDocumentViewers;
+  };
+};
+MobilePanelWithSearchPanelAtTinyViewport.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const resultList = await canvas.findByRole('list', { name: getTranslatedText('option.searchPanel.searchResults') });
+  expectMobilePanelScrollsToEndWithSmallGap(canvasElement);
+
+  const panel = within(canvasElement.querySelector('.MobilePanelWrapper'));
+  expectScrolledIntoFullView(panel.getByRole('textbox', { name: getTranslatedText('message.searchDocumentPlaceholder') }));
+  resultList.scrollTop = resultList.scrollHeight;
+  expectScrolledIntoFullView(await within(resultList).findByText('20'));
 };

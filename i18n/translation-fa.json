@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "تغییر اندازه پنل",
+    "resizeNamedPanel": "تغییر اندازه پنل {{panelName}}",
+    "resizeNamedPanelValue": "پنل {{panelName}}، {{width}} پیکسل",
+    "resizePanelValue": "{{width}} پیکسل",
     "type": {
       "caret": "کارت",
       "custom": "سفارشی",
@@ -1574,6 +1578,11 @@
     "wrap": "بسته بندی",
     "overflow": "سرریز",
     "clip": "کلیپ",
+    "sort": "مرتب‌سازی",
+    "sortAscending": "مرتب‌سازی صعودی",
+    "sortDescending": "مرتب‌سازی نزولی",
+    "sortByColumnAscending": "مرتب‌سازی بر اساس ستون {{column}} (صعودی)",
+    "sortByColumnDescending": "مرتب‌سازی بر اساس ستون {{column}} (نزولی)",
     "fontSize": {
       "dropdownLabel": "اندازه فونت"
     },

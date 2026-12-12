@@ -1,5 +1,5 @@
 import { OFFICE_EDITOR_COMMENT_KEY } from 'constants/officeEditor';
-import { deleteOfficeEditorComment, updateOfficeEditorCommentMessage } from './officeEditorCommentHelper';
+import { deleteOfficeEditorComment, postOfficeEditorCommentReply, updateOfficeEditorCommentMessage } from './officeEditorCommentHelper';
 
 describe('officeEditorCommentHelper', () => {
   let warnSpy;
@@ -107,6 +107,69 @@ describe('officeEditorCommentHelper', () => {
       expect(setCommentMessage).not.toHaveBeenCalled();
       expect(warnSpy).toHaveBeenCalled();
       expect(didUpdate).toBe(false);
+    });
+  });
+
+  describe('postOfficeEditorCommentReply', () => {
+    it('Should post a reply for a valid Office Editor comment id', async () => {
+      const addCommentReply = jest.fn().mockResolvedValue(undefined);
+      const coreMock = {
+        getOfficeEditor: () => ({
+          getCommentManager: () => ({ addCommentReply }),
+        }),
+      };
+      const annotation = { getCustomData: jest.fn(() => '42') };
+
+      const didPost = await postOfficeEditorCommentReply({ annotation, text: 'Reply', core: coreMock });
+
+      expect(didPost).toBe(true);
+      expect(addCommentReply).toHaveBeenCalledWith(42, 'Reply');
+    });
+
+    it('Should not post when the comment id is malformed', async () => {
+      const addCommentReply = jest.fn();
+      const coreMock = {
+        getOfficeEditor: () => ({
+          getCommentManager: () => ({ addCommentReply }),
+        }),
+      };
+      const annotation = { getCustomData: jest.fn(() => '42abc') };
+      warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+      const didPost = await postOfficeEditorCommentReply({ annotation, text: 'Reply', core: coreMock });
+
+      expect(didPost).toBe(false);
+      expect(addCommentReply).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalledWith('Invalid annotation id value: 42abc');
+    });
+
+    it('Should return false without accessing Office APIs when annotation is missing', async () => {
+      const getOfficeEditor = jest.fn();
+      const coreMock = { getOfficeEditor };
+      warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+      const didPost = await postOfficeEditorCommentReply({ annotation: null, text: 'Reply', core: coreMock });
+
+      expect(didPost).toBe(false);
+      expect(getOfficeEditor).not.toHaveBeenCalled();
+      expect(warnSpy).toHaveBeenCalled();
+    });
+
+    it('Should return false and warn when posting fails', async () => {
+      const error = new Error('Post failed');
+      const addCommentReply = jest.fn().mockRejectedValue(error);
+      const coreMock = {
+        getOfficeEditor: () => ({
+          getCommentManager: () => ({ addCommentReply }),
+        }),
+      };
+      const annotation = { getCustomData: jest.fn(() => '42') };
+      warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+
+      const didPost = await postOfficeEditorCommentReply({ annotation, text: 'Reply', core: coreMock });
+
+      expect(didPost).toBe(false);
+      expect(warnSpy).toHaveBeenCalledWith('Failed to post office editor comment reply (id: 42)', error);
     });
   });
 

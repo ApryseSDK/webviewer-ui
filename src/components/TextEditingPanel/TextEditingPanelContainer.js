@@ -13,43 +13,8 @@ import { isMobileSize } from 'helpers/getDeviceSize';
 import useOnContentEditHistoryUndoRedoChanged from 'hooks/useOnContentEditHistoryUndoRedoChanged';
 import { COMMON_COLORS } from 'constants/commonColors';
 import { getInstanceNode }  from 'src/helpers/getRootNode';
-import {
-  getFontDisplayValue,
-  applyPropertyChange,
-  updateContentEditingFonts,
-  handleSelectionChange,
-} from './TextEditingPanelHelpers';
+import { contentEditUtils } from './TextEditingPanelHelpers';
 import { css } from '@emotion/react';
-
-const hasContentBoxEditorLinkApi = (candidate) => (
-  Boolean(candidate)
-  && typeof candidate.insertHyperlink === 'function'
-);
-
-const resolveContentBoxEditorFromPayload = (payload) => {
-  if (hasContentBoxEditorLinkApi(payload)) {
-    return payload;
-  }
-
-  if (!payload || typeof payload !== 'object') {
-    return null;
-  }
-
-  for (const value of Object.values(payload)) {
-    if (hasContentBoxEditorLinkApi(value)) {
-      return value;
-    }
-
-    if (value && typeof value.getEditor === 'function') {
-      const nestedEditor = value.getEditor();
-      if (hasContentBoxEditorLinkApi(nestedEditor)) {
-        return nestedEditor;
-      }
-    }
-  }
-
-  return null;
-};
 
 const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
   const { core } = useCore();
@@ -86,23 +51,46 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
       return;
     }
 
-    await updateContentEditingFonts({ instance, setFonts });
+    try {
+      const supportedFonts = await contentEditUtils.fetchContentEditingFonts(instance);
+      setFonts((prevFonts) => contentEditUtils.mergeFonts(prevFonts, supportedFonts));
+    } catch (error) {
+      console.error('Failed to update content editing fonts: ', error);
+    }
   }, [selectionMode]);
 
   useEffect(() => {
     const handleSelectionChangeWrapper = async () => {
       const isInContentEditMode = contentEditorRef.current && core.getContentEditManager().isInContentEditMode();
-      await handleSelectionChange({
-        setFonts,
-        handleColorChange,
-        setTextEditProperties,
-        setFormat,
-        setSelectionMode,
-        contentEditorRef,
-        isInContentEditMode,
-        fonts,
-        instance,
-      });
+      if (!isInContentEditMode) {
+        return;
+      }
+
+      try {
+        const {
+          fontObject,
+          color,
+          format: selectionFormat,
+          isNewFont,
+          selectionMode: nextSelectionMode,
+        } = await contentEditUtils.resolveSelectionChange({
+          instance,
+          contentEditor: contentEditorRef.current,
+          fonts,
+        });
+
+        if (isNewFont) {
+          setFonts(contentEditUtils.mergeFonts(fonts, [fontObject.Font]));
+          // We do this to prevent spamming the handleColorChange with same color, but we need a better approach.
+          void handleColorChange(null, color);
+        }
+
+        setTextEditProperties(fontObject);
+        setFormat(selectionFormat);
+        setSelectionMode(nextSelectionMode);
+      } catch (error) {
+        console.error('Failed to handle content edit selection change: ', error);
+      }
     };
     core.addEventListener('contentEditSelectionChange', handleSelectionChangeWrapper);
     return () => core.removeEventListener('contentEditSelectionChange', handleSelectionChangeWrapper);
@@ -110,7 +98,7 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
 
   useEffect(() => {
     const handleEditorStarted = (payload) => {
-      const editor = resolveContentBoxEditorFromPayload(payload);
+      const editor = contentEditUtils.resolveContentBoxEditorFromPayload(payload);
       contentEditorRef.current = editor;
       dispatch(actions.setContentBoxEditor(editor));
     };
@@ -149,13 +137,21 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
 
   async function setContentEditPanelProperties(annotation) {
     setSelectedContentBox(annotation);
-    // Editor to Editor focus causes
-    // getTextEditPropertiesFromContentEditPlaceHolder to hang
-    // no errors are thrown, fix in v4.
-    const textAttributes = await getTextEditPropertiesFromContentEditPlaceHolder(annotation);
+    let textAttributes;
+    try {
+      // Editor to Editor focus causes
+      // getTextEditPropertiesFromContentEditPlaceHolder to hang
+      // no errors are thrown, fix in v4.
+      textAttributes = await getTextEditPropertiesFromContentEditPlaceHolder(annotation);
+    } catch (error) {
+      // Still show the newly selected box (mode and panel) with empty properties, so the panel
+      // never mixes the new box with the previous box's values.
+      console.error('Failed to read content box attributes: ', error);
+      textAttributes = {};
+    }
     setFormat(textAttributes);
     setTextEditProperties(textAttributes);
-    setSelectionMode(annotation.getContentEditType());
+    setSelectionMode(contentEditUtils.getContentEditSelectionMode(annotation));
     annotationRef.current = null;
     if (!isDisabled && !isOpen) {
       dispatch(actions.toggleElement(dataElement));
@@ -170,7 +166,7 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
       const annotation = annotations[0];
       if (action === 'selected') {
         if (annotation.isContentEditPlaceholder()) {
-          setContentEditPanelProperties(annotation);
+          void setContentEditPanelProperties(annotation);
         }
       } else if (action === 'deselected') {
         if (selectedContentBox !== undefined) {
@@ -193,7 +189,7 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
     // session the panel must re-fetch the selected annotation's attributes itself.
     const handleUndoRedoStatusChanged = () => {
       if (!contentEditorRef.current && selectedContentBox && core.getContentEditManager().isInContentEditMode()) {
-        setContentEditPanelProperties(selectedContentBox);
+        void setContentEditPanelProperties(selectedContentBox);
       }
     };
 
@@ -215,38 +211,32 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
       });
     }
 
-    applyPropertyChange({ instance, selectedContentBox, property, value });
+    try {
+      contentEditUtils.applyPropertyChange({ instance, selectedContentBox, property, value });
+    } catch (error) {
+      console.error(`Failed to apply content edit property ${property}: `, error);
+      return;
+    }
 
     if (property === 'TextAlign') {
-      property = 'textAlign';
-      setFormat((format) => ({
-        ...format,
-        [property]: value
-      }));
+      setFormat((format) => contentEditUtils.setFormatValue(format, 'textAlign', value));
     }
   };
 
   const handleTextFormatChange = (updatedDecorator) => () => {
-    if (selectedContentBox) {
-      switch (updatedDecorator) {
-        case 'bold':
-          instance.Core.ContentEdit.toggleBoldContents(selectedContentBox);
-          break;
-        case 'italic':
-          instance.Core.ContentEdit.toggleItalicContents(selectedContentBox);
-          break;
-        case 'underline':
-          instance.Core.ContentEdit.toggleUnderlineContents(selectedContentBox);
-          break;
-        case 'strike':
-          instance.Core.ContentEdit.toggleStrikeContents(selectedContentBox);
-          break;
-      }
+    if (!selectedContentBox) {
+      return;
+    }
 
-      setFormat((format) => ({
-        ...format,
-        [updatedDecorator]: !format[updatedDecorator]
-      }));
+    try {
+      contentEditUtils.toggleTextFormat({
+        instance,
+        selectedContentBox,
+        decorator: updatedDecorator,
+      });
+      setFormat((format) => contentEditUtils.toggleFormatValue(format, updatedDecorator));
+    } catch (error) {
+      console.error(`Failed to toggle ${updatedDecorator}: `, error);
     }
   };
 
@@ -261,66 +251,45 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
       e?.preventDefault();
     }
 
-    if (contentEditorRef.current?.prepareHyperLinkSelection) {
-      await contentEditorRef.current.prepareHyperLinkSelection();
-      return;
-    }
-
-    if (contentEditorRef.current?.loadHyperLinkURL) {
-      await contentEditorRef.current.loadHyperLinkURL();
+    try {
+      await contentEditUtils.prepareHyperlinkSelection(contentEditorRef.current);
+    } catch (error) {
+      console.error('Failed to prepare the hyperlink selection: ', error);
     }
   };
 
   const handleColorChange = async (_, color) => {
-    const selection = window.getSelection();
     const textColor = color?.toHexString?.() || color;
 
-    if (selectedContentBox) {
-      const selectionLength = selection.rangeCount > 0 ? selection.getRangeAt(0) : null;
-      const isParagraphEdit = selectionLength && contentEditorRef.current;
-      if (isParagraphEdit) {
-        const selection = contentEditorRef.current.getCurrentSelection();
-        const lastKnownSelection = contentEditorRef.current.getLastKnownSelection?.();
-        const activeSelection = (selection.endIndex - selection.startIndex) > 0 ? selection : lastKnownSelection;
-        const isValidSelection = activeSelection && (activeSelection.endIndex - activeSelection.startIndex) > 0;
-        if (isValidSelection) {
-          instance.Core.ContentEdit.setTextColor(selectedContentBox, textColor);
-        } else {
-          instance.Core.ContentEdit.setTextAttributes({ 'fontColor': textColor });
-        }
-      } else {
-        instance.Core.ContentEdit.setTextColor(selectedContentBox, textColor);
-      }
+    const selection = window.getSelection();
+    try {
+      contentEditUtils.applyTextColor({
+        instance,
+        selectedContentBox,
+        contentEditor: contentEditorRef.current,
+        textColor,
+        hasDomSelection: selection.rangeCount > 0,
+      });
+      applyFormat('color', textColor);
+    } catch (error) {
+      console.error('Failed to apply text color: ', error);
     }
-    applyFormat('color', textColor);
   };
 
   const handleAddActiveColor = () => {
     if (rgbColor?.toHexString) {
-      const arrayOfColors = new Set([...customColors, rgbColor.toHexString().toLowerCase()]);
-      dispatch(actions.setCustomColors(COLOR_PALETTE_STYLES.TextColor.type, [...arrayOfColors]));
+      dispatch(actions.setCustomColors(
+        COLOR_PALETTE_STYLES.TextColor.type,
+        contentEditUtils.mergeCustomColors(customColors, rgbColor.toHexString()),
+      ));
     }
   };
 
   const handleZOrderChange = (direction) => {
-    if (selectedContentBox) {
-      const editManager = core.getDocumentViewer().getContentEditManager();
-      switch (direction) {
-        case 'bringToFront':
-          editManager.sendToFront(selectedContentBox.getCustomData('contentEditBoxId'));
-          break;
-        case 'sendToBack':
-          editManager.sendToBack(selectedContentBox.getCustomData('contentEditBoxId'));
-          break;
-        case 'bringForward':
-          editManager.bringForward(selectedContentBox.getCustomData('contentEditBoxId'));
-          break;
-        case 'sendBackward':
-          editManager.bringBackward(selectedContentBox.getCustomData('contentEditBoxId'));
-          break;
-        default:
-          break;
-      }
+    try {
+      contentEditUtils.changeZOrder({ core, selectedContentBox, direction });
+    } catch (error) {
+      console.error(`Failed to change z-order (${direction}): `, error);
     }
   };
 
@@ -330,45 +299,22 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
     }
 
     // format the entire editor doesn't trigger the editorTextChanged event, so we set the format state here
-    setFormat({
-      ...format,
-      [formatKey]: value,
-    });
+    setFormat(contentEditUtils.setFormatValue(format, formatKey, value));
   };
 
   const getTextEditPropertiesFromContentEditPlaceHolder = async (annotation) => {
-    const fontMap = {};
-
-    fonts.forEach((font) => {
-      const fontKey = font.replace(/\s+/g, '');
-      fontMap[fontKey] = font;
+    const properties = await contentEditUtils.getTextPropertiesFromPlaceholder({
+      instance,
+      core,
+      annotation,
+      defaultColor: DEFAULT_COLOR,
     });
 
-    const isTextContentPlaceholder = annotation.isContentEditPlaceholder() && annotation.getContentEditType() === instance.Core.ContentEdit.Types.TEXT;
-    if (isTextContentPlaceholder) {
-      const contentBoxId = annotation.getCustomData('contentEditBoxId');
-
-      const editManager = core.getDocumentViewer().getContentEditManager();
-      const attribs = await editManager.getContentBoxAttributes(contentBoxId);
-      const fontName = attribs.fontName;
-      const { bold, italic, underline, fontColors, fontSize, textAlign, strike } = attribs;
-      const color = fontColors?.length > 0 ? new instance.Core.Annotations.Color(fontColors[0].fontColor) : DEFAULT_COLOR;
-
-      if (!fonts.includes(fontName)) {
-        setFonts([...fonts, fontName]);
-      }
-
-      return {
-        Font: fontName,
-        FontSize: fontSize,
-        textAlign,
-        bold,
-        italic,
-        underline,
-        color,
-        strike
-      };
+    if (properties && !fonts.includes(properties.Font)) {
+      setFonts(contentEditUtils.mergeFonts(fonts, [properties.Font]));
     }
+
+    return properties;
   };
 
   const closeTextEditingPanel = () => {
@@ -421,7 +367,7 @@ const TextEditingPanelContainer = ({ dataElement = 'textEditingPanel' }) => {
         handleTextFormatChange={handleTextFormatChange}
         handleColorChange={handleColorChange}
         fonts={fonts}
-        getFontDisplayValue={getFontDisplayValue}
+        getFontDisplayValue={contentEditUtils.getFontDisplayValue}
         handleAddLinkToText={handleAddLinkToText}
         handlePrepareAddLinkToText={handlePrepareAddLinkToText}
         disableLinkButton={!contentEditorRef.current}

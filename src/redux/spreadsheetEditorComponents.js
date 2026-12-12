@@ -1,5 +1,5 @@
 import DataElements from 'constants/dataElement';
-import { ITEM_TYPE, CELL_ADJUSTMENT_FLYOUT_ITEMS, CELL_FORMAT_BUTTONS, CELL_TEXT_WRAP_FLYOUT_ITEMS } from 'src/constants/customizationVariables';
+import { ITEM_TYPE, CELL_ADJUSTMENT_FLYOUT_ITEMS, CELL_FORMAT_BUTTONS, CELL_TEXT_WRAP_FLYOUT_ITEMS, CELL_SORT_FLYOUT_ITEMS } from 'src/constants/customizationVariables';
 
 const defaultSpreadsheetEditorHeaders = {
   'default-top-header': {
@@ -74,6 +74,15 @@ const textWrapButtonsConfig = CELL_TEXT_WRAP_FLYOUT_ITEMS.reduce((acc, item) => 
   if (item === 'divider') {
     return acc;
   }
+  acc[item] = {
+    dataElement: item,
+    type: 'presetButton',
+    buttonType: item,
+  };
+  return acc;
+}, {});
+
+const sortButtonsConfig = CELL_SORT_FLYOUT_ITEMS.reduce((acc, item) => {
   acc[item] = {
     dataElement: item,
     type: 'presetButton',
@@ -166,6 +175,7 @@ const defaultSpreadsheetEditorComponents = {
       'cellBorderColorElement',
       'mergeToggleButton',
       'cellTextWrapButton',
+      'cellSortButton',
       'divider-0.7',
       'cellFormatAsCurrency',
       'cellFormatAsPercent',
@@ -367,6 +377,16 @@ const defaultSpreadsheetEditorComponents = {
 
   ...textWrapButtonsConfig,
 
+  cellSortButton: {
+    dataElement: 'cellSortButton',
+    img: 'ic-sort',
+    title: 'spreadsheetEditor.sort',
+    toggleElement: DataElements.CELL_SORT_FLYOUT,
+    type: 'toggleButton',
+  },
+
+  ...sortButtonsConfig,
+
   fontSizeDropdown: {
     dataElement: 'fontSizeDropdown',
     type: 'fontSizeDropdown',
@@ -429,6 +449,12 @@ const textWrapButtons = CELL_TEXT_WRAP_FLYOUT_ITEMS.map((item) => {
     buttonType: item,
   };
 });
+
+const sortButtons = CELL_SORT_FLYOUT_ITEMS.map((item) => ({
+  dataElement: item,
+  type: 'presetButton',
+  buttonType: item,
+}));
 
 const formatButtons = CELL_FORMAT_BUTTONS.map((item) => {
   if (item === 'divider') {
@@ -536,6 +562,14 @@ const defaultSpreadsheetFlyoutMap = {
         'label': 'spreadsheetEditor.textWrap',
       },
       ...textWrapButtons,
+    ]
+  },
+
+  [DataElements.CELL_SORT_FLYOUT]: {
+    'dataElement': DataElements.CELL_SORT_FLYOUT,
+    'className': 'CellSort',
+    'items': [
+      ...sortButtons,
     ]
   },
 

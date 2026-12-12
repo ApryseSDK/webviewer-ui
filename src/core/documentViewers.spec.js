@@ -14,6 +14,7 @@ import {
   bindToInstance,
   bindApiToInstance,
   createInstanceScopedState,
+  getInstanceIdForAnnotation,
   resetInstances,
 } from './documentViewers';
 
@@ -270,5 +271,55 @@ describe('createInstanceScopedState', () => {
     expect(scoped.get(2).listeners).toEqual([]);
     unregisterInstance(1);
     expect(scoped.get(1).listeners).toEqual([]);
+  });
+});
+
+describe('getInstanceIdForAnnotation', () => {
+  const createViewerOwning = (annotations) => ({
+    getAnnotationManager: () => ({ getAnnotationById: (id) => annotations.find((annotation) => annotation.Id === id) }),
+  });
+
+  it('should return the instance whose annotation manager owns the annotation', () => {
+    const annotation = { Id: 'a1' };
+    const otherInstanceAnnotation = { Id: 'a1' };
+    registerInstance(1);
+    registerInstance(2);
+    setDocumentViewer(1, createViewerOwning([otherInstanceAnnotation]), 1);
+    setDocumentViewer(1, createViewerOwning([annotation]), 2);
+
+    expect(getInstanceIdForAnnotation(annotation)).toBe(2);
+    expect(getInstanceIdForAnnotation(otherInstanceAnnotation)).toBe(1);
+  });
+
+  it('should return undefined for an annotation no instance owns', () => {
+    registerInstance(1);
+    setDocumentViewer(1, createViewerOwning([]), 1);
+
+    expect(getInstanceIdForAnnotation({ Id: 'new' })).toBeUndefined();
+    expect(getInstanceIdForAnnotation(undefined)).toBeUndefined();
+  });
+
+  it('should not trust a cached owner once its instance is unregistered', () => {
+    const annotation = { Id: 'a1' };
+    registerInstance(1);
+    setDocumentViewer(1, createViewerOwning([annotation]), 1);
+    expect(getInstanceIdForAnnotation(annotation)).toBe(1);
+
+    unregisterInstance(1);
+
+    expect(getInstanceIdForAnnotation(annotation)).toBeUndefined();
+  });
+
+  it('should keep resolving an owned annotation without searching again', () => {
+    const annotation = { Id: 'a1' };
+    const viewer = createViewerOwning([annotation]);
+    const getAnnotationManager = jest.spyOn(viewer, 'getAnnotationManager');
+    registerInstance(1);
+    setDocumentViewer(1, viewer, 1);
+
+    getInstanceIdForAnnotation(annotation);
+    getInstanceIdForAnnotation(annotation);
+
+    expect(getAnnotationManager).toHaveBeenCalledTimes(1);
   });
 });

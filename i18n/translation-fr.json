@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Redimensionner le panneau",
+    "resizeNamedPanel": "Redimensionner le panneau {{panelName}}",
+    "resizeNamedPanelValue": "Panneau {{panelName}}, {{width}} pixels",
+    "resizePanelValue": "{{width}} pixels",
     "type": {
       "caret": "manque",
       "custom": "Personnalisé",
@@ -1574,6 +1578,11 @@
     "wrap": "Envelopper",
     "overflow": "Débordement",
     "clip": "Agrafe",
+    "sort": "Trier",
+    "sortAscending": "Trier par ordre croissant",
+    "sortDescending": "Trier par ordre décroissant",
+    "sortByColumnAscending": "Trier par colonne {{column}} (croissant)",
+    "sortByColumnDescending": "Trier par colonne {{column}} (décroissant)",
     "fontSize": {
       "dropdownLabel": "Taille de la police"
     },

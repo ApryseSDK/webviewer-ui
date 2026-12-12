@@ -102,7 +102,7 @@
     gap: 8px;
 
     .modal-label {
-      color: var(--gray-12);
+      color: var(--office-modal-label-text);
     }
 
     .ui__input__wrapper {
@@ -111,7 +111,7 @@
     }
 
     .ui__input {
-      border-color: var(--gray-6);
+      border-color: var(--office-input-border);
       position: relative;
 
       &.ui__input--focused {
@@ -120,7 +120,7 @@
       }
 
       &:has(:disabled) {
-        border-color: var(--gray-5);
+        border-color: var(--office-input-disabled-border);
       }
     }
 
@@ -162,7 +162,7 @@
     padding: 16px;
     display: flex;
     justify-content: flex-end;
-    border-top: 1px solid var(--gray-5);
+    border-top: 1px solid var(--office-modal-footer-divider);
 
     button {
       border: none;

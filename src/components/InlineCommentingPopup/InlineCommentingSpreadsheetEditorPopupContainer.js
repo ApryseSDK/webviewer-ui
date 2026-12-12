@@ -16,11 +16,21 @@ const propTypes = {
   addAttachments: PropTypes.func,
 };
 
-const InlineCommentingSpreadsheetEditorPopupContainer = (props) => (
+// The stylesheet's max-height is more specific than the css prop, so the height limit is passed as a variable it reads.
+const toPopupStyle = (position) => {
+  if (!Number.isFinite(position?.maxHeight)) {
+    return position;
+  }
+  const { maxHeight, ...rest } = position;
+  return { ...rest, '--spreadsheet-comment-popup-max-height': `${maxHeight}px` };
+};
+
+// The popup follows its cell, so dragging is off: a drag offset would be added on top of every new position.
+const InlineCommentingSpreadsheetEditorPopupContainer = ({ position, ...props }) => (
   <InlineCommentingPopup
     {...props}
-    // WVR-12108: the computed position is ignored for now; the stylesheet places the popup at a fixed spot.
-    position={null}
+    position={toPopupStyle(position)}
+    isUndraggable
     containerClassName="InlineCommentingSpreadsheetEditorPopup"
   />
 );

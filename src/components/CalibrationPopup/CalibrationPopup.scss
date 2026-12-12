@@ -9,9 +9,9 @@
 
   width: 220px;
 
-  background: var(--gray-0);
+  background: var(--calibration-background);
 
-  box-shadow: 0px 0px 3px var(--gray-7);
+  box-shadow: 0px 0px 3px var(--calibration-shadow);
   border-radius: 4px;
 
   .calibration-popup-label {
@@ -23,7 +23,7 @@
     margin-top: var(--padding-medium);
 
     &.ui__choice--disabled .ui__choice__label {
-      color: var(--gray-5);
+      color: var(--calibration-text-secondary);
     }
   }
 
@@ -44,7 +44,7 @@
       }
 
       &:focus {
-        border: 1px solid var(--blue-5);
+        border: 1px solid var(--calibration-accent);
       }
 
       .Dropdown__wrapper {

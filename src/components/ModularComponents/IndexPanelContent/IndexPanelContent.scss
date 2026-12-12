@@ -22,11 +22,11 @@
         font-style: normal;
         font-weight: 400;
         line-height: normal;
-        color: var(--red);
+        color: var(--error-text-color);
       }
 
       .ui__input--message-warning {
-        border-color: var(--red);
+        border-color: var(--error-border-color);
       }
     }
 
@@ -85,7 +85,7 @@
       }
 
       &:hover {
-        border: 1px solid var(--blue-6);
+        border: 1px solid var(--index-panel-content-hover-border);
       }
 
       &.hover,
@@ -94,7 +94,7 @@
       }
 
       &.selected {
-        border: 1px solid var(--blue-5);
+        border: 1px solid var(--index-panel-content-selected-border);
       }
     }
 
@@ -190,11 +190,11 @@
       &:disabled,
       &.disabled {
         cursor: not-allowed;
-        background-color: var(--blue-5) !important;
+        background-color: var(--index-panel-content-disabled-background) !important;
         opacity: 0.5;
 
         span {
-          color: var(--gray-0);
+          color: var(--index-panel-content-disabled-text);
         }
       }
     }

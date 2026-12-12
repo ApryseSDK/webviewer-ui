@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Resize panel",
+    "resizeNamedPanel": "Resize {{panelName}} panel",
+    "resizeNamedPanelValue": "{{panelName}} panel, {{width}} pixels",
+    "resizePanelValue": "{{width}} pixels",
     "type": {
       "caret": "Caret",
       "custom": "Custom",
@@ -1574,6 +1578,11 @@
     "wrap": "Wrap",
     "overflow": "Overflow",
     "clip": "Clip",
+    "sort": "Sort",
+    "sortAscending": "Sort ascending",
+    "sortDescending": "Sort descending",
+    "sortByColumnAscending": "Sort by column {{column}} (Ascending)",
+    "sortByColumnDescending": "Sort by column {{column}} (Descending)",
     "fontSize": {
       "dropdownLabel": "Font Size"
     },

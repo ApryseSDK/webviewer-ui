@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "調整面板大小",
+    "resizeNamedPanel": "調整{{panelName}}面板大小",
+    "resizeNamedPanelValue": "{{panelName}}面板，{{width}} 像素",
+    "resizePanelValue": "{{width}} 像素",
     "type": {
       "caret": "缺乏",
       "custom": "風俗",
@@ -1574,6 +1578,11 @@
     "wrap": "裹",
     "overflow": "溢出",
     "clip": "夾子",
+    "sort": "排序",
+    "sortAscending": "遞增排序",
+    "sortDescending": "遞減排序",
+    "sortByColumnAscending": "依欄 {{column}} 排序（遞增）",
+    "sortByColumnDescending": "依欄 {{column}} 排序（遞減）",
     "fontSize": {
       "dropdownLabel": "字體大小"
     },

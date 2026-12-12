@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Ubah saiz anak tetingkap",
+    "resizeNamedPanel": "Ubah saiz anak tetingkap {{panelName}}",
+    "resizeNamedPanelValue": "Anak tetingkap {{panelName}}, {{width}} piksel",
+    "resizePanelValue": "{{width}} piksel",
     "type": {
       "caret": "kekurangan",
       "custom": "Adat",
@@ -1183,7 +1187,7 @@
       "unknown": "tidak diketahui."
     },
     "summaryBox": {
-      "summary": "{{jenis}} digital ialah {{status}}",
+      "summary": "{{type}} digital ialah {{status}}",
       "signedBy": ", ditandatangani oleh {{name}}"
     }
   },
@@ -1574,6 +1578,11 @@
     "wrap": "Bungkus",
     "overflow": "Limpahan",
     "clip": "Klip",
+    "sort": "Isih",
+    "sortAscending": "Isih menaik",
+    "sortDescending": "Isih menurun",
+    "sortByColumnAscending": "Isih mengikut lajur {{column}} (menaik)",
+    "sortByColumnDescending": "Isih mengikut lajur {{column}} (menurun)",
     "fontSize": {
       "dropdownLabel": "Saiz Font"
     },

@@ -409,6 +409,9 @@ const DataElements = {
   CELL_TEXT_WRAP_BUTTON: 'cellTextWrapButton',
   CELL_TEXT_WRAP_FLYOUT: 'cellTextWrapFlyout',
 
+  // Cell Sort
+  CELL_SORT_FLYOUT: 'cellSortFlyout',
+
   // Rubber Stamp Panel
   CREATE_RUBBER_STAMP_BUTTON_WRAP: 'createRubberStampButtonWrap',
   CREATE_RUBBER_STAMP_BUTTON: 'createRubberStampButton',

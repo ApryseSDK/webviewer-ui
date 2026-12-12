@@ -6,7 +6,7 @@ import { isMobileSize } from 'helpers/getDeviceSize';
 import Icon from 'components/Icon';
 import actions from 'actions';
 import './Panel.scss';
-import { panelMinWidth, RESIZE_BAR_WIDTH } from 'constants/panel';
+import { panelMinWidth, RESIZE_BAR_WIDTH, panelData, panelNames } from 'constants/panel';
 import ResizeBar from 'components/ResizeBar';
 import { isIE } from 'helpers/device';
 import MobilePanelWrapper from '../ModularComponents/MobilePanelWrapper';
@@ -16,10 +16,19 @@ import useIsRTL from 'hooks/useIsRTL';
 import { css } from '@emotion/react';
 import ErrorBoundaryComponent from 'components/ErrorBoundaryComponent';
 import COMPONENT_TYPES from 'constants/componentTypes';
+import { useTranslation } from 'react-i18next';
 
 const DesktopPanel = ({ children }) => {
   const { dataElement, isCustom, location } = children.props;
   const isMobile = isMobileSize();
+  const { t } = useTranslation();
+  // The tab panel hosts several tabs, so it is named after the active one.
+  const activeTabPanelTab = useSelector((state) => (
+    dataElement === panelNames.TABS ? selectors.getActiveTabInPanel(state, panelNames.TABS) : undefined
+  ));
+  // Built-in panels have a translated title. Custom panels fall back to the generic resize label.
+  const namedPanel = dataElement === panelNames.TABS ? activeTabPanelTab : dataElement;
+  const panelName = panelData[namedPanel]?.title ? t(panelData[namedPanel].title) : undefined;
 
   const currentWidth = useSelector((state) => selectors.getPanelWidth(state, dataElement));
   const isInDesktopOnlyMode = useSelector(selectors.isInDesktopOnlyMode);
@@ -87,7 +96,7 @@ const DesktopPanel = ({ children }) => {
     >
       {isCustom && isPanelOnRightSide && !isInDesktopOnlyMode && !isMobile &&
         <ResizeBar minWidth={panelMinWidth} dataElement={`${dataElement}ResizeBar`} onResize={onResize}
-          leftDirection={true} />}
+          leftDirection={true} width={currentWidth} panelName={panelName} />}
       <div className={`ModularPanel-container ${dataElement}`} css={containerCss}>
         {shouldUseMobilePanel && (
           <div className="close-container">
@@ -109,7 +118,7 @@ const DesktopPanel = ({ children }) => {
         </ErrorBoundaryComponent>
       </div>
       {isCustom && isPanelOnLeftSide && !isInDesktopOnlyMode && !isMobile &&
-        <ResizeBar minWidth={panelMinWidth} dataElement={`${dataElement}ResizeBar`} onResize={onResize} />}
+        <ResizeBar minWidth={panelMinWidth} dataElement={`${dataElement}ResizeBar`} onResize={onResize} width={currentWidth} panelName={panelName} />}
     </div>
   );
 };

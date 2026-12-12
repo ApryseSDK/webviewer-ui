@@ -9,7 +9,9 @@ export default (callback = () => {}, deps) => {
       return;
     }
 
-    return callback();
+    const cleanup = callback();
+    // Only a function is a valid cleanup; React 18+ calls any other non-undefined value (e.g. an async callback's Promise).
+    return typeof cleanup === 'function' ? cleanup : undefined;
   // eslint-disable-next-line
   }, deps);
 };

@@ -3,8 +3,15 @@ import { createInstanceScopedState } from 'core/documentViewers';
 
 const zoomLimits = createInstanceScopedState(() => ({ minZoom: 0.05, maxZoom: 99.99 }));
 const MAX_OFFICE_EDITOR_ZOOM = 2;
+const MIN_OFFICE_EDITOR_ZOOM = 0.1;
 
-export const getMinZoomLevel = () => zoomLimits.get().minZoom;
+export const getMinZoomLevel = () => {
+  const { minZoom } = zoomLimits.get();
+  if (isOfficeEditorMode()) {
+    return Math.max(minZoom, MIN_OFFICE_EDITOR_ZOOM);
+  }
+  return minZoom;
+};
 
 export const setMinZoomLevel = (zoom) => {
   zoomLimits.get().minZoom = zoom;

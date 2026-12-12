@@ -36,12 +36,12 @@
 
       .keyboard-shortcut {
         height: 100%;
-        color: var(--gray-7);
+        color: var(--settings-shortcut-text);
         display: flex;
         direction: ltr;
         align-items: center;
         justify-content: center;
-        background: var(--gray-2);
+        background: var(--settings-shortcut-background);
         border-radius: 4px;
 
         span:not(:last-child) {
@@ -57,7 +57,7 @@
         position: absolute;
         inset-block-end: 50px;
         font-size: 13px;
-        color: var(--red);
+        color: var(--error-text-color);
         width: calc(100% - 32px);
         display: flex;
         justify-content: center;

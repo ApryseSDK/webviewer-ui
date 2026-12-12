@@ -5,10 +5,11 @@ import setAnnotationRichTextStyle from 'helpers/setAnnotationRichTextStyle';
 import { setAnnotationAttachments } from 'helpers/ReplyAttachmentManager';
 import { setReplyDraftForExport, clearReplyDraftForExport, clearAllReplyDraftsForExport } from 'helpers/replyDraftExportStore';
 import { markAutosaveDraftReply, clearAutosaveDraftReply } from 'helpers/autosaveDraftReply';
-import { OFFICE_EDITOR_COMMENT_KEY } from 'src/constants/officeEditor';
 import useCore from 'hooks/useCore';
 import { useSelector } from 'react-redux';
 import selectors from 'selectors';
+import getNotesPanelModeStrategy from 'helpers/getNotesPanelModeStrategy';
+import { NotesPanelMode } from 'constants/notesPanelModeStrategies';
 import NoteContext from 'components/Note/Context';
 import { AUTOSAVE_DRAFT_REPLY_SOURCE, AUTOSAVE_DRAFT_REPLY_COMMIT_SOURCE } from 'constants/autosave';
 import { BEFORE_FILE_DOWNLOAD, AFTER_FILE_DOWNLOAD } from 'constants/downloads';
@@ -32,6 +33,9 @@ const clearAllDraftsForViewer = (drafts, viewerKey) => {
 const useReplyAutosave = ({
   annotation,
   textareaRef,
+  modeStrategy,
+  strategyReplyOptions,
+  isReplyAllowed,
 }) => {
   const [localReplyValue, setLocalReplyValue] = useState('');
   const [showAutosaved, setShowAutosaved] = useState(false);
@@ -40,6 +44,8 @@ const useReplyAutosave = ({
   // Timers and Core callbacks fire outside any instance scope, so resolve the instance here rather than at call time.
   const instanceId = useContext(InstanceIdContext) ?? getCurrentInstanceId();
   const drafts = replyDraftsByInstance.get(instanceId);
+  const resolvedReplyStrategy = modeStrategy || getNotesPanelModeStrategy(NotesPanelMode.DEFAULT);
+  const supportsReplyAutosave = resolvedReplyStrategy.supportsReplyAutosave(strategyReplyOptions);
 
   const autosaveReplyAnnotationRef = useRef(null);
   const autosaveReplyAttachedToParentRef = useRef(false);
@@ -59,7 +65,6 @@ const useReplyAutosave = ({
   const isMentionEnabled = useSelector(selectors.getIsMentionEnabled);
 
   const {
-    isOfficeEditorCommentAnnotation,
     setPendingReply,
     pendingReplyMap,
     pendingAttachmentMap,
@@ -88,9 +93,9 @@ const useReplyAutosave = ({
     clearReplyDraftForExport(documentViewerKey, annotationId, instanceId);
   }, [drafts, instanceId]);
 
-  // Restore draft on mount / annotation change (skip for Office Editor comments)
+  // Restore draft on mount / annotation change when local reply autosave applies.
   useEffect(() => {
-    if (isOfficeEditorCommentAnnotation) {
+    if (!supportsReplyAutosave) {
       return;
     }
     resetDraftReplyTracking();
@@ -114,11 +119,11 @@ const useReplyAutosave = ({
     } else {
       setLocalReplyValue('');
     }
-  }, [annotation.Id, activeDocumentViewerKey, autosaveEnabled, drafts, resetDraftReplyTracking, textareaRef, isOfficeEditorCommentAnnotation]);
+  }, [annotation.Id, activeDocumentViewerKey, autosaveEnabled, drafts, resetDraftReplyTracking, textareaRef, supportsReplyAutosave]);
 
-  // Skip download flow handling for Office Editor comments
+  // Skip download flow handling when local reply autosave does not apply.
   useEffect(() => {
-    if (isOfficeEditorCommentAnnotation) {
+    if (!supportsReplyAutosave) {
       return;
     }
     const onBeforeFileDownload = (event) => {
@@ -137,11 +142,11 @@ const useReplyAutosave = ({
       window.removeEventListener(BEFORE_FILE_DOWNLOAD, onBeforeFileDownload);
       window.removeEventListener(AFTER_FILE_DOWNLOAD, onAfterFileDownload);
     };
-  }, [activeDocumentViewerKey, isOfficeEditorCommentAnnotation]);
+  }, [activeDocumentViewerKey, supportsReplyAutosave]);
 
-  // Clear draft when the document is reloaded or unloaded (skip for Office Editor comments)
+  // Clear local autosave drafts when the document is reloaded or unloaded.
   useEffect(() => {
-    if (isOfficeEditorCommentAnnotation) {
+    if (!supportsReplyAutosave) {
       return;
     }
     const onDocumentTeardown = () => {
@@ -156,13 +161,7 @@ const useReplyAutosave = ({
       core.removeEventListener('beforeDocumentLoaded', onDocumentTeardown, activeDocumentViewerKey);
       core.removeEventListener('documentUnloaded', onDocumentTeardown, activeDocumentViewerKey);
     };
-  }, [core, activeDocumentViewerKey, annotation.Id, clearStoredDraft, drafts, instanceId, resetDraftReplyTracking, isOfficeEditorCommentAnnotation]);
-
-  const getResolvedOfficeEditorCommentId = useCallback(() => {
-    const officeEditorCommentId = annotation.getCustomData(OFFICE_EDITOR_COMMENT_KEY);
-    const resolvedCommentId = Number.parseInt(officeEditorCommentId, 10);
-    return Number.isNaN(resolvedCommentId) ? null : resolvedCommentId;
-  }, [annotation]);
+  }, [core, activeDocumentViewerKey, annotation.Id, clearStoredDraft, drafts, instanceId, resetDraftReplyTracking, supportsReplyAutosave]);
 
   // Builds and styles a new reply annotation for the commit path.
   const createCommittedReplyAnnotation = useCallback((draftText) => {
@@ -175,14 +174,6 @@ const useReplyAutosave = ({
     }
     return replyAnnotation;
   }, [annotation, isMentionEnabled, core, textareaRef]);
-
-  const commitOfficeEditorAutosavedReply = useCallback(async (draftText) => {
-    const resolvedCommentId = getResolvedOfficeEditorCommentId();
-    if (resolvedCommentId === null) {
-      return;
-    }
-    await core.getOfficeEditor().getCommentManager().addCommentReply(resolvedCommentId, draftText);
-  }, [getResolvedOfficeEditorCommentId]);
 
   const attachDraftReply = useCallback((replyAnnotation) => {
     if (!autosaveReplyAttachedToParentRef.current) {
@@ -227,7 +218,12 @@ const useReplyAutosave = ({
   }, [core]);
 
   const commitAutosavedReply = useCallback(async () => {
-    if (!autosaveEnabled || isCommittingAutosaveRef.current || isSubmitClickRef.current) {
+    if (
+      !autosaveEnabled ||
+      isCommittingAutosaveRef.current ||
+      isSubmitClickRef.current ||
+      !isReplyAllowed
+    ) {
       return;
     }
     const draftText = (drafts.get(makeDraftKey(activeDocumentViewerKey, annotation.Id)) || '').trim();
@@ -241,25 +237,38 @@ const useReplyAutosave = ({
     committedAutosaveSignatureRef.current = signature;
     isCommittingAutosaveRef.current = true;
     try {
-      if (isOfficeEditorCommentAnnotation) {
-        await commitOfficeEditorAutosavedReply(draftText);
-      } else if (autosaveReplyAttachedToParentRef.current && autosaveReplyAnnotationRef.current) {
-        clearAutosaveDraftReply(autosaveReplyAnnotationRef.current);
-        if (autosaveReplyAddedToManagerRef.current) {
-          core.getAnnotationManager(activeDocumentViewerKey).trigger('annotationChanged', [[autosaveReplyAnnotationRef.current], 'modify', { source: AUTOSAVE_DRAFT_REPLY_COMMIT_SOURCE }]);
-        } else {
-          core.addAnnotations([autosaveReplyAnnotationRef.current], activeDocumentViewerKey);
-          autosaveReplyAddedToManagerRef.current = true;
-        }
-        await setAnnotationAttachments(autosaveReplyAnnotationRef.current, pendingAttachmentMap[annotation.Id]);
-      } else {
-        const replyAnnotation = createCommittedReplyAnnotation(draftText);
-        await setAnnotationAttachments(replyAnnotation, pendingAttachmentMap[annotation.Id]);
-        if (isMentionEnabled) {
-          core.addAnnotations([replyAnnotation], activeDocumentViewerKey);
-        } else {
-          core.getAnnotationManager(activeDocumentViewerKey).trigger('annotationChanged', [[replyAnnotation], 'modify', {}]);
-        }
+      const didPost = await resolvedReplyStrategy.postReply({
+        ...strategyReplyOptions,
+        annotation,
+        text: draftText,
+        core,
+        documentViewerKey: activeDocumentViewerKey,
+        onEditorReplyPosted: detachDraftReply,
+        postDefaultReply: async () => {
+          if (autosaveReplyAttachedToParentRef.current && autosaveReplyAnnotationRef.current) {
+            clearAutosaveDraftReply(autosaveReplyAnnotationRef.current);
+            if (autosaveReplyAddedToManagerRef.current) {
+              core.getAnnotationManager(activeDocumentViewerKey).trigger('annotationChanged', [[autosaveReplyAnnotationRef.current], 'modify', { source: AUTOSAVE_DRAFT_REPLY_COMMIT_SOURCE }]);
+            } else {
+              core.addAnnotations([autosaveReplyAnnotationRef.current], activeDocumentViewerKey);
+              autosaveReplyAddedToManagerRef.current = true;
+            }
+            await setAnnotationAttachments(autosaveReplyAnnotationRef.current, pendingAttachmentMap[annotation.Id]);
+            return;
+          }
+
+          const replyAnnotation = createCommittedReplyAnnotation(draftText);
+          await setAnnotationAttachments(replyAnnotation, pendingAttachmentMap[annotation.Id]);
+          if (isMentionEnabled) {
+            core.addAnnotations([replyAnnotation], activeDocumentViewerKey);
+          } else {
+            core.getAnnotationManager(activeDocumentViewerKey).trigger('annotationChanged', [[replyAnnotation], 'modify', {}]);
+          }
+        },
+      });
+      if (!didPost) {
+        committedAutosaveSignatureRef.current = '';
+        return;
       }
       clearStoredDraft(annotation.Id, activeDocumentViewerKey);
       setPendingReply('', annotation.Id);
@@ -279,28 +288,30 @@ const useReplyAutosave = ({
     activeDocumentViewerKey,
     drafts,
     annotation.Id,
-    isOfficeEditorCommentAnnotation,
     isMentionEnabled,
     pendingAttachmentMap,
     setPendingReply,
     clearAttachments,
-    commitOfficeEditorAutosavedReply,
+    resolvedReplyStrategy,
+    strategyReplyOptions,
+    isReplyAllowed,
+    detachDraftReply,
     createCommittedReplyAnnotation,
     clearStoredDraft,
     core,
     resetDraftReplyTracking,
   ]);
 
-  // Only set up commit-on-unmount for non-office comments
+  // Only set up commit-on-unmount when local reply autosave applies.
   useEffect(() => {
-    if (isOfficeEditorCommentAnnotation) {
+    if (!supportsReplyAutosave) {
       return;
     }
     commitAutosavedReplyRef.current = commitAutosavedReply;
-  }, [commitAutosavedReply, isOfficeEditorCommentAnnotation]);
+  }, [commitAutosavedReply, supportsReplyAutosave]);
 
   useEffect(() => {
-    if (isOfficeEditorCommentAnnotation) {
+    if (!supportsReplyAutosave) {
       return;
     }
     return () => {
@@ -313,11 +324,11 @@ const useReplyAutosave = ({
         }
       }
     };
-  }, [isOfficeEditorCommentAnnotation]);
+  }, [supportsReplyAutosave]);
 
-  // Debounced autosave triggered by each keystroke (skip for Office Editor comments)
+  // Debounced autosave triggered by each keystroke when the strategy supports it.
   useEffect(() => {
-    if (!autosaveEnabled || isOfficeEditorCommentAnnotation) {
+    if (!autosaveEnabled || !supportsReplyAutosave) {
       return;
     }
     const autosave = debounce(async () => {
@@ -388,7 +399,7 @@ const useReplyAutosave = ({
     pendingAutosaveRef.current = autosave;
     autosave();
     return () => autosave.cancel();
-  }, [localReplyValue, autosaveEnabled, autosaveInterval, attachDraftReply, clearStoredDraft, detachDraftReply, drafts, instanceId, resetDraftReplyTracking, isOfficeEditorCommentAnnotation]);
+  }, [localReplyValue, autosaveEnabled, autosaveInterval, attachDraftReply, clearStoredDraft, detachDraftReply, drafts, instanceId, resetDraftReplyTracking, supportsReplyAutosave]);
 
   // Hide the "Saved" indicator after a short delay.
   useEffect(() => {

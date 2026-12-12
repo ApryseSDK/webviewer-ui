@@ -15,6 +15,15 @@ describe('officeEditorAnnotationsHelper', () => {
       expect(result).toBe(123);
     });
 
+    it.each([' 12 ', '-1'])('Should preserve legacy Number conversion for %s', (value) => {
+      expect(parseRecordId(value)).toBe(Number(value));
+    });
+
+    it('Should preserve numeric conversion above the safe integer limit', () => {
+      const expectedId = Number('9007199254740992');
+      expect(parseRecordId('9007199254740992')).toBe(expectedId);
+    });
+
     it('Should return null and warn for a non-numeric string', () => {
       const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
       const result = parseRecordId('abc');

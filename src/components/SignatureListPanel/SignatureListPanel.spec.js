@@ -61,6 +61,32 @@ describe('SignatureListPanel component', () => {
     });
   });
 
+  it('virtualizes flyout signatures and preserves their original indexes', async () => {
+    const savedSignatures = createSavedSignatures(STRESS_TEST_ITEM_COUNT);
+    const onFullSignatureSetHandler = jest.fn();
+
+    const { container } = render(
+      <SavedSignaturesWithRedux
+        savedSignatures={savedSignatures}
+        onFullSignatureSetHandler={onFullSignatureSetHandler}
+        onInitialsSetHandler={jest.fn()}
+        deleteHandler={jest.fn()}
+        currentlySelectedSignature={0}
+        isDeleteDisabled={false}
+        signatureMode={SignatureModes.FULL_SIGNATURE}
+        isFlyout
+      />
+    );
+
+    const deleteButtons = await screen.findAllByRole('button', { name: 'Delete' });
+    expect(deleteButtons.length).toBeLessThan(savedSignatures.length);
+    expect(container.querySelector('.saved-signatures-virtuoso.saved-signatures-virtuoso-flyout')).toBeInTheDocument();
+
+    const signatureButtons = container.querySelectorAll('.signature-row-content.full-signature');
+    userEvent.click(signatureButtons[1]);
+    expect(onFullSignatureSetHandler).toHaveBeenCalledWith(1);
+  });
+
   it('virtualizes saved signatures under stress', async () => {
     const savedSignatures = createSavedSignatures(STRESS_TEST_ITEM_COUNT);
 

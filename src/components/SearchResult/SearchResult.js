@@ -202,6 +202,8 @@ function SearchResult(props) {
       rowRenderer={rowRenderer}
       ref={listRef}
       scrollToIndex={activeResultIndex - 1}
+      // react-virtualized 9.22.6 changed this default to 'row'; keep the previous markup.
+      containerRole='rowgroup'
     />
   );
 }

@@ -15,7 +15,7 @@
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: 1px solid var(--gray-6);
+    border-bottom: 1px solid var(--signature-input-border);
     border-radius: 0;
     text-align: center;
     height: 85px;
@@ -32,7 +32,7 @@
 
   &-input:focus {
     border: none;
-    border-bottom: 1px solid var(--gray-6);
+    border-bottom: 1px solid var(--signature-input-border);
   }
 
   &-inner-container {

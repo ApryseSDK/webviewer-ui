@@ -19,7 +19,7 @@ export const BothToastsAtOnce = () => {
 
   return (
     <div style={{ height: '400px' }}>
-      <p style={{ padding: '16px', color: 'var(--gray-7)' }}>
+      <p style={{ padding: '16px', color: 'var(--stories-error-text)' }}>
         Both error toasts visible at the same time. Each × should dismiss only its own toast.
       </p>
 

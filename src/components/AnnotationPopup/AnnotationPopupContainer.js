@@ -5,7 +5,7 @@ import { saveAs } from 'file-saver';
 
 import useCore from 'hooks/useCore';
 import useInstanceDebouncedCallback from 'hooks/useInstanceDebouncedCallback';
-import { getAnnotationPopupPositionBasedOn } from 'helpers/getPopupPosition';
+import useAnnotationPopupPosition from 'hooks/useAnnotationPopupPosition';
 import applyRedactions from 'helpers/applyRedactions';
 import { isMobile, isIE } from 'helpers/device';
 import { getOpenedWarningModal, getOpenedColorPicker, getDatePicker } from 'helpers/getElements';
@@ -21,7 +21,6 @@ import { ITEM_RENDER_PREFIXES } from 'constants/customizationVariables';
 import AnnotationPopup from './AnnotationPopup';
 
 import './AnnotationPopup.scss';
-import { isAnnotationRenderedInDisplayMode } from 'src/helpers/isAnnotationRenderedInDisplayMode';
 
 const { ToolNames } = window.Core.Tools;
 const { Annotations } = window.Core;
@@ -47,6 +46,7 @@ const propTypes = {
   includesFormFieldAnnotation: PropTypes.bool,
   closePopup: PropTypes.func,
   widgetThatOpenedPopupRef: PropTypes.object,
+  closePopupForStylePanel: PropTypes.func,
 };
 
 const AnnotationPopupContainer = ({
@@ -62,6 +62,7 @@ const AnnotationPopupContainer = ({
   includesFormFieldAnnotation,
   closePopup,
   widgetThatOpenedPopupRef,
+  closePopupForStylePanel,
 }) => {
   const { core } = useCore();
   const isDisabled = useSelector((state) => selectors.isElementDisabled(state, DataElements.ANNOTATION_POPUP));
@@ -87,10 +88,17 @@ const AnnotationPopupContainer = ({
   const stylePanelInFlyout = useSelector((state) => selectors.getIsPanelInFlyout(state, ITEM_RENDER_PREFIXES.STYLE_PANEL, [DataElements.MULTI_SELECT_STYLE_PANEL_FLYOUT]));
   const isStylePanelFlyoutOpen = useSelector((state) => selectors.isElementOpen(state, stylePanelInFlyout?.dataElement));
   const dispatch = useDispatch();
-  const [position, setPosition] = useState({ left: 0, top: 0 });
   const [isVisible, setIsVisible] = useState(false);
   const [isCalibrationPopupOpen, setCalibrationPopupOpen] = useState(false);
   const popupRef = useRef();
+  const { position } = useAnnotationPopupPosition({
+    focusedAnnotation,
+    popupRef,
+    activeDocumentViewerKey,
+    isNotesPanelDisabled,
+    isDatePickerMount,
+    canModify,
+  });
 
   const isFocusedAnnotationSelected = isRightClickAnnotationPopupEnabled ? core.isAnnotationSelected(focusedAnnotation, activeDocumentViewerKey) : true;
   const annotManager = core.getAnnotationManager(activeDocumentViewerKey);
@@ -109,7 +117,7 @@ const AnnotationPopupContainer = ({
       }
     }
     if (!stylePanelInFlyout) {
-      closePopup();
+      closePopupForStylePanel();
     }
   };
 
@@ -140,48 +148,17 @@ const AnnotationPopupContainer = ({
     }, [isRightClickAnnotationPopupEnabled])
   );
 
-  const setPopupPosition = () => {
-    const visiblePages = core.getDisplayModeObject().getVisiblePages();
-    const isFocusableInCurrentDisplayMode = isAnnotationRenderedInDisplayMode(core, focusedAnnotation);
-    if (popupRef.current && isFocusableInCurrentDisplayMode && focusedAnnotation) {
-      setPosition(getAnnotationPopupPositionBasedOn(focusedAnnotation, popupRef, activeDocumentViewerKey));
-    } else if (!isNotesPanelDisabled && !isFocusableInCurrentDisplayMode) {
-      const annotations = core.getSelectedAnnotations();
-      const annotationInPage = annotations.find(
-        (annotation) => visiblePages.includes(annotation.PageNumber)
-      );
-      setPosition(getAnnotationPopupPositionBasedOn(annotationInPage, popupRef, activeDocumentViewerKey));
-    }
-  };
-
-  const handleResize = useInstanceDebouncedCallback(() => {
-    if (AnnotationPopupContainer) {
-      setPopupPosition();
-    }
-  }, sixtyFramesPerSecondIncrement, { 'trailing': true, 'leading': false });
-
   const handleVisibility = useInstanceDebouncedCallback(() => {
     if (AnnotationPopupContainer) {
       setIsVisible(isFocusedAnnotationSelected);
     }
   }, sixtyFramesPerSecondIncrement * 2, { 'trailing': true, 'leading': false });
 
-  useEffect(() => {
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
-  // useLayoutEffect here to avoid flashing issue when popup is close and open on scroll
   useLayoutEffect(() => {
     if (focusedAnnotation || isDatePickerMount) {
-      handleResize();
       setIsVisible(false);
       handleVisibility();
     }
-    // canModify is needed here because the effect from useOnAnnotationPopupOpen hook will run again and determine which button to show, which in turn change the popup size and will need to recalculate position
   }, [focusedAnnotation, isDatePickerMount, canModify, activeDocumentViewerKey]);
 
   useEffect(() => {

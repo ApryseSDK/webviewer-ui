@@ -14,8 +14,8 @@
   .resetToDefaultColor.Button {
     grid-column: 1 / -1;
     width: 100%;
-    color: var(--blue-5);
-    border: solid 1px var(--blue-5);
+    color: var(--color-palette-accent);
+    border: solid 1px var(--color-palette-accent);
     border-radius: 4px;
   }
 

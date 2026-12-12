@@ -28,6 +28,7 @@ import { css } from '@emotion/react';
 
 const dataTransferWebViewerFrameKey = 'dataTransferWebViewerFrame';
 
+const ZOOM_RANGE_MIN = '100';
 const ZOOM_RANGE_MAX = '1000';
 const ZOOM_RANGE_STEP = '50';
 const MAX_COLUMNS = 16;
@@ -575,6 +576,11 @@ const ThumbnailsPanel = ({ dataElement, panelSelector = dataElement, parentDataE
   };
 
   const onRightClick = (event, pageIndex) => {
+    // Page manipulation is unsupported for WebViewer Server documents without client-side rendering
+    if (core.getDocument()?.isWebViewerServerDocument()) {
+      return;
+    }
+
     event.preventDefault();
     core.setCurrentPage(pageIndex + 1);
     if (!selectedPageIndexes.includes(pageIndex)) {
@@ -629,7 +635,7 @@ const ThumbnailsPanel = ({ dataElement, panelSelector = dataElement, parentDataE
     });
     const allowPageOperationsUI = !(isReaderMode || isDocumentReadOnly || isViewOnly || isContentEditingEnabled);
     return (
-      <div role="row" aria-label="row" className={className} key={key} css={ style }>
+      <div role="row" aria-label="row" className={className} key={key} css={style}>
         {new Array(numberOfColumns).fill().map((_, columnIndex) => {
           const thumbIndex = index * numberOfColumns + columnIndex;
           const allowDragAndDrop = allowPageOperationsUI && (isThumbnailMergingEnabled || isThumbnailReorderingEnabled);
@@ -686,15 +692,24 @@ const ThumbnailsPanel = ({ dataElement, panelSelector = dataElement, parentDataE
     setNumberOfColumns(Math.min(MAX_COLUMNS, Math.max(1, Math.floor(width / thumbnailSize))));
   };
 
+  const canZoomOut = thumbnailSize > Number(ZOOM_RANGE_MIN);
+  const canZoomIn = thumbnailSize < Number(ZOOM_RANGE_MAX);
+  const zoomOutSize = Math.max(thumbnailSize - Number(ZOOM_RANGE_STEP), Number(ZOOM_RANGE_MIN));
+  const zoomInSize = Math.min(thumbnailSize + Number(ZOOM_RANGE_STEP), Number(ZOOM_RANGE_MAX));
+
   const thumbnailHeight = isThumbnailControlDisabled ? Number(thumbnailSize) + 50 : Number(thumbnailSize) + 80;
   const thumbnailAutoScrollAreaStyle = css({
     'height': `${hoverAreaHeight}px`,
   });
 
   const onSliderChange = (_, value) => {
-    let zoomValue = Number(value) * ZOOM_RANGE_MAX;
-    if (zoomValue < 100) {
-      zoomValue = 100;
+    // Round to avoid floating point artifacts (e.g. 0.57 * 1000 = 570.0000000000001) in the size and its announcement
+    let zoomValue = Math.round(Number(value) * Number(ZOOM_RANGE_MAX));
+    if (zoomValue < Number(ZOOM_RANGE_MIN)) {
+      zoomValue = Number(ZOOM_RANGE_MIN);
+    }
+    if (zoomValue > Number(ZOOM_RANGE_MAX)) {
+      zoomValue = Number(ZOOM_RANGE_MAX);
     }
 
     setThumbnailSize(zoomValue);
@@ -709,11 +724,12 @@ const ThumbnailsPanel = ({ dataElement, panelSelector = dataElement, parentDataE
           title="action.zoomOut"
           hideTooltipShortcut
           onClick={() => {
-            if (thumbnailSize - ZOOM_RANGE_STEP > ZOOM_RANGE_STEP) {
-              setThumbnailSize(thumbnailSize - ZOOM_RANGE_STEP);
+            if (canZoomOut) {
+              setThumbnailSize(zoomOutSize);
               updateNumberOfColumns();
             }
           }}
+          onClickAnnouncement={`${t('action.zoom')} ${canZoomOut ? zoomOutSize : thumbnailSize}`}
           dataElement="zoomThumbOutButton"
         />
         {
@@ -724,7 +740,7 @@ const ThumbnailsPanel = ({ dataElement, panelSelector = dataElement, parentDataE
             min={0}
             max={1}
             step={0.01}
-            value={thumbnailSize / 1000}
+            value={thumbnailSize / Number(ZOOM_RANGE_MAX)}
             getDisplayValue={() => thumbnailSize}
             onSliderChange={onSliderChange}
             shouldHideSliderTitle={true}
@@ -736,11 +752,12 @@ const ThumbnailsPanel = ({ dataElement, panelSelector = dataElement, parentDataE
           title="action.zoomIn"
           hideTooltipShortcut
           onClick={() => {
-            if (thumbnailSize + Number(ZOOM_RANGE_STEP) < 1001) {
-              setThumbnailSize(thumbnailSize + Number(ZOOM_RANGE_STEP));
+            if (canZoomIn) {
+              setThumbnailSize(zoomInSize);
               updateNumberOfColumns();
             }
           }}
+          onClickAnnouncement={`${t('action.zoom')} ${canZoomIn ? zoomInSize : thumbnailSize}`}
           dataElement="zoomThumbInButton"
         />
       </div>}
@@ -777,6 +794,8 @@ const ThumbnailsPanel = ({ dataElement, panelSelector = dataElement, parentDataE
                 // Ensure we show the current page in the thumbnails when we open the panel
                 scrollToIndex={Math.floor((currentPage - 1) / numberOfColumns)}
                 role='grid'
+                // react-virtualized 9.22.6 changed this default to 'row'; keep the previous markup.
+                containerRole='rowgroup'
                 aria-label={t('component.thumbnailsPanel')}
                 tabIndex={-1}
               />

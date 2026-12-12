@@ -1,8 +1,16 @@
 import React from 'react';
-import { render, act, screen } from '@testing-library/react';
+import { render, act, screen, fireEvent } from '@testing-library/react';
 import ThumbnailsPanel from './ThumbnailsPanel';
 import useCore from 'hooks/useCore';
+import actions from 'actions';
 import { getTranslatedText } from 'helpers/testTranslationHelper';
+
+import { createAnnouncement } from 'helpers/accessibility';
+
+jest.mock('helpers/accessibility', () => ({
+  ...jest.requireActual('helpers/accessibility'),
+  createAnnouncement: jest.fn(),
+}));
 
 // --- Event system mock ---
 // Simulates key-scoped addEventListener/removeEventListener like the real useCore wrapper.
@@ -183,13 +191,146 @@ const ContentEditThumbnailsPanel = withProviders(ThumbnailsPanel, {
 
 describe('ThumbnailsPanel page operations', () => {
   beforeEach(() => {
+    createAnnouncement.mockClear();
     useCore.mockReturnValue({ core: getMockCore(activeMockKey) });
   });
+
+  const renderPanel = () => {
+    const { container } = render(<TestThumbnailsPanel panelSelector="panel1" />);
+    return {
+      slider: container.querySelector('input[type="range"]'),
+      zoomInButton: container.querySelector('[data-element="zoomThumbInButton"]'),
+      zoomOutButton: container.querySelector('[data-element="zoomThumbOutButton"]'),
+    };
+  };
 
   it('should disable thumbnail dragging in content edit mode', () => {
     render(<ContentEditThumbnailsPanel panelSelector="panel1" />);
 
     expect(screen.getByTestId('thumbnail-0')).toHaveAttribute('data-is-draggable', 'false');
+  });
+
+  it('should announce the new thumbnail size when zooming in with the + button', () => {
+    const { zoomInButton } = renderPanel();
+
+    act(() => {
+      zoomInButton.click();
+    });
+
+    expect(createAnnouncement).toHaveBeenLastCalledWith('Zoom 200');
+  });
+
+  it('should announce the new thumbnail size when zooming out with the - button', () => {
+    const { zoomOutButton } = renderPanel();
+
+    act(() => {
+      zoomOutButton.click();
+    });
+
+    expect(createAnnouncement).toHaveBeenLastCalledWith('Zoom 100');
+  });
+
+  it('should not zoom past 1000 with the + button and announce the unchanged size', () => {
+    const { slider, zoomInButton } = renderPanel();
+
+    act(() => {
+      fireEvent.change(slider, { target: { value: '1' } });
+    });
+    act(() => {
+      zoomInButton.click();
+    });
+
+    expect(Number(slider.value)).toBeCloseTo(1);
+    expect(createAnnouncement).toHaveBeenLastCalledWith('Zoom 1000');
+  });
+
+  it('should zoom in to the 1000 maximum from an off-step slider position', () => {
+    const { slider, zoomInButton } = renderPanel();
+
+    act(() => {
+      fireEvent.change(slider, { target: { value: '0.975' } });
+    });
+    act(() => {
+      zoomInButton.click();
+    });
+
+    expect(createAnnouncement).toHaveBeenLastCalledWith('Zoom 1000');
+  });
+
+  it('should clamp to 100 when zooming out from an off-step size near the minimum', () => {
+    const { slider, zoomOutButton } = renderPanel();
+
+    act(() => {
+      fireEvent.change(slider, { target: { value: '0.12' } });
+    });
+    act(() => {
+      zoomOutButton.click();
+    });
+
+    expect(createAnnouncement).toHaveBeenLastCalledWith('Zoom 100');
+  });
+
+  it('should keep the slider thumb and announced size at 100 when dragged below the minimum', () => {
+    const { slider } = renderPanel();
+
+    act(() => {
+      fireEvent.change(slider, { target: { value: '0' } });
+    });
+
+    expect(slider.getAttribute('aria-valuetext')).toMatch(/100$/);
+  });
+
+  it('should announce a whole-number size when the slider is dragged to a fractional position', () => {
+    const { slider } = renderPanel();
+
+    act(() => {
+      fireEvent.change(slider, { target: { value: '0.57' } });
+    });
+
+    expect(slider.getAttribute('aria-valuetext')).toMatch(/570$/);
+  });
+});
+
+describe('ThumbnailsPanel right click', () => {
+  const RightClickThumbnailsPanel = withProviders(ThumbnailsPanel, {
+    viewer: {
+      ...mockInitialState.viewer,
+      pageManipulationOverlayOpenByRightClick: true,
+    },
+  });
+  let openElementsSpy;
+
+  const rightClickFirstThumbnail = () => {
+    render(<RightClickThumbnailsPanel panelSelector="panel1" />);
+    fireEvent.contextMenu(screen.getByTestId('thumbnail-0'));
+  };
+
+  beforeEach(() => {
+    mockCoresByKey = {};
+    useCore.mockReturnValue({ core: getMockCore(activeMockKey) });
+    openElementsSpy = jest.spyOn(actions, 'openElements').mockReturnValue({ type: 'MOCK_OPEN_ELEMENTS' });
+  });
+
+  afterEach(() => {
+    openElementsSpy.mockRestore();
+  });
+
+  it('opens the page manipulation flyout for a regular document', () => {
+    rightClickFirstThumbnail();
+
+    expect(openElementsSpy).toHaveBeenCalledWith(['pageManipulationFlyout']);
+  });
+
+  it('does not open the page manipulation flyout for a WebViewer Server document', () => {
+    getMockCore(activeMockKey).getDocument.mockReturnValue({
+      getType: () => 'webviewerServer',
+      getPageInfo: () => ({ width: 100, height: 100 }),
+      isWebViewerServerDocument: () => true,
+    });
+
+    rightClickFirstThumbnail();
+
+    expect(openElementsSpy).not.toHaveBeenCalled();
   });
 });
 

@@ -13,10 +13,10 @@ import { useDispatch } from 'react-redux';
 import ModalWrapper from '../ModalWrapper';
 import DataElements from 'constants/dataElement';
 import getRootNode, { getInstanceNode } from 'helpers/getRootNode';
+import { isValidUrlRegex } from 'helpers/isValidUrl';
 
 import './PageReplacementModal.scss';
 
-const isValidUrlRegex = new RegExp(/^(?:http(s)?:\/\/)?[\w.-]+(?:\.[\w\.-]+)+[\w\-\._~:/?#[\]@!\$&'\(\)\*\+,;=.]+$/, 'm');
 const options = { loadAsPDF: true };
 
 const PageReplacementModal = ({

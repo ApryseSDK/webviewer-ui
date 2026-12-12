@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "پینل کا سائز تبدیل کریں",
+    "resizeNamedPanel": "{{panelName}} پینل کا سائز تبدیل کریں",
+    "resizeNamedPanelValue": "{{panelName}} پینل، {{width}} پکسل",
+    "resizePanelValue": "{{width}} پکسل",
     "type": {
       "caret": "کیریٹ",
       "custom": "حسب ضرورت",
@@ -1574,6 +1578,11 @@
     "wrap": "لپیٹنا",
     "overflow": "اوور فلو",
     "clip": "کلپ",
+    "sort": "ترتیب دیں",
+    "sortAscending": "صعودی ترتیب دیں",
+    "sortDescending": "نزولی ترتیب دیں",
+    "sortByColumnAscending": "کالم {{column}} کے مطابق ترتیب دیں (صعودی)",
+    "sortByColumnDescending": "کالم {{column}} کے مطابق ترتیب دیں (نزولی)",
     "fontSize": {
       "dropdownLabel": "فونٹ کا سائز"
     },

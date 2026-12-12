@@ -5,7 +5,7 @@
   flex-direction: row;
   border-radius: 4px;
   align-self: stretch;
-  filter: drop-shadow(0px 0px 2px var(--gray-6));
+  filter: drop-shadow(0px 0px 2px var(--change-item-shadow));
   background-color: var(--component-background);
   font-family: var(--font-family);
 
@@ -16,7 +16,7 @@
     .Icon {
       width: 24px;
       height: 24px;
-      color: var(--gray-6);
+      color: var(--change-item-icon);
     }
   }
 
@@ -29,12 +29,12 @@
 
     .title {
       font-size: var(--font-size-medium);
-      color: var(--gray-9);
+      color: var(--change-item-title);
     }
 
     .type {
       font-size: var(--font-size-small);
-      color: var(--gray-7);
+      color: var(--change-item-secondary-text);
       text-transform: capitalize;
     }
 
@@ -80,10 +80,10 @@
   }
 
   &:hover {
-    outline: 1px solid var(--gray-9);
+    outline: 1px solid var(--change-item-hover-outline);
   }
 
   &.selected {
-    outline: 1px solid var(--blue-5);
+    outline: 1px solid var(--multi-viewer-accent);
   }
 }

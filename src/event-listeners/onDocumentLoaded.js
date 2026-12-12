@@ -39,6 +39,9 @@ import getDefaultPageLabels from 'helpers/getDefaultPageLabels';
 // Left panel setting to restore when leaving the Office Editor, kept per instance.
 const notesInLeftPanelState = createInstanceScopedState(() => ({ value: getHashParameters('notesInLeftPanel', false) }));
 
+// Pending showProgressModal setTimeout id, kept per instance so it can be cleared on teardown.
+const progressModalTimeoutState = createInstanceScopedState(() => ({ id: null }));
+
 export default (store, documentViewerKey) => async () => {
   const { dispatch } = store;
   // init zoom level value in redux
@@ -164,13 +167,20 @@ export const handlePasswordModal = (dispatch, documentViewerKey) => () => {
   });
 };
 
-export const showProgressModal = (dispatch) => () => {
+export const showProgressModal = (dispatch, viewerInstanceId) => () => {
   dispatch(actions.setLoadingProgress(1));
   // set timeout so that progress modal can show progress bar properly
-  setTimeout(() => {
+  const timeoutState = progressModalTimeoutState.get(viewerInstanceId);
+  clearTimeout(timeoutState.id);
+  timeoutState.id = setTimeout(() => {
     dispatch(actions.closeElement(DataElements.PROGRESS_MODAL));
     dispatch(actions.resetLoadingProgress());
   }, 300);
+};
+
+// Clears a pending showProgressModal timeout so it can't dispatch into a torn-down instance.
+export const clearProgressModalTimeout = (viewerInstanceId) => {
+  clearTimeout(progressModalTimeoutState.get(viewerInstanceId).id);
 };
 
 export const setPrintHandler = (store, documentViewerKey) => () => {
@@ -452,6 +462,7 @@ export const configureEditorMode = (store, documentViewerKey) => () => {
     dispatch(actions.disableElements(
       ELEMENTS_TO_DISABLE_IN_SPREADSHEET_EDITOR,
     ));
+    dispatch(actions.enableElement(DataElements.INLINE_COMMENT_POPUP, PRIORITY_TWO));
     hotkeys.unbind('*', SPREADSHEET_EDITOR_SCOPE);
     hotkeys.setScope(SPREADSHEET_EDITOR_SCOPE);
     dispatch(actions.enableSpreadsheetEditorMode());

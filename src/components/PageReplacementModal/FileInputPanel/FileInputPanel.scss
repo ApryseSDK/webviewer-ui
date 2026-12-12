@@ -88,14 +88,14 @@
       }
 
       .Dropdown:disabled {
-        border: 1px solid var(--gray-4);
+        border: 1px solid var(--page-replacement-input-border);
 
         .picked-option {
-          color: var(--gray-5);
+          color: var(--page-replacement-input-text);
         }
 
         .arrow {
-          color: var(--gray-5);
+          color: var(--page-replacement-input-text);
         }
       }
 

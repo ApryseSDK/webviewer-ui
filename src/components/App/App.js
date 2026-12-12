@@ -452,16 +452,19 @@ const App = ({ removeEventHandlers, initialDirection, instanceRootNode }) => {
       };
       const onOfficeEditorCommentAddedHandler = onOfficeEditorCommentAdded(store, core);
 
-      core.getDocument().addEventListener('cursorPropertiesUpdated', onCursorPropertiesUpdated);
-      core.getDocument().addEventListener('selectionPropertiesUpdated', onSelectionPropertiesUpdated);
-      core.getDocument().addEventListener('officeEditorUndoRedoStateChanged', onOfficeEditorUndoRedoStateChanged);
-      core.getDocument().addEventListener('commentThreadAddedDebounced', onOfficeEditorCommentAddedHandler);
+      // Capture the document: the cleanup can run after it has been closed (getDocument() is then null)
+      // or replaced, and the listeners must come off the document they were added to.
+      const doc = core.getDocument();
+      doc.addEventListener('cursorPropertiesUpdated', onCursorPropertiesUpdated);
+      doc.addEventListener('selectionPropertiesUpdated', onSelectionPropertiesUpdated);
+      doc.addEventListener('officeEditorUndoRedoStateChanged', onOfficeEditorUndoRedoStateChanged);
+      doc.addEventListener('commentThreadAddedDebounced', onOfficeEditorCommentAddedHandler);
 
       return () => {
-        core.getDocument().removeEventListener('selectionPropertiesUpdated', onSelectionPropertiesUpdated);
-        core.getDocument().removeEventListener('cursorPropertiesUpdated', onCursorPropertiesUpdated);
-        core.getDocument().removeEventListener('officeEditorUndoRedoStateChanged', onOfficeEditorUndoRedoStateChanged);
-        core.getDocument().removeEventListener('commentThreadAddedDebounced', onOfficeEditorCommentAddedHandler);
+        doc.removeEventListener('selectionPropertiesUpdated', onSelectionPropertiesUpdated);
+        doc.removeEventListener('cursorPropertiesUpdated', onCursorPropertiesUpdated);
+        doc.removeEventListener('officeEditorUndoRedoStateChanged', onOfficeEditorUndoRedoStateChanged);
+        doc.removeEventListener('commentThreadAddedDebounced', onOfficeEditorCommentAddedHandler);
       };
     }
   }, [isOfficeEditorMode]);

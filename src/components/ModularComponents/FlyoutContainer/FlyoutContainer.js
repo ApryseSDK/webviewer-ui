@@ -35,7 +35,7 @@ const FlyoutContainer = () => {
 
   const flyoutRef = useRef(null);
   const [correctedPosition, setCorrectedPosition] = useState(position);
-  const [maxHeightValue, setMaxHeightValue] = useState(window.innerHeight - horizontalHeadersUsedHeight);
+  const [appHeight, setAppHeight] = useState(window.innerHeight);
   const [shouldOverflow, setShouldOverflow] = useState(false);
 
   // Resolve the per-instance root from the flyout element itself. The module-level `rootNode` singleton in helpers/getRootNode.js is overwritten by whichever WebComponent called setRootNode last, so in multi-WC mode a keyless `getRootNode().querySelector(...)` returns the wrong instance's node and flyouts position themselves against the sibling instance.
@@ -59,7 +59,7 @@ const FlyoutContainer = () => {
     const refEl = getElementDOMRef(toggleElement);
     const app = getAppRect(getLocalRoot());
     // Keep max height in sync with the exact app rect used for positioning
-    setMaxHeightValue(app.height - horizontalHeadersUsedHeight);
+    setAppHeight(app.height);
     const next = { x: position.x, y: position.y };
 
     if (toggleElement && refEl && flyoutRef.current) {
@@ -114,7 +114,7 @@ const FlyoutContainer = () => {
   const recalculatePlacement = useCallback(() => {
     requestAnimationFrame(() => {
       calculateAndMaybeSetPosition();
-      calculateOverflow();
+      requestAnimationFrame(calculateOverflow);
     });
   }, [calculateAndMaybeSetPosition, calculateOverflow]);
 
@@ -137,6 +137,7 @@ const FlyoutContainer = () => {
     if (typeof ResizeObserver !== 'undefined' && flyoutRef.current) {
       resizeObserver = new ResizeObserver(() => {
         calculateAndMaybeSetPosition();
+        requestAnimationFrame(calculateOverflow);
       });
       resizeObserver.observe(flyoutRef.current);
     }
@@ -174,7 +175,11 @@ const FlyoutContainer = () => {
   const flyoutStyles = {
     left: correctedPosition.x,
     top: correctedPosition.y,
-    maxHeight: maxHeightValue - FLYOUT_MAX_HEIGHT_PADDING, // Subtracting padding so the flyout doesn't touch the app boundary
+    maxHeight: appHeight - horizontalHeadersUsedHeight - FLYOUT_MAX_HEIGHT_PADDING, // Subtracting padding so the flyout doesn't touch the app boundary
+  };
+
+  const mobileFlyoutStyles = {
+    maxHeight: Math.min(appHeight, window.innerHeight),
   };
 
   if (!activeFlyout || !flyoutMap[activeFlyout]) {
@@ -191,7 +196,7 @@ const FlyoutContainer = () => {
         })}
         data-element={dataElement}
         ref={flyoutRef}
-        css={shouldUseMobileFlyout ? undefined : flyoutStyles}
+        css={shouldUseMobileFlyout ? mobileFlyoutStyles : flyoutStyles}
       >
         {shouldUseMobileFlyout && <div className="swipe-indicator" />}
         <ErrorBoundaryComponent

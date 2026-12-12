@@ -1,15 +1,15 @@
-import createAnnotationStyleRegistry from './annotationStyleRegistry';
+import { createInstanceScopedAnnotationStyleRegistries } from './annotationStyleRegistry';
 import {
   getCustomData,
   setCustomData,
   syncCustomStyleSelection,
 } from './customStyleManagerUtils';
 import { FALLBACK_LINE_STYLES } from 'constants/customStyleDefaults';
-import core from 'core';
+import { getCurrentInstanceId, getDocumentViewers } from 'core/documentViewers';
 
 const LINE_STYLE_SECTIONS = ['start', 'middle', 'end'];
 const LINE_ANNOTATION_TYPES = ['line', 'arrow', 'polyline'];
-const customLineStyles = createAnnotationStyleRegistry(LINE_STYLE_SECTIONS);
+const { getStyleRegistryForInstance, getStyleRegistryForAnnotation } = createInstanceScopedAnnotationStyleRegistries(LINE_STYLE_SECTIONS);
 
 const TOOL_SECTION_PROPERTIES = {
   start: 'StartLineStyle',
@@ -76,8 +76,8 @@ const updateSectionPadding = (annotation, section, key) => {
   }
 
   const oppositeSection = getOppositeEndpointSection(section);
-  const entry = customLineStyles.getApplicable(section, key, (candidate) => entryAppliesToAnnotation(candidate, annotation))
-    || (oppositeSection && customLineStyles.getApplicable(
+  const entry = getStyleRegistryForAnnotation(annotation).getApplicable(section, key, (candidate) => entryAppliesToAnnotation(candidate, annotation))
+    || (oppositeSection && getStyleRegistryForAnnotation(annotation).getApplicable(
       oppositeSection,
       key,
       (candidate) => entryAppliesToAnnotation(candidate, annotation),
@@ -172,7 +172,7 @@ const getOppositeEndpointSection = (section) => {
 };
 
 const getApplicableEntryForLiveSection = (section, key, annotation) => {
-  const entry = customLineStyles.getApplicable(section, key, (candidate) => entryAppliesToAnnotation(candidate, annotation));
+  const entry = getStyleRegistryForAnnotation(annotation).getApplicable(section, key, (candidate) => entryAppliesToAnnotation(candidate, annotation));
   if (entry) {
     return { entry, activeSection: section };
   }
@@ -182,7 +182,7 @@ const getApplicableEntryForLiveSection = (section, key, annotation) => {
     return null;
   }
 
-  const oppositeEntry = customLineStyles.getApplicable(
+  const oppositeEntry = getStyleRegistryForAnnotation(annotation).getApplicable(
     oppositeSection,
     key,
     (candidate) => entryAppliesToAnnotation(candidate, annotation),
@@ -207,8 +207,9 @@ const getMatchingDrawEntries = (annotation) => {
   }, []);
 };
 
-const isCustomEndpointStyleKey = (key) => {
-  return customLineStyles.has('start', key) || customLineStyles.has('end', key);
+const isCustomEndpointStyleKey = (annotation, key) => {
+  const registry = getStyleRegistryForAnnotation(annotation);
+  return registry.has('start', key) || registry.has('end', key);
 };
 
 const drawWithEndpointGeometry = (annotation, shouldSwapEndpointGeometry, draw) => {
@@ -269,14 +270,14 @@ const drawWithBuiltInStyles = (annotation, activeSections, originalDraw, ctx, pa
   const startStyle = originalGetStartStyle?.call(annotation) ?? originalStartLineStyle ?? '';
   const endStyle = originalGetEndStyle?.call(annotation) ?? originalEndLineStyle ?? '';
 
-  if (activeSections.includes('start') || isCustomEndpointStyleKey(startStyle)) {
+  if (activeSections.includes('start') || isCustomEndpointStyleKey(annotation, startStyle)) {
     annotation['getStartStyle'] = () => SECTION_META.start.fallbackKey;
     annotation.StartLineStyle = SECTION_META.start.fallbackKey;
   }
   if (activeSections.includes('middle')) {
     annotation.Style = SECTION_META.middle.fallbackKey;
   }
-  if (activeSections.includes('end') || isCustomEndpointStyleKey(endStyle)) {
+  if (activeSections.includes('end') || isCustomEndpointStyleKey(annotation, endStyle)) {
     annotation['getEndStyle'] = () => SECTION_META.end.fallbackKey;
     annotation.EndLineStyle = SECTION_META.end.fallbackKey;
   }
@@ -393,7 +394,7 @@ const installDispatcher = (AnnotationClass) => {
         const meta = SECTION_META[section];
         const liveKey = meta.getLiveKey(annotation) || '';
         const storedKey = getCustomData(annotation, meta.customDataKey);
-        const key = customLineStyles.has(section, liveKey) ? liveKey : storedKey;
+        const key = getStyleRegistryForAnnotation(annotation).has(section, liveKey) ? liveKey : storedKey;
 
         if (key) {
           serializedElement.setAttribute(meta.xfdfAttribute, key);
@@ -418,7 +419,7 @@ const installDispatcher = (AnnotationClass) => {
 
         if (key) {
           setCustomData(annotation, meta.customDataKey, key);
-          const liveKey = customLineStyles.has(section, key) ? key : meta.fallbackKey;
+          const liveKey = getStyleRegistryForAnnotation(annotation).has(section, key) ? key : meta.fallbackKey;
           updateSectionPadding(annotation, section, liveKey);
           meta.setLiveKey(annotation, liveKey);
         }
@@ -432,12 +433,12 @@ const reconcileSectionStyle = (annotation, section) => {
   const liveKey = meta.getLiveKey(annotation) || '';
   const storedKey = getCustomData(annotation, meta.customDataKey);
 
-  if (customLineStyles.getApplicable(section, liveKey, (entry) => entryAppliesToAnnotation(entry, annotation))) {
+  if (getStyleRegistryForAnnotation(annotation).getApplicable(section, liveKey, (entry) => entryAppliesToAnnotation(entry, annotation))) {
     setCustomData(annotation, meta.customDataKey, liveKey);
     return updateSectionPadding(annotation, section, liveKey);
   }
 
-  if (storedKey && customLineStyles.has(section, storedKey) && (!liveKey || liveKey === meta.fallbackKey)) {
+  if (storedKey && getStyleRegistryForAnnotation(annotation).has(section, storedKey) && (!liveKey || liveKey === meta.fallbackKey)) {
     updateSectionPadding(annotation, section, storedKey);
     meta.setLiveKey(annotation, storedKey);
     setCustomData(annotation, meta.customDataKey, storedKey);
@@ -449,7 +450,7 @@ const reconcileSectionStyle = (annotation, section) => {
     return updateSectionPadding(annotation, section, liveKey);
   }
 
-  if (storedKey && !customLineStyles.has(section, storedKey)) {
+  if (storedKey && !getStyleRegistryForAnnotation(annotation).has(section, storedKey)) {
     updateSectionPadding(annotation, section, meta.fallbackKey);
     if (liveKey !== meta.fallbackKey) {
       meta.setLiveKey(annotation, meta.fallbackKey);
@@ -493,7 +494,12 @@ const setupAnnotationManagerListeners = (annotationManager) => {
   }
   initializedAnnotationManagers.add(annotationManager);
 
-  annotationManager.addEventListener('annotationChanged', (annotations) => {
+  annotationManager.addEventListener('annotationChanged', (annotations, action, info) => {
+    // Imported annotations may have been deserialized against another instance's registry, so reconcile them instead.
+    if (info?.imported) {
+      restoreAndRedraw(annotationManager, annotations);
+      return;
+    }
     (annotations || []).forEach((annotation) => {
       if (!isLineStyleAnnotation(annotation)) {
         return;
@@ -502,11 +508,11 @@ const setupAnnotationManagerListeners = (annotationManager) => {
         const meta = SECTION_META[section];
         const liveKey = meta.getLiveKey(annotation) || '';
 
-        if (customLineStyles.has(section, liveKey)) {
+        if (getStyleRegistryForAnnotation(annotation).has(section, liveKey)) {
           setCustomData(annotation, meta.customDataKey, liveKey);
           updateSectionPadding(annotation, section, liveKey);
         } else if (getCustomData(annotation, meta.customDataKey)
-          && (liveKey !== meta.fallbackKey || customLineStyles.has(section, getCustomData(annotation, meta.customDataKey)))) {
+          && (liveKey !== meta.fallbackKey || getStyleRegistryForAnnotation(annotation).has(section, getCustomData(annotation, meta.customDataKey)))) {
           setCustomData(annotation, meta.customDataKey, '');
           updateSectionPadding(annotation, section, liveKey);
         }
@@ -521,8 +527,8 @@ const setupAnnotationManagerListeners = (annotationManager) => {
   restoreAndRedraw(annotationManager, annotationManager.getAnnotationsList());
 };
 
-const setupDocumentListeners = () => {
-  core.getDocumentViewers?.().forEach((documentViewer) => {
+const setupDocumentListeners = (instanceId) => {
+  getDocumentViewers(instanceId).forEach((documentViewer) => {
     if (!documentViewersWithListeners.has(documentViewer)) {
       documentViewersWithListeners.add(documentViewer);
       documentViewer.addEventListener('documentLoaded', () => {
@@ -536,8 +542,8 @@ const setupDocumentListeners = () => {
   });
 };
 
-const refreshLineStyleAnnotations = (key, sections, appliesTo) => {
-  core.getDocumentViewers?.().forEach((documentViewer) => {
+const refreshLineStyleAnnotations = (key, sections, appliesTo, instanceId) => {
+  getDocumentViewers(instanceId).forEach((documentViewer) => {
     const annotationManager = documentViewer.getAnnotationManager();
     const changedAnnotations = [];
 
@@ -584,8 +590,8 @@ const refreshLineStyleAnnotations = (key, sections, appliesTo) => {
   });
 };
 
-const resetLineStyleToolDefaults = (key, sections) => {
-  core.getDocumentViewers?.().forEach((documentViewer) => {
+const resetLineStyleToolDefaults = (key, sections, instanceId) => {
+  getDocumentViewers(instanceId).forEach((documentViewer) => {
     const toolModeMap = documentViewer.getToolModeMap?.() || {};
     Object.values(toolModeMap).forEach((tool) => {
       const fallbackStyles = sections.reduce((styles, section) => {
@@ -603,34 +609,34 @@ const resetLineStyleToolDefaults = (key, sections) => {
   });
 };
 
-export const registerCustomLineStyle = ({ key, section = 'middle', appliesTo = LINE_ANNOTATION_TYPES, drawHandler, padding }) => {
+export const registerCustomLineStyle = ({ key, section = 'middle', appliesTo = LINE_ANNOTATION_TYPES, drawHandler, padding, instanceId = getCurrentInstanceId() }) => {
   if (typeof drawHandler !== 'function') {
     return false;
   }
 
   const entry = { key, section, appliesTo: normalizeAppliesTo(appliesTo), drawHandler, padding };
-  if (!customLineStyles.register(section, key, entry)) {
+  if (!getStyleRegistryForInstance(instanceId).register(section, key, entry)) {
     return false;
   }
 
   resolveAnnotationClasses(entry.appliesTo).forEach(installDispatcher);
-  setupDocumentListeners();
+  setupDocumentListeners(instanceId);
 
-  core.getDocumentViewers?.().forEach((documentViewer) => {
+  getDocumentViewers(instanceId).forEach((documentViewer) => {
     const annotationManager = documentViewer.getAnnotationManager();
     setupAnnotationManagerListeners(annotationManager);
   });
-  refreshLineStyleAnnotations(key, [section], entry.appliesTo);
+  refreshLineStyleAnnotations(key, [section], entry.appliesTo, instanceId);
   return true;
 };
 
-export const unregisterCustomLineStyle = (key, section) => {
+export const unregisterCustomLineStyle = (key, section, instanceId = getCurrentInstanceId()) => {
   const sections = section ? [section] : LINE_STYLE_SECTIONS;
-  customLineStyles.unregister(key, section);
-  resetLineStyleToolDefaults(key, sections);
+  getStyleRegistryForInstance(instanceId).unregister(key, section);
+  resetLineStyleToolDefaults(key, sections, instanceId);
   const oppositeSection = getOppositeEndpointSection(section);
   const sectionsToRefresh = oppositeSection ? [...sections, oppositeSection] : sections;
-  refreshLineStyleAnnotations(key, sectionsToRefresh);
+  refreshLineStyleAnnotations(key, sectionsToRefresh, undefined, instanceId);
 };
 
 export const syncCustomLineStyleSelection = (annotation, section, key) => {
@@ -639,6 +645,6 @@ export const syncCustomLineStyleSelection = (annotation, section, key) => {
     return;
   }
 
-  syncCustomStyleSelection(annotation, customLineStyles, section, meta.customDataKey, key);
+  syncCustomStyleSelection(annotation, getStyleRegistryForAnnotation(annotation), section, meta.customDataKey, key);
   updateSectionPadding(annotation, section, key);
 };

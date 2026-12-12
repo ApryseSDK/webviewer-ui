@@ -72,6 +72,7 @@ describe('SearchResult', () => {
 
     const list = screen.getByRole('list');
     expect(list).toBeInTheDocument();
+    expect(screen.getByRole('rowgroup')).toBeInTheDocument();
 
     const listItems = screen.getAllByRole('listitem');
     expect(listItems.length).toBe(searchResults.length);

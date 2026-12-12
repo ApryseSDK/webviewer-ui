@@ -28,7 +28,7 @@ describe('custom line style APIs', () => {
       type: 'UNREGISTER_CUSTOM_LINE_STYLE',
       payload: { key, section },
     }));
-    store = { dispatch: jest.fn() };
+    store = { dispatch: jest.fn(), getState: () => ({ viewer: { instanceId: 3 } }) };
     jest.spyOn(console, 'warn').mockImplementation(() => {});
   });
 
@@ -65,6 +65,7 @@ describe('custom line style APIs', () => {
       section: options.section,
       appliesTo: ['line', 'arrow', 'polyline'],
       drawHandler,
+      instanceId: 3,
     });
   });
 
@@ -210,7 +211,7 @@ describe('custom line style APIs', () => {
       type: 'UNREGISTER_CUSTOM_LINE_STYLE',
       payload: { key: 'custom', section: 'end' },
     });
-    expect(unregisterLineStyleWithManager).toHaveBeenCalledWith('custom', 'end');
+    expect(unregisterLineStyleWithManager).toHaveBeenCalledWith('custom', 'end', 3);
   });
 
   it('rejects an unsupported unregister section', () => {

@@ -1,10 +1,12 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, act } from '@testing-library/react';
 import InlineCommentingPopupContainer from './InlineCommentingPopupContainer';
 import useOnClickOutside from 'hooks/useOnClickOutside';
 import actions from 'actions';
 import DataElements from 'constants/dataElement';
 import { useDispatch, useSelector } from 'react-redux';
+import getSpreadsheetCommentPopupPosition from 'helpers/spreadsheetEditor/getSpreadsheetCommentPopupPosition';
+import InstanceIdContext from 'src/context/InstanceIdContext';
 
 jest.mock('hooks/useOnClickOutside', () => jest.fn());
 
@@ -28,6 +30,11 @@ jest.mock('constants/map', () => ({
   mapAnnotationToKey: jest.fn(),
 }));
 
+jest.mock('helpers/spreadsheetEditor/getSpreadsheetCommentPopupPosition', () => ({
+  __esModule: true,
+  default: jest.fn(),
+}));
+
 jest.mock('actions', () => ({
   closeElement: jest.fn((element) => ({ type: 'CLOSE_ELEMENT', payload: element })),
 }));
@@ -44,13 +51,14 @@ const createAnnotation = (id = '123', customData = {}) => ({
   getCustomData: (key) => customData[key] || '',
 });
 
-const renderPopup = (annotation) => {
+const renderPopup = (annotation, options) => {
   return render(
     <InlineCommentingPopupContainer
       annotation={annotation}
       closeAndReset={jest.fn()}
       lastAnnotationsUnderMouse={[]}
-    />
+    />,
+    options,
   );
 };
 
@@ -134,7 +142,179 @@ describe('InlineCommentingPopupContainer', () => {
           canModifyContents: () => true,
           getDocument: () => null,
           getViewerElement: () => viewerElement,
+          addEventListener: jest.fn(),
+          removeEventListener: jest.fn(),
         },
+      });
+    });
+
+    describe('positioning', () => {
+      // The jest.mock at the top of this file replaces the module, so this is the jest.fn mock, not the real component.
+      const mockSpreadsheetPopup = require('./InlineCommentingSpreadsheetEditorPopupContainer');
+      let core;
+
+      const renderCommentPopup = (options) => renderPopup(createAnnotation('1', { spreadsheetThreadId: 'thread-1' }), options);
+      const getLastPopupProps = () => mockSpreadsheetPopup.mock.calls[mockSpreadsheetPopup.mock.calls.length - 1][0];
+      // Fires the event and lets the debounced reposition run.
+      const fireAndFlush = (fireEvent) => act(() => {
+        fireEvent();
+        jest.advanceTimersByTime(50);
+      });
+
+      beforeEach(() => {
+        jest.useFakeTimers();
+        core = {
+          canModifyContents: () => true,
+          getDocument: () => null,
+          getViewerElement: () => viewerElement,
+          addEventListener: jest.fn(),
+          removeEventListener: jest.fn(),
+        };
+        require('hooks/useCore').default.mockReturnValue({ core });
+        // Attach the ref the container passes down, as the real popup would.
+        mockSpreadsheetPopup.mockImplementation(({ popupRef }) => <div ref={popupRef} />);
+        getSpreadsheetCommentPopupPosition.mockReset();
+        getSpreadsheetCommentPopupPosition.mockReturnValue({ left: 1, top: 1 });
+      });
+
+      afterEach(() => {
+        mockSpreadsheetPopup.mockImplementation(() => null);
+        jest.useRealTimers();
+      });
+
+      it('should pass the position anchored to the cell to the popup', () => {
+        getSpreadsheetCommentPopupPosition.mockReturnValue({ left: 208, top: 100 });
+        renderCommentPopup();
+
+        expect(getLastPopupProps().position).toEqual({ left: 208, top: 100 });
+        // No InstanceIdContext provider here, so the id is the context default.
+        expect(getSpreadsheetCommentPopupPosition).toHaveBeenCalledWith(core, expect.anything(), expect.any(HTMLElement), null);
+        expect(dispatchMock).not.toHaveBeenCalled();
+      });
+
+      it('should look up the grid and the scrollbars of its own WebViewer instance, not whichever WebViewer instance is current', () => {
+        const spy = jest.spyOn(require('helpers/getRootNode'), 'getSpreadsheetEditorRoot').mockReturnValue(null);
+        const wrapper = ({ children }) => <InstanceIdContext.Provider value="viewer-2">{children}</InstanceIdContext.Provider>;
+        renderCommentPopup({ wrapper });
+
+        expect(spy).toHaveBeenCalledWith('viewer-2');
+        expect(getSpreadsheetCommentPopupPosition).toHaveBeenCalledWith(core, expect.anything(), expect.any(HTMLElement), 'viewer-2');
+        spy.mockRestore();
+      });
+
+      it('should close the popup when the cell cannot be located, e.g. scrolled out of view', () => {
+        getSpreadsheetCommentPopupPosition.mockReturnValue(null);
+        renderCommentPopup();
+
+        expect(dispatchMock).toHaveBeenCalledWith(actions.closeElement(DataElements.INLINE_COMMENT_POPUP));
+      });
+
+      it('should listen for zoom and sheet changes, and stops listening on unmount', () => {
+        const { unmount } = renderCommentPopup();
+
+        const added = core.addEventListener.mock.calls.map(([name]) => name);
+        expect(added).toEqual(expect.arrayContaining(['zoomUpdated', 'activeSheetChanged', 'sheetChanged']));
+
+        unmount();
+        const removed = core.removeEventListener.mock.calls.map(([name]) => name);
+        expect(removed).toEqual(expect.arrayContaining(added));
+      });
+
+      it('should stop following pointer drags after unmount', () => {
+        const { unmount } = renderCommentPopup();
+        unmount();
+        getSpreadsheetCommentPopupPosition.mockClear();
+
+        fireAndFlush(() => {
+          window.dispatchEvent(new MouseEvent('pointermove', { buttons: 1 }));
+          window.dispatchEvent(new MouseEvent('pointerup'));
+        });
+
+        expect(getSpreadsheetCommentPopupPosition).not.toHaveBeenCalled();
+      });
+
+      it('should reposition on scroll of the sheet', () => {
+        const scrollbar = document.createElement('div');
+        scrollbar.className = 'leadsheet-scrollbar-y';
+        const spy = jest.spyOn(require('helpers/getRootNode'), 'getSpreadsheetEditorRoot')
+          .mockReturnValue({ querySelector: (selector) => (selector === '.leadsheet-scrollbar-y' ? scrollbar : null) });
+        renderCommentPopup();
+        getSpreadsheetCommentPopupPosition.mockClear();
+
+        fireAndFlush(() => scrollbar.dispatchEvent(new Event('scroll')));
+
+        expect(getSpreadsheetCommentPopupPosition).toHaveBeenCalledTimes(1);
+        spy.mockRestore();
+      });
+
+      it('should not re-render when the cell has not moved', () => {
+        getSpreadsheetCommentPopupPosition.mockImplementation(() => ({ left: 1, top: 1 }));
+        renderCommentPopup();
+        const renderCount = mockSpreadsheetPopup.mock.calls.length;
+
+        fireAndFlush(() => window.dispatchEvent(new MouseEvent('pointerup')));
+
+        expect(getSpreadsheetCommentPopupPosition).toHaveBeenCalled();
+        expect(mockSpreadsheetPopup.mock.calls.length).toBe(renderCount);
+      });
+
+      it('should follow a row/column resize drag, but not plain pointer movement', () => {
+        renderCommentPopup();
+        getSpreadsheetCommentPopupPosition.mockClear();
+
+        fireAndFlush(() => window.dispatchEvent(new MouseEvent('pointermove', { buttons: 0 })));
+        expect(getSpreadsheetCommentPopupPosition).not.toHaveBeenCalled();
+
+        fireAndFlush(() => window.dispatchEvent(new MouseEvent('pointermove', { buttons: 1 })));
+        expect(getSpreadsheetCommentPopupPosition).toHaveBeenCalledTimes(1);
+
+        fireAndFlush(() => window.dispatchEvent(new MouseEvent('pointerup')));
+        expect(getSpreadsheetCommentPopupPosition).toHaveBeenCalledTimes(2);
+      });
+
+      it('should update the popup when only its height limit changes', () => {
+        renderCommentPopup();
+        getSpreadsheetCommentPopupPosition.mockReturnValue({ left: 1, top: 1, maxHeight: 300 });
+
+        fireAndFlush(() => window.dispatchEvent(new MouseEvent('pointerup')));
+
+        expect(getLastPopupProps().position).toEqual({ left: 1, top: 1, maxHeight: 300 });
+      });
+
+      describe('when the popup changes size', () => {
+        const originalResizeObserver = window.ResizeObserver;
+        let observer;
+
+        beforeEach(() => {
+          window.ResizeObserver = jest.fn((callback) => {
+            observer = { callback, observe: jest.fn(), disconnect: jest.fn() };
+            return observer;
+          });
+        });
+
+        afterEach(() => {
+          window.ResizeObserver = originalResizeObserver;
+        });
+
+        it('should reposition right away, so a growing popup is never painted past the grid', () => {
+          renderCommentPopup();
+          getSpreadsheetCommentPopupPosition.mockClear();
+          getSpreadsheetCommentPopupPosition.mockReturnValue({ left: 1, top: 50 });
+
+          expect(observer.observe).toHaveBeenCalledWith(expect.any(HTMLElement));
+          // No timers are advanced: the new position must be applied within the observer callback.
+          act(() => observer.callback());
+
+          expect(getSpreadsheetCommentPopupPosition).toHaveBeenCalledTimes(1);
+          expect(getLastPopupProps().position).toEqual({ left: 1, top: 50 });
+        });
+
+        it('should stop observing on unmount', () => {
+          const { unmount } = renderCommentPopup();
+          unmount();
+
+          expect(observer.disconnect).toHaveBeenCalled();
+        });
       });
     });
 
@@ -211,6 +391,31 @@ describe('InlineCommentingPopupContainer', () => {
     const callArgs = mockSpreadsheetPopup.mock.calls[0][0];
     expect(callArgs.contextValue.isSpreadsheetEditorCommentAnnotation).toBe(true);
     expect(callArgs.contextValue.isOfficeEditorCommentAnnotation).toBe(false);
+  });
+
+  it('should render the office editor popup for tracked changes and comments in office editor mode, passing the annotations under the mouse', () => {
+    const mockPopup = require('./InlineCommentingPopup');
+    const mockOfficePopup = require('./InlineCommentingOfficeEditorPopupContainer');
+    const mockSpreadsheetPopup = require('./InlineCommentingSpreadsheetEditorPopupContainer');
+    mockPopup.mockClear();
+    mockOfficePopup.mockClear();
+    mockSpreadsheetPopup.mockClear();
+    useSelector.mockReturnValue([...selectorResult.slice(0, 8), true, false]);
+    require('constants/map').mapAnnotationToKey.mockImplementation(() => 'trackedChange');
+    const annotationsUnderMouse = [createAnnotation('under-mouse')];
+
+    render(
+      <InlineCommentingPopupContainer
+        annotation={createAnnotation('office-popup')}
+        closeAndReset={jest.fn()}
+        lastAnnotationsUnderMouse={annotationsUnderMouse}
+      />
+    );
+
+    expect(mockOfficePopup).toHaveBeenCalled();
+    expect(mockOfficePopup.mock.calls[0][0].annotationsUnderMouse).toBe(annotationsUnderMouse);
+    expect(mockPopup).not.toHaveBeenCalled();
+    expect(mockSpreadsheetPopup).not.toHaveBeenCalled();
   });
 
   it('renders default inline commenting popup for non-office, non-spreadsheet annotations', () => {

@@ -151,3 +151,58 @@ DisabledRasterPrintModal.play = async ({ canvasElement }) => {
   const printButton = canvas.getByLabelText(getTranslatedText('action.print'));
   expect(printButton).toBeDisabled();
 };
+
+export const PrintModalZoom400 = () => (
+  <Provider store={store}>
+    <PrintModalComponent
+      {...props}
+      isFullAPIEnabled={false}
+      useEmbeddedPrint={false}
+    />
+  </Provider>
+);
+
+PrintModalZoom400.parameters = {
+  viewport: {
+    options: {
+      Zoom400: { name: 'Zoom 400%', styles: { width: '320px', height: '256px' }, type: 'desktop' },
+    },
+    defaultViewport: 'Zoom400',
+  },
+  chromatic: {
+    modes: {
+      'Light theme': { theme: 'light', addonRtl: 'ltr', viewport: [320] },
+      'Dark theme': { disable: true },
+      'Light theme RTL': { disable: true },
+    },
+  },
+};
+PrintModalZoom400.globals = {
+  viewport: { value: 'Zoom400', isRotated: false },
+};
+PrintModalZoom400.tags = ['vitest'];
+
+PrintModalZoom400.play = async ({ canvasElement }) => {
+  expect(window.innerWidth).toBeLessThanOrEqual(320);
+  expect(window.innerHeight).toBeLessThanOrEqual(256);
+  const canvas = within(canvasElement);
+  const container = canvasElement.querySelector('.PrintModal .modal-container');
+  const settings = canvasElement.querySelector('.PrintModal .settings');
+  const printButton = canvas.getByLabelText(getTranslatedText('action.print'));
+
+  const containerRect = container.getBoundingClientRect();
+  expect(containerRect.bottom).toBeLessThanOrEqual(window.innerHeight);
+  expect(containerRect.right).toBeLessThanOrEqual(window.innerWidth);
+
+  expect(settings.scrollHeight).toBeGreaterThan(settings.clientHeight);
+  expect(getComputedStyle(settings).overflowY).toBe('auto');
+
+  expect(printButton.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight);
+
+  settings.scrollTop = settings.scrollHeight;
+  const lastControl = settings.querySelector('.section:last-of-type') || settings.lastElementChild;
+  const settingsRect = settings.getBoundingClientRect();
+  const lastRect = lastControl.getBoundingClientRect();
+  expect(lastRect.bottom).toBeLessThanOrEqual(settingsRect.bottom + 1);
+  expect(lastRect.top).toBeGreaterThanOrEqual(settingsRect.top);
+};

@@ -6,6 +6,7 @@ import {
   CELL_BORDER_BUTTONS,
   CELL_FORMAT_BUTTONS,
   CELL_TEXT_WRAP_FLYOUT_ITEMS,
+  CELL_SORT_BUTTONS,
 } from 'constants/customizationVariables';
 import Button from 'components/Button';
 import classNames from 'classnames';
@@ -356,6 +357,23 @@ export const menuItems = {
     };
     return acc;
   }, {}),
+
+  [CELL_SORT_BUTTONS.ASCENDING]: {
+    dataElement: CELL_SORT_BUTTONS.ASCENDING,
+    presetDataElement: `${CELL_SORT_BUTTONS.ASCENDING}PresetButton`,
+    icon: 'ic-sort-ascending',
+    label: 'spreadsheetEditor.sortAscending',
+    title: 'spreadsheetEditor.sortAscending',
+    isActive: false,
+  },
+  [CELL_SORT_BUTTONS.DESCENDING]: {
+    dataElement: CELL_SORT_BUTTONS.DESCENDING,
+    presetDataElement: `${CELL_SORT_BUTTONS.DESCENDING}PresetButton`,
+    icon: 'ic-sort-descending',
+    label: 'spreadsheetEditor.sortDescending',
+    title: 'spreadsheetEditor.sortDescending',
+    isActive: false,
+  },
 
   ...CELL_TEXT_WRAP_FLYOUT_ITEMS.reduce((acc, item) => {
     if (item === 'divider') {

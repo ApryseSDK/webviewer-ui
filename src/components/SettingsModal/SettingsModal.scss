@@ -22,7 +22,7 @@
 
       &:focus-within {
         outline: none;
-        border: 1px solid var(--blue-5);
+        border: 1px solid var(--settings-focus-border);
       }
 
       .Icon {
@@ -66,7 +66,7 @@
       .settings-tabs-container {
         width: 168px;
         flex-shrink: 0;
-        border-inline-end: 1px solid var(--gray-4);
+        border-inline-end: 1px solid var(--settings-border);
 
         .settings-tabs {
           button {
@@ -80,18 +80,18 @@
             display: flex;
             align-items: center;
             padding: 8px;
-            color: var(--gray-9);
+            color: var(--settings-tab-text);
             cursor: pointer;
 
             &:hover {
-              border-inline-end: 2px solid var(--blue-6);
-              color: var(--blue-6);
+              border-inline-end: 2px solid var(--settings-tab-hover-accent);
+              color: var(--settings-tab-hover-accent);
             }
 
             &.selected {
-              background-color: var(--gray-2) !important;
-              border-inline-end: 2px var(--blue-5) solid;
-              color: var(--blue-5);
+              background-color: var(--settings-tab-selected-background) !important;
+              border-inline-end: 2px var(--settings-tab-selected-accent) solid;
+              color: var(--settings-tab-selected-accent);
               cursor: default;
             }
 
@@ -125,7 +125,7 @@
 
       .Button.custom-ui.icon-only:not([disabled]):hover {
         box-shadow: none;
-        border: 1px solid var(--blue-6);
+        border: 1px solid var(--settings-button-hover-border);
       }
     }
 
@@ -159,7 +159,7 @@
 
               &.selected {
                 border-inline-end: 0px;
-                border-bottom: 2px var(--blue-5) solid;
+                border-bottom: 2px var(--settings-tab-selected-accent) solid;
               }
             }
           }

@@ -36,6 +36,8 @@ const TabPanel = ({ dataElement: tabPanelDataElement, redactionAnnotationsList }
   const [moreButtonIcon, setMoreButtonIcon] = useState(moreButtonDefaultIcon);
   const [hiddenTabsMinWidth, setHiddenTabsMinWidth] = useState({});
   const [isHeaderLayoutReady, setIsHeaderLayoutReady] = useState(false);
+  const recheckFrameRef = useRef(null);
+  const handleTabPanelElementsRef = useRef(null);
   const hasIcon = Object.values(panelsObject).some((panel) => panel.icon);
   const hasLabel = Object.values(panelsObject).some((panel) => panel.label);
 
@@ -255,6 +257,7 @@ const TabPanel = ({ dataElement: tabPanelDataElement, redactionAnnotationsList }
   useEffect(() => {
     const panelsToRender = getPanelsObjectToRender();
 
+    cancelAnimationFrame(recheckFrameRef.current);
     isReconcilingOverflowRef.current = false;
     setIsHeaderLayoutReady(false);
     setPanelsObject(panelsToRender);
@@ -275,6 +278,13 @@ const TabPanel = ({ dataElement: tabPanelDataElement, redactionAnnotationsList }
     handleMoreButtonIcon();
   }, [selectedTab]);
 
+  // Keep the ref on the latest render's callback without writing to it during render.
+  useLayoutEffect(() => {
+    handleTabPanelElementsRef.current = handleTabPanelElements;
+  });
+
+  useEffect(() => () => cancelAnimationFrame(recheckFrameRef.current), []);
+
   useLayoutEffect(() => {
     const canMeasureHeader = headerContainerWidth > 0 && visiblePanelTabs.length > 0;
     if (!canMeasureHeader) {
@@ -284,6 +294,8 @@ const TabPanel = ({ dataElement: tabPanelDataElement, redactionAnnotationsList }
     const didUpdateOverflow = handleTabPanelElements(!isHeaderLayoutReady);
     if (!didUpdateOverflow && !isHeaderLayoutReady) {
       setIsHeaderLayoutReady(true);
+      cancelAnimationFrame(recheckFrameRef.current);
+      recheckFrameRef.current = requestAnimationFrame(() => handleTabPanelElementsRef.current(true));
     }
     overflowItems.length > 0 && setOverflowFlyout();
   }, [

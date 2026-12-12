@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useContext } from 'react';
+import React, { useState, useEffect, useRef, useContext, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector, useDispatch, shallowEqual } from 'react-redux';
 import NoteContext from 'components/Note/Context';
@@ -14,11 +14,11 @@ import useDidUpdate from 'hooks/useDidUpdate';
 import useReplyAutosave from 'hooks/useReplyAutosave/useReplyAutosave'; // Only used for non-office annotations
 import actions from 'actions';
 import selectors from 'selectors';
+import getNotesPanelMode from 'helpers/getNotesPanelMode';
+import getNotesPanelModeStrategy from 'helpers/getNotesPanelModeStrategy';
 import { isMobile } from 'src/helpers/device';
 import DataElements from 'src/constants/dataElement';
 import Events from 'constants/events';
-import { OFFICE_EDITOR_COMMENT_KEY, OfficeEditorEditMode } from 'src/constants/officeEditor';
-import { SpreadsheetEditorEditMode } from 'constants/spreadsheetEditor';
 import fireEvent from 'helpers/fireEvent';
 
 import './ReplyArea.scss';
@@ -42,6 +42,8 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
     activeDocumentViewerKey,
     officeEditorEditMode,
     spreadsheetEditorEditMode,
+    isOfficeEditorMode,
+    isSpreadsheetEditorMode,
     autosaveEnabled,
   ] = useSelector(
     (state) => [
@@ -56,6 +58,8 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
       selectors.getActiveDocumentViewerKey(state),
       selectors.getOfficeEditorEditMode(state),
       selectors.getSpreadsheetEditorEditMode(state),
+      selectors.getIsOfficeEditorMode(state),
+      selectors.isSpreadsheetEditorModeEnabled(state),
       selectors.getAutosaveEnabled(state),
     ],
     shallowEqual
@@ -77,6 +81,21 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
   const [isFocused, setIsFocused] = useState(false);
   const dispatch = useDispatch();
   const textareaRef = useRef();
+  const modeStrategy = getNotesPanelModeStrategy(getNotesPanelMode({ isOfficeEditorMode, isSpreadsheetEditorMode }));
+  const strategyReplyOptions = useMemo(() => ({
+    isOfficeEditorCommentAnnotation,
+    isSpreadsheetEditorCommentAnnotation,
+    officeEditorEditMode,
+    spreadsheetEditorEditMode,
+  }), [isOfficeEditorCommentAnnotation, isSpreadsheetEditorCommentAnnotation, officeEditorEditMode, spreadsheetEditorEditMode]);
+  const isReplyAllowed = !(
+    isDocumentReadOnly ||
+    isReplyDisabled ||
+    isReplyDisabledForAnnotation ||
+    modeStrategy.isReplyViewOnly(strategyReplyOptions)
+  );
+  const supportsReplyAutosave = modeStrategy.supportsReplyAutosave(strategyReplyOptions);
+  const shouldLockReplyAutosave = modeStrategy.shouldLockReplyAutosave(strategyReplyOptions);
   const autoFocusNoteOnAnnotationSelection =
     autoFocusNoteOnAnnotationSelectionEnabled &&
     ((!isOfficeEditorCommentAnnotation && !isSpreadsheetEditorCommentAnnotation) || isNoteEditingTriggeredByAnnotationPopup);
@@ -87,19 +106,25 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
     showAutosaved,
     isSubmitClickRef,
     clearDraft,
-  } = useReplyAutosave({ annotation, textareaRef });
+  } = useReplyAutosave({
+    annotation,
+    textareaRef,
+    modeStrategy,
+    strategyReplyOptions,
+    isReplyAllowed,
+  });
 
   const shouldNotFocusOnInput = !isInlineCommentDisabled && isInlineCommentOpen && isMobile();
-  // Only dispatch autosave event for non-office comments
+  // Only dispatch autosave events when this reply uses the local autosave workflow
   useEffect(() => {
-    if (isOfficeEditorCommentAnnotation) {
+    if (!supportsReplyAutosave) {
       return;
     }
     if (!autosaveEnabled || !showAutosaved) {
       return;
     }
     fireEvent(Events.NOTE_AUTOSAVED, { annotationId: annotation.Id });
-  }, [annotation.Id, autosaveEnabled, showAutosaved, isOfficeEditorCommentAnnotation]);
+  }, [annotation.Id, autosaveEnabled, showAutosaved, supportsReplyAutosave]);
 
   useDidUpdate(() => {
     if (!isFocused) {
@@ -154,86 +179,61 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
     }
   }, []);
 
+  const postDefaultReply = async (editor, replyText) => {
+    const replyAnnotation = isMentionEnabled
+      ? mentionsManager.createMentionReply(annotation, replyText)
+      : core.createAnnotationReply(annotation, replyText);
+    setAnnotationRichTextStyle(editor, replyAnnotation);
+    await setAnnotationAttachments(replyAnnotation, pendingAttachmentMap[annotation.Id]);
+    if (isMentionEnabled) {
+      core.addAnnotations([replyAnnotation], activeDocumentViewerKey);
+    } else {
+      core.getAnnotationManager(activeDocumentViewerKey).trigger('annotationChanged', [[replyAnnotation], 'modify', {}]);
+    }
+  };
+
   const postReply = async (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (isOfficeEditorCommentAnnotation) {
-      const editor = textareaRef.current.getEditor();
-      const replyText = mentionsManager.getFormattedTextFromDeltas(editor.getContents());
-      if (!replyText.trim()) {
-        return;
-      }
-      try {
-        const officeEditorCommentId = annotation.getCustomData(OFFICE_EDITOR_COMMENT_KEY);
-        const resolvedCommentId = parseInt(officeEditorCommentId, 10);
-        if (isNaN(resolvedCommentId)) {
-          console.warn('Failed to post reply to office editor comment', new Error('Invalid comment id'));
-          return;
-        }
-        await core.getOfficeEditor().getCommentManager().addCommentReply(resolvedCommentId, replyText);
-        setPendingReply('', annotation.Id);
-        clearAttachments(annotation.Id);
-      } catch (error) {
-        console.warn('Failed to post reply', error);
-      }
+    if (!isReplyAllowed) {
       return;
     }
-    // Non-office: autosave logic
-    isSubmitClickRef.current = true;
-    const editor = textareaRef.current.getEditor();
-    const replyText = mentionsManager.getFormattedTextFromDeltas(editor.getContents());
-    if (!replyText.trim()) {
-      isSubmitClickRef.current = false;
-      return;
+
+    if (shouldLockReplyAutosave) {
+      isSubmitClickRef.current = true;
     }
+
     try {
-      if (isSpreadsheetEditorCommentAnnotation) {
-        const commentManager = core
-          .getDocumentViewer(activeDocumentViewerKey)
-          .getSpreadsheetEditorManager()
-          .getCommentManager();
-        commentManager.addReply(annotation.Id, replyText);
-        clearDraft();
-        setPendingReply('', annotation.Id);
-        textareaRef.current?.getEditor()?.setText('');
-        clearAttachments(annotation.Id);
+      const editor = textareaRef.current?.getEditor?.();
+      const replyText = mentionsManager.getFormattedTextFromDeltas(editor?.getContents?.());
+      if (!replyText?.trim()) {
         return;
       }
-      if (isMentionEnabled) {
-        const replyAnnotation = mentionsManager.createMentionReply(annotation, replyText);
-        setAnnotationRichTextStyle(editor, replyAnnotation);
-        await setAnnotationAttachments(replyAnnotation, pendingAttachmentMap[annotation.Id]);
-        core.addAnnotations([replyAnnotation], activeDocumentViewerKey);
-      } else {
-        const replyAnnotation = core.createAnnotationReply(annotation, replyText);
-        setAnnotationRichTextStyle(editor, replyAnnotation);
-        await setAnnotationAttachments(replyAnnotation, pendingAttachmentMap[annotation.Id]);
-        core.getAnnotationManager(activeDocumentViewerKey).trigger('annotationChanged', [[replyAnnotation], 'modify', {}]);
+      const didPost = await modeStrategy.postReply({
+        ...strategyReplyOptions,
+        annotation,
+        text: replyText,
+        core,
+        documentViewerKey: activeDocumentViewerKey,
+        postDefaultReply: () => postDefaultReply(editor, replyText),
+      });
+      if (!didPost) {
+        return;
       }
-      clearDraft();
+      if (supportsReplyAutosave) {
+        clearDraft();
+        textareaRef.current?.getEditor()?.setText('');
+      }
       setPendingReply('', annotation.Id);
-      textareaRef.current?.getEditor()?.setText('');
       clearAttachments(annotation.Id);
     } catch (error) {
       console.warn('Failed to post reply', error);
     } finally {
-      isSubmitClickRef.current = false;
+      if (shouldLockReplyAutosave) {
+        isSubmitClickRef.current = false;
+      }
     }
   };
-
-  const isOfficeEditorViewOnly = isOfficeEditorCommentAnnotation && (
-    officeEditorEditMode === OfficeEditorEditMode.VIEW_ONLY ||
-    officeEditorEditMode === OfficeEditorEditMode.PREVIEW
-  );
-
-  const isSpreadsheetEditorViewOnly = isSpreadsheetEditorCommentAnnotation && spreadsheetEditorEditMode === SpreadsheetEditorEditMode.VIEW_ONLY;
-
-  const ifReplyNotAllowed =
-    isDocumentReadOnly ||
-    isReplyDisabled ||
-    isReplyDisabledForAnnotation ||
-    isOfficeEditorViewOnly ||
-    isSpreadsheetEditorViewOnly;
 
   const replyAreaClass = classNames({
     'reply-area': true,
@@ -241,7 +241,7 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
   });
 
   const handleNoteTextareaChange = (value) => {
-    if (isOfficeEditorCommentAnnotation) {
+    if (!supportsReplyAutosave) {
       setPendingReply(value, annotation.Id);
       onPendingReplyChange?.();
       return;
@@ -273,7 +273,7 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
 
   const pendingAttachments = pendingAttachmentMap[annotation.Id] || [];
 
-  return (ifReplyNotAllowed || !isSelected) ? null : (
+  return (!isReplyAllowed || !isSelected) ? null : (
     <form onSubmit={postReply} className="reply-area-container">
       {pendingAttachments.length > 0 && (
         <ReplyAttachmentList
@@ -293,7 +293,7 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
             ref={(el) => {
               textareaRef.current = el;
             }}
-            value={isOfficeEditorCommentAnnotation ? pendingReplyMap[annotation.Id] : localReplyValue}
+            value={supportsReplyAutosave ? localReplyValue : pendingReplyMap[annotation.Id]}
             onChange={handleNoteTextareaChange}
             onSubmit={postReply}
             onBlur={onBlur}
@@ -305,19 +305,17 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
           className="reply-button-container"
           role="none"
           onMouseDownCapture={() => {
-            if (!isOfficeEditorCommentAnnotation) {
-              if (localReplyValue) {
-                isSubmitClickRef.current = true;
-              }
+            if (shouldLockReplyAutosave && localReplyValue) {
+              isSubmitClickRef.current = true;
             }
           }}
           onMouseUp={() => {
-            if (!isOfficeEditorCommentAnnotation) {
+            if (shouldLockReplyAutosave) {
               isSubmitClickRef.current = false;
             }
           }}
           onMouseLeave={() => {
-            if (!isOfficeEditorCommentAnnotation) {
+            if (shouldLockReplyAutosave) {
               isSubmitClickRef.current = false;
             }
           }}
@@ -326,7 +324,7 @@ const ReplyArea = ({ annotation, isUnread, onPendingReplyChange }) => {
             img="icon-post-reply"
             className='reply-button'
             title={'action.submit'}
-            disabled={isOfficeEditorCommentAnnotation ? !pendingReplyMap[annotation.Id] : !localReplyValue}
+            disabled={supportsReplyAutosave ? !localReplyValue : !pendingReplyMap[annotation.Id]}
             onClick={postReply}
             isSubmitType
           />

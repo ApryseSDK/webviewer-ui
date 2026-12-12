@@ -129,7 +129,7 @@
     "unselect": "ยกเลิกการเลือก",
     "addMark": "เพิ่มเครื่องหมาย",
     "viewFile": "ไฟล์มุมมอง",
-    "multiReplyAnnotations": "ตอบกลับคำอธิบายประกอบที่เลือก ({{จำนวน}})",
+    "multiReplyAnnotations": "ตอบกลับคำอธิบายประกอบที่เลือก ({{count}})",
     "comparePages": "เปรียบเทียบหน้า",
     "startComparison": "เริ่มการเปรียบเทียบ",
     "showComparison": "แสดงการเปรียบเทียบ",
@@ -309,8 +309,8 @@
     "passwordRequired": "ต้องใช้รหัสผ่าน",
     "enterPasswordPlaceholder": "ใส่รหัสผ่าน",
     "preparingToPrint": "กำลังเตรียมพิมพ์...",
-    "annotationReplyCount": "{{จำนวน}} ตอบกลับ",
-    "annotationReplyCount_plural": "{{จำนวน}} ตอบกลับ",
+    "annotationReplyCount": "{{count}} ตอบกลับ",
+    "annotationReplyCount_plural": "{{count}} ตอบกลับ",
     "printTotalPageCount": "ทั้งหมด: {{count}} หน้า",
     "printTotalPageCount_plural": "ทั้งหมด: {{count}} หน้า",
     "processing": "กำลังประมวลผล...",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "ปรับขนาดแผง",
+    "resizeNamedPanel": "ปรับขนาดแผง {{panelName}}",
+    "resizeNamedPanelValue": "แผง {{panelName}} {{width}} พิกเซล",
+    "resizePanelValue": "{{width}} พิกเซล",
     "type": {
       "caret": "คาเร็ต",
       "custom": "กำหนดเอง",
@@ -1574,6 +1578,11 @@
     "wrap": "ห่อ",
     "overflow": "ล้น",
     "clip": "คลิป",
+    "sort": "เรียงลำดับ",
+    "sortAscending": "เรียงลำดับจากน้อยไปมาก",
+    "sortDescending": "เรียงลำดับจากมากไปน้อย",
+    "sortByColumnAscending": "เรียงลำดับตามคอลัมน์ {{column}} (น้อยไปมาก)",
+    "sortByColumnDescending": "เรียงลำดับตามคอลัมน์ {{column}} (มากไปน้อย)",
     "fontSize": {
       "dropdownLabel": "ขนาดตัวอักษร"
     },

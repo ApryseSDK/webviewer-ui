@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Panel átméretezése",
+    "resizeNamedPanel": "{{panelName}} panel átméretezése",
+    "resizeNamedPanelValue": "{{panelName}} panel, {{width}} képpont",
+    "resizePanelValue": "{{width}} képpont",
     "type": {
       "caret": "Hiányjel",
       "custom": "Egyedi",
@@ -1162,10 +1166,10 @@
       "digestStatus": "Kivonat állapota"
     },
     "documentPermission": {
-      "noChangesAllowed": "A {{szerkesztő}} megadta, hogy ezen a dokumentumon semmilyen módosítás nem engedélyezett",
-      "formfillingSigningAllowed": "A {{szerkesztő}} meghatározta, hogy az űrlap kitöltése és aláírása engedélyezett ehhez a dokumentumhoz. Más változtatás nem megengedett.",
-      "annotatingFormfillingSigningAllowed": "A {{szerkesztő}} meghatározta, hogy az űrlap kitöltése, aláírása és megjegyzései engedélyezettek ehhez a dokumentumhoz. Más változtatás nem megengedett.",
-      "unrestricted": "A {{szerkesztő}} meghatározta, hogy erre a dokumentumra nincsenek korlátozások."
+      "noChangesAllowed": "A {{editor}} megadta, hogy ezen a dokumentumon semmilyen módosítás nem engedélyezett",
+      "formfillingSigningAllowed": "A {{editor}} meghatározta, hogy az űrlap kitöltése és aláírása engedélyezett ehhez a dokumentumhoz. Más változtatás nem megengedett.",
+      "annotatingFormfillingSigningAllowed": "A {{editor}} meghatározta, hogy az űrlap kitöltése, aláírása és megjegyzései engedélyezettek ehhez a dokumentumhoz. Más változtatás nem megengedett.",
+      "unrestricted": "A {{editor}} meghatározta, hogy erre a dokumentumra nincsenek korlátozások."
     },
     "digestAlgorithm": {
       "preamble": "Az aláírás aláírásához használt kivonatoló algoritmus:",
@@ -1183,7 +1187,7 @@
       "unknown": "ismeretlen."
     },
     "summaryBox": {
-      "summary": "A digitális {{típus}} {{status}}",
+      "summary": "A digitális {{type}} {{status}}",
       "signedBy": ", aláírta: {{name}}"
     }
   },
@@ -1574,6 +1578,11 @@
     "wrap": "Betakar",
     "overflow": "Túlcsordulás",
     "clip": "Csipesz",
+    "sort": "Rendezés",
+    "sortAscending": "Rendezés növekvő sorrendben",
+    "sortDescending": "Rendezés csökkenő sorrendben",
+    "sortByColumnAscending": "Rendezés a(z) {{column}} oszlop szerint (növekvő)",
+    "sortByColumnDescending": "Rendezés a(z) {{column}} oszlop szerint (csökkenő)",
     "fontSize": {
       "dropdownLabel": "Betűméret"
     },

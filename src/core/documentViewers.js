@@ -250,3 +250,29 @@ export const getDocumentViewer = (viewerKey, instanceId) => getInstanceViewers(r
  * @ignore
  */
 export const getDocumentViewers = (instanceId) => Array.from(getInstanceViewers(resolveInstanceId(instanceId)).values());
+
+const instanceIdByAnnotation = new WeakMap();
+
+/**
+ * Finds the instance whose annotation manager owns the annotation, for Core callbacks (draw and
+ * serialize handlers) that are not bound to an instance. Returns undefined when no instance owns it yet.
+ * @ignore
+ */
+export const getInstanceIdForAnnotation = (annotation) => {
+  if (!annotation) {
+    return undefined;
+  }
+  const cached = instanceIdByAnnotation.get(annotation);
+  if (cached !== undefined && viewersByInstance.has(cached)) {
+    return cached;
+  }
+  for (const [instanceId, viewers] of viewersByInstance) {
+    for (const documentViewer of viewers.values()) {
+      if (documentViewer.getAnnotationManager?.()?.getAnnotationById?.(annotation.Id) === annotation) {
+        instanceIdByAnnotation.set(annotation, instanceId);
+        return instanceId;
+      }
+    }
+  }
+  return undefined;
+};

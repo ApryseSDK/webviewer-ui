@@ -25,7 +25,7 @@ const ReaderModeStylePopup = (props) => {
   });
 
   return (
-    <Draggable cancel=".Button, .cell, .sliders-container svg, select">
+    <Draggable nodeRef={popupRef} cancel=".Button, .cell, .sliders-container svg, select">
       <div
         className="ReaderModeStylePopup"
         css={position}

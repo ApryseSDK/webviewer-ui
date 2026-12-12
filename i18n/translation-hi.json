@@ -129,7 +129,7 @@
     "unselect": "सभी का चयन रद्द",
     "addMark": "मार्क जोड़ें",
     "viewFile": "फ़ाइल देखें",
-    "multiReplyAnnotations": "चयनित टिप्पणियों का उत्तर दें",
+    "multiReplyAnnotations": "चयनित टिप्पणियों का उत्तर दें ({{count}})",
     "comparePages": "पृष्ठों की तुलना करें",
     "startComparison": "तुलना शुरू करें",
     "showComparison": "तुलना दिखाएँ",
@@ -309,10 +309,10 @@
     "passwordRequired": "पासवर्ड आवश्यक",
     "enterPasswordPlaceholder": "पास वर्ड दर्ज करें",
     "preparingToPrint": "प्रिंट करने की तैयारी की जा रही है...",
-    "annotationReplyCount": "{{गिनती}} उत्तर दें",
-    "annotationReplyCount_plural": "{{गिनती}} जवाब",
-    "printTotalPageCount": "कुल: {{गिनती}} पृष्ठ",
-    "printTotalPageCount_plural": "कुल: {{गिनती}} पृष्ठ",
+    "annotationReplyCount": "{{count}} उत्तर दें",
+    "annotationReplyCount_plural": "{{count}} जवाब",
+    "printTotalPageCount": "कुल: {{count}} पृष्ठ",
+    "printTotalPageCount_plural": "कुल: {{count}} पृष्ठ",
     "processing": "संसाधित किया जा रहा है...",
     "searching": "खोज कर...",
     "searchCommentsPlaceholder": "टिप्पणियाँ खोजें",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "पैनल का आकार बदलें",
+    "resizeNamedPanel": "{{panelName}} पैनल का आकार बदलें",
+    "resizeNamedPanelValue": "{{panelName}} पैनल, {{width}} पिक्सेल",
+    "resizePanelValue": "{{width}} पिक्सेल",
     "type": {
       "caret": "का अभाव",
       "custom": "रीति",
@@ -1154,7 +1158,7 @@
     "valid": "वैध",
     "invalid": "अमान्य",
     "unknown": "अनजान",
-    "title": "{{प्रकार}} गुण",
+    "title": "{{type}} गुण",
     "header": {
       "documentIntegrity": "दस्तावेज़ अखंडता",
       "identitiesTrust": "पहचान और विश्वास",
@@ -1255,8 +1259,8 @@
       "localCertificateError": "स्थानीय प्रमाणपत्र पढ़ने में कुछ समस्याएं हैं"
     },
     "verificationStatus": {
-      "valid": "{{सत्यापन प्रकार}} मान्य है।",
-      "failed": "{{सत्यापन प्रकार}} विफल रहा।"
+      "valid": "{{verificationType}} मान्य है।",
+      "failed": "{{verificationType}} विफल रहा।"
     }
   },
   "cropPopUp": {
@@ -1574,6 +1578,11 @@
     "wrap": "लपेटना",
     "overflow": "बाढ़",
     "clip": "क्लिप",
+    "sort": "सॉर्ट करें",
+    "sortAscending": "आरोही क्रम में सॉर्ट करें",
+    "sortDescending": "अवरोही क्रम में सॉर्ट करें",
+    "sortByColumnAscending": "स्तंभ {{column}} के अनुसार सॉर्ट करें (आरोही)",
+    "sortByColumnDescending": "स्तंभ {{column}} के अनुसार सॉर्ट करें (अवरोही)",
     "fontSize": {
       "dropdownLabel": "फ़ॉन्ट आकार"
     },

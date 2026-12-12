@@ -43,16 +43,11 @@ export const handleFieldCreation = (annotation, fields, isSignatureOptionsDropdo
 
   const noneSelected = !annotation;
   const isDatePickerWidgetSelected = annotation instanceof Annotations.DatePickerWidgetAnnotation;
-  const isTextWidgetSelected = annotation instanceof Annotations.TextWidgetAnnotation && !isDatePickerWidgetSelected;
   const isDatePickerFormFieldToolSelected = currentTool instanceof Tools.DatePickerFormFieldCreateTool;
   const isTextFormFieldToolSelected = currentTool instanceof Tools.TextFormFieldCreateTool;
 
-  const showDefaultValueInput = (
-    isTextWidgetSelected ||
-    // This handles an edge case where if the text field tool is active but a non-text widget is selected
-    // it will incorrectly show the default value input for the wrong widget type.
-    (isTextFormFieldToolSelected && (isTextWidgetSelected || noneSelected))
-  );
+  // The default value is only configurable on the creation tool, not on placed widgets.
+  const showDefaultValueInput = isTextFormFieldToolSelected && noneSelected;
 
   if (showDefaultValueInput) {
     panelFields.push(fields['DEFAULT_VALUE']);

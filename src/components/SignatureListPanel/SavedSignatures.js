@@ -7,6 +7,8 @@ import { PANEL_SIZES } from 'constants/panel';
 import PropTypes from 'prop-types';
 import Button from 'components/Button';
 
+const ESTIMATED_SIGNATURE_ITEM_HEIGHT = 56; // 48px row height plus 8px inter-row spacing.
+const SIGNATURE_LIST_BOTTOM_PADDING = 16; // Matches the Virtuoso scroller's bottom padding.
 const VirtualizedSignatureList = React.lazy(() => import('./VirtualizedSignatureList'));
 
 const SignatureRowContent = React.memo(({
@@ -54,6 +56,7 @@ const SavedSignatures = (props) => {
     isDeleteDisabled,
     signatureMode,
     panelSize,
+    isFlyout,
   } = props;
 
   const { t } = useTranslation();
@@ -122,16 +125,34 @@ const SavedSignatures = (props) => {
   }, [onFullSignatureSetHandler, onInitialsSetHandler, currentlySelectedSignature, hoveredIndexToDelete, signatureMode, isDeleteDisabled, t, deleteHandler]);
 
   const testModeProps = process.env.NODE_ENV === 'test' ? { initialItemCount: 10 } : {};
+  const virtuosoContainerRef = React.useRef(null);
+  const visibleSignaturesLengthRef = React.useRef(visibleSignatures.length);
+  visibleSignaturesLengthRef.current = visibleSignatures.length;
+  const setVirtuosoContainerRef = React.useCallback((element) => {
+    virtuosoContainerRef.current = element;
+    if (isFlyout && element && !element.style.getPropertyValue('--saved-signatures-virtuoso-height')) {
+      // Estimate the first viewport from row heights and scroller padding until Virtuoso reports its measurement.
+      const estimatedHeight = visibleSignaturesLengthRef.current * ESTIMATED_SIGNATURE_ITEM_HEIGHT + SIGNATURE_LIST_BOTTOM_PADDING;
+      element.style.setProperty('--saved-signatures-virtuoso-height', `${estimatedHeight}px`);
+    }
+  }, [isFlyout]);
+  const onTotalListHeightChanged = React.useCallback((height) => {
+    if (isFlyout && virtuosoContainerRef.current) {
+      virtuosoContainerRef.current.style.setProperty('--saved-signatures-virtuoso-height', `${height}px`);
+    }
+  }, [isFlyout]);
 
   if (savedSignatures.length > 0) {
     return (<div className='signature-list'>
       {renderSignatureListHeader()}
-      <div className='saved-signatures-virtuoso-container'>
+      <div className={classNames('saved-signatures-virtuoso-container', { 'saved-signatures-virtuoso-container-flyout': isFlyout })} ref={setVirtuosoContainerRef}>
         <React.Suspense fallback={null}>
           <VirtualizedSignatureList
             visibleSignatures={visibleSignatures}
             renderSignatureRow={renderSignatureRow}
             testModeProps={testModeProps}
+            isFlyout={isFlyout}
+            onTotalListHeightChanged={onTotalListHeightChanged}
           />
         </React.Suspense>
       </div>
@@ -143,6 +164,7 @@ const SavedSignatures = (props) => {
 SavedSignatures.displayName = 'SavedSignatures';
 SavedSignatures.propTypes = {
   panelSize: PropTypes.oneOf(Object.values(PANEL_SIZES)),
+  isFlyout: PropTypes.bool,
 };
 
 export default React.memo(SavedSignatures);

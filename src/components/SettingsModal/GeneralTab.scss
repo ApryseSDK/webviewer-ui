@@ -1,6 +1,6 @@
 .language-dropdown {
   &.Dropdown {
-    border: 1px solid var(--gray-6);
+    border: 1px solid var(--settings-theme-border);
   }
 
   .Dropdown__items {
@@ -54,11 +54,11 @@
 
     &.active-theme {
       .Icon svg {
-        border-color: var(--blue-5);
+        border-color: var(--settings-active-theme-border);
       }
 
       .theme-choice {
-        border-color: var(--blue-5);
+        border-color: var(--settings-active-theme-border);
       }
     }
   }

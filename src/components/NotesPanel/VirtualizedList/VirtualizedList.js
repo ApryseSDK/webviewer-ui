@@ -123,6 +123,8 @@ const VirtualizedList = React.forwardRef(
               onScroll={handleScroll}
               aria-label='presentation'
               role='presentation'
+              // react-virtualized 9.22.6 changed this default to 'row'; keep the previous markup.
+              containerRole='rowgroup'
             />
           </div>
         )}

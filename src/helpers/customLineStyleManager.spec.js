@@ -1,16 +1,15 @@
 describe('customLineStyleManager', () => {
-  jest.mock('core', () => ({
-    getAnnotationManager: jest.fn(),
+  jest.mock('core/documentViewers', () => ({
+    ...jest.requireActual('core/documentViewers'),
     getDocumentViewers: jest.fn(),
-    getMultiViewerModeActive: jest.fn(),
   }));
 
-  let core;
+  let documentViewersModule;
   let originalCore;
 
   beforeEach(() => {
     jest.resetModules();
-    core = require('core');
+    documentViewersModule = require('core/documentViewers');
     originalCore = window.Core;
   });
 
@@ -73,9 +72,7 @@ describe('customLineStyleManager', () => {
       getAnnotationsList: jest.fn(() => annotations),
       drawAnnotationsFromList: jest.fn(),
     };
-    core.getAnnotationManager.mockReturnValue(annotationManager);
-    core.getDocumentViewers.mockReturnValue([]);
-    core.getMultiViewerModeActive.mockReturnValue(false);
+    documentViewersModule.getDocumentViewers.mockReturnValue([]);
     const Annotations = {
       LineAnnotation,
       PolylineAnnotation,
@@ -100,7 +97,7 @@ describe('customLineStyleManager', () => {
       getToolModeMap: jest.fn(() => ({})),
     };
     window.Core = { Annotations, documentViewer };
-    core.getDocumentViewers.mockReturnValue([documentViewer]);
+    documentViewersModule.getDocumentViewers.mockReturnValue([documentViewer]);
     annotations.forEach((annotation) => Object.setPrototypeOf(annotation, LineAnnotation.prototype));
 
     return { Annotations, annotationManager, annotationManagerListeners, appearance, documentViewer, handlers };
@@ -420,6 +417,18 @@ describe('customLineStyleManager', () => {
     expect(annotation.storedData._customStyleKeyMiddle).toBe('');
   });
 
+  it('should restore the custom key of imported annotations that were deserialized against another registry', () => {
+    const annotation = createAnnotation({ middle: 'solid', customData: { _customStyleKeyMiddle: 'custom-middle' } });
+    const { annotationManagerListeners } = setupCore({ annotations: [annotation], hasDocument: true });
+    const { registerCustomLineStyle } = require('./customLineStyleManager');
+    registerCustomLineStyle({ key: 'custom-middle', section: 'middle', drawHandler: jest.fn() });
+
+    annotationManagerListeners.annotationChanged([annotation], 'add', { imported: true });
+
+    expect(annotation.Style).toBe('custom-middle');
+    expect(annotation.storedData._customStyleKeyMiddle).toBe('custom-middle');
+  });
+
   it('falls back safely and redraws when a selected style is unregistered', () => {
     const annotation = createAnnotation({ end: 'custom-end' });
     const { annotationManager } = setupCore({ annotations: [annotation], hasDocument: true });
@@ -507,8 +516,7 @@ describe('customLineStyleManager', () => {
       drawAnnotationsFromList: jest.fn(),
     };
     Object.setPrototypeOf(secondAnnotation, Annotations.LineAnnotation.prototype);
-    core.getMultiViewerModeActive.mockReturnValue(true);
-    core.getDocumentViewers.mockReturnValue([
+    documentViewersModule.getDocumentViewers.mockReturnValue([
       { addEventListener: jest.fn(), getAnnotationManager: () => firstAnnotationManager },
       { addEventListener: jest.fn(), getAnnotationManager: () => secondAnnotationManager },
     ]);
@@ -742,5 +750,142 @@ describe('customLineStyleManager', () => {
     annotation.getCustomAppearance();
 
     expect(annotation.removeCustomAppearance).toHaveBeenCalled();
+  });
+
+  describe('with two WebViewer instances', () => {
+    let documentViewers;
+
+    beforeEach(() => {
+      documentViewers = require('core/documentViewers');
+      documentViewers.resetInstances();
+      documentViewers.registerInstance(1);
+      documentViewers.registerInstance(2);
+    });
+
+    afterEach(() => {
+      documentViewers.resetInstances();
+    });
+
+    const createLineAnnotation = (styles) => {
+      const annotation = createAnnotation(styles);
+      Object.setPrototypeOf(annotation, window.Core.Annotations.LineAnnotation.prototype);
+      return annotation;
+    };
+
+    // Core calls draw/serialize handlers without binding them, so the current instance is whichever
+    // one the user last clicked, not the one that owns the annotation.
+    describe('when the other instance is current', () => {
+      const setupOwnedAnnotation = (handlers) => {
+        const { registerCustomLineStyle, unregisterCustomLineStyle } = require('./customLineStyleManager');
+        const firstHandler = jest.fn();
+        documentViewers.setCurrentInstanceId(1);
+        registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: firstHandler });
+        documentViewers.setCurrentInstanceId(2);
+        registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: jest.fn() });
+        unregisterCustomLineStyle('double-dash', 'middle');
+
+        const annotation = createLineAnnotation({ middle: 'double-dash' });
+        annotation.Id = 'line-1';
+        documentViewers.setDocumentViewer(1, {
+          getAnnotationManager: () => ({ getAnnotationById: (id) => (id === annotation.Id ? annotation : undefined) }),
+        }, 1);
+        return { annotation, firstHandler, handlers };
+      };
+
+      it('should draw an annotation with the style registered in the instance that owns it', () => {
+        const { handlers } = setupCore();
+        const { annotation, firstHandler } = setupOwnedAnnotation(handlers);
+
+        handlers.draw({}, null, 0, { annotation, originalDraw: jest.fn() });
+
+        expect(firstHandler).toHaveBeenCalled();
+      });
+
+      it('should serialize the style key registered in the instance that owns the annotation', () => {
+        const { handlers } = setupCore();
+        const { annotation } = setupOwnedAnnotation(handlers);
+        const element = { setAttribute: jest.fn() };
+
+        handlers.serialize(element, null, { annotation, originalSerialize: jest.fn() });
+
+        expect(element.setAttribute).toHaveBeenCalledWith('trn-custom-style-key-middle', 'double-dash');
+      });
+    });
+
+    it('should keep a custom key imported into one instance while the other instance is current', () => {
+      const annotations = [];
+      const { annotationManager, annotationManagerListeners, handlers } = setupCore({ annotations, hasDocument: true });
+      const { registerCustomLineStyle } = require('./customLineStyleManager');
+      documentViewers.setCurrentInstanceId(1);
+      registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: jest.fn() });
+      documentViewers.setCurrentInstanceId(2);
+
+      const annotation = createLineAnnotation({});
+      annotation.Id = 'imported-1';
+      const element = { getAttribute: jest.fn((key) => (key === 'trn-custom-style-key-middle' ? 'double-dash' : '')), setAttribute: jest.fn() };
+      handlers.deserialize(element, null, { annotation, originalDeserialize: jest.fn() });
+
+      // The annotation joins instance 1's manager only after it has been deserialized.
+      annotations.push(annotation);
+      annotationManager.getAnnotationById = (id) => (id === annotation.Id ? annotation : undefined);
+      documentViewers.setDocumentViewer(1, { getAnnotationManager: () => annotationManager }, 1);
+      annotationManagerListeners.annotationChanged([annotation], 'add', { imported: true });
+
+      expect(annotation.Style).toBe('double-dash');
+      handlers.serialize(element, null, { annotation, originalSerialize: jest.fn() });
+      expect(element.setAttribute).toHaveBeenCalledWith('trn-custom-style-key-middle', 'double-dash');
+    });
+
+    it('should keep drawing a style in one instance after it is unregistered in the other', () => {
+      const { handlers } = setupCore();
+      const { registerCustomLineStyle, unregisterCustomLineStyle } = require('./customLineStyleManager');
+      const firstHandler = jest.fn();
+      documentViewers.setCurrentInstanceId(1);
+      registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: firstHandler });
+      documentViewers.setCurrentInstanceId(2);
+      registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: jest.fn() });
+      unregisterCustomLineStyle('double-dash', 'middle');
+
+      documentViewers.setCurrentInstanceId(1);
+      handlers.draw({}, null, 0, { annotation: createLineAnnotation({ middle: 'double-dash' }), originalDraw: jest.fn() });
+
+      expect(firstHandler).toHaveBeenCalled();
+    });
+
+    it('should stop drawing a style in the instance that unregistered it', () => {
+      const { handlers } = setupCore();
+      const { registerCustomLineStyle, unregisterCustomLineStyle } = require('./customLineStyleManager');
+      const secondHandler = jest.fn();
+      const originalDraw = jest.fn();
+      documentViewers.setCurrentInstanceId(1);
+      registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: jest.fn() });
+      documentViewers.setCurrentInstanceId(2);
+      registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: secondHandler });
+      unregisterCustomLineStyle('double-dash', 'middle');
+
+      handlers.draw({}, null, 0, { annotation: createLineAnnotation({ middle: 'double-dash' }), originalDraw });
+
+      expect(secondHandler).not.toHaveBeenCalled();
+      expect(originalDraw).toHaveBeenCalled();
+    });
+
+    it('should keep serializing a style key in one instance after it is unregistered in the other', () => {
+      const { handlers } = setupCore();
+      const { registerCustomLineStyle, unregisterCustomLineStyle } = require('./customLineStyleManager');
+      documentViewers.setCurrentInstanceId(1);
+      registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: jest.fn() });
+      documentViewers.setCurrentInstanceId(2);
+      registerCustomLineStyle({ key: 'double-dash', section: 'middle', drawHandler: jest.fn() });
+      unregisterCustomLineStyle('double-dash', 'middle');
+      const element = { setAttribute: jest.fn() };
+
+      documentViewers.setCurrentInstanceId(1);
+      handlers.serialize(element, null, {
+        annotation: createLineAnnotation({ middle: 'double-dash' }),
+        originalSerialize: jest.fn(),
+      });
+
+      expect(element.setAttribute).toHaveBeenCalledWith('trn-custom-style-key-middle', 'double-dash');
+    });
   });
 });

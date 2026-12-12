@@ -97,7 +97,7 @@
       &:hover {
         border: none;
         // This is a way to add the border without changing the size of the element
-        box-shadow: inset 0 0 0 1px var(--blue-6);
+        box-shadow: inset 0 0 0 1px var(--note-hover-outline);
         background: var(--faded-component-background);
         border-radius: 4px;
       }

@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "প্যানেলের আকার পরিবর্তন করুন",
+    "resizeNamedPanel": "{{panelName}} প্যানেলের আকার পরিবর্তন করুন",
+    "resizeNamedPanelValue": "{{panelName}} প্যানেল, {{width}} পিক্সেল",
+    "resizePanelValue": "{{width}} পিক্সেল",
     "type": {
       "caret": "অভাব",
       "custom": "কাস্টম",
@@ -1164,7 +1168,7 @@
     "documentPermission": {
       "noChangesAllowed": "{{editor}} উল্লেখ করেছেন যে এই নথিতে কোনো পরিবর্তন অনুমোদিত নয়৷",
       "formfillingSigningAllowed": "{{editor}} উল্লেখ করেছেন যে এই নথির জন্য ফর্ম পূরণ এবং সাইনিং অনুমোদিত৷ অন্য কোন পরিবর্তন অনুমোদিত নয়.",
-      "annotatingFormfillingSigningAllowed": "{{সম্পাদক}} উল্লেখ করেছেন যে এই নথির জন্য ফর্ম পূরণ, স্বাক্ষর এবং মন্তব্য অনুমোদিত৷ অন্য কোন পরিবর্তন অনুমোদিত নয়.",
+      "annotatingFormfillingSigningAllowed": "{{editor}} উল্লেখ করেছেন যে এই নথির জন্য ফর্ম পূরণ, স্বাক্ষর এবং মন্তব্য অনুমোদিত৷ অন্য কোন পরিবর্তন অনুমোদিত নয়.",
       "unrestricted": "{{editor}} উল্লেখ করেছেন যে এই নথির জন্য কোনো বিধিনিষেধ নেই৷"
     },
     "digestAlgorithm": {
@@ -1574,6 +1578,11 @@
     "wrap": "মোড়ানো",
     "overflow": "উপচে পড়া",
     "clip": "ক্লিপ",
+    "sort": "সাজান",
+    "sortAscending": "ঊর্ধ্বক্রমে সাজান",
+    "sortDescending": "নিম্নক্রমে সাজান",
+    "sortByColumnAscending": "কলাম {{column}} অনুসারে সাজান (ঊর্ধ্বক্রম)",
+    "sortByColumnDescending": "কলাম {{column}} অনুসারে সাজান (নিম্নক্রম)",
     "fontSize": {
       "dropdownLabel": "ফন্ট সাইজ"
     },

@@ -47,7 +47,14 @@ function SearchPanel(props) {
   } = props;
 
   const { t } = useTranslation();
-  const { searchStatus, searchResults, activeSearchResultIndex, setSearchStatus, setActiveSearchResultIndex } = useSearch(activeDocumentViewerKey);
+  const {
+    searchStatus,
+    searchResults,
+    activeSearchResultIndex,
+    setSearchStatus,
+    setActiveSearchResultIndex,
+    refreshSpreadsheetLabelsAndSearch,
+  } = useSearch(activeDocumentViewerKey);
   const dispatch = useDispatch();
   const onCloseButtonClick = React.useCallback(function onCloseButtonClick() {
     if (closeSearchPanel) {
@@ -117,6 +124,7 @@ function SearchPanel(props) {
         isPanelOpen={isOpen}
         isSearchInProgress={isSearchInProgress}
         activeDocumentViewerKey={activeDocumentViewerKey}
+        refreshSpreadsheetSearch={refreshSpreadsheetLabelsAndSearch}
       />
       <SearchResult
         t={t}

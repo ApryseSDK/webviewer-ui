@@ -325,7 +325,7 @@
     "searchSuggestionsPlaceholder": "Suchvorschläge",
     "signHere": "Hier unterschreiben",
     "insertTextHere": "Hier Text eingeben",
-    "imageSignatureAcceptedFileTypes": "Es werden nur {{allowedFileTypes}} akzeptiert",
+    "imageSignatureAcceptedFileTypes": "Es werden nur {{acceptedFileTypes}} akzeptiert",
     "signatureRequired": "Zum Fortfahren sind eine Unterschrift und ein Initial erforderlich",
     "enterMeasurement": "Geben Sie das Maß zwischen den beiden Punkten ein",
     "errorEnterMeasurement": "Die eingegebene Nummer ist ungültig. Sie können Werte wie 7,5 oder 7 1/2 eingeben",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Panelgröße ändern",
+    "resizeNamedPanel": "Größe des Panels „{{panelName}}“ ändern",
+    "resizeNamedPanelValue": "Panel „{{panelName}}“, {{width}} Pixel",
+    "resizePanelValue": "{{width}} Pixel",
     "type": {
       "caret": "Caret",
       "custom": "Benutzerdefiniert",
@@ -1574,6 +1578,11 @@
     "wrap": "Wickeln",
     "overflow": "Überlauf",
     "clip": "Clip",
+    "sort": "Sortieren",
+    "sortAscending": "Aufsteigend sortieren",
+    "sortDescending": "Absteigend sortieren",
+    "sortByColumnAscending": "Nach Spalte {{column}} sortieren (aufsteigend)",
+    "sortByColumnDescending": "Nach Spalte {{column}} sortieren (absteigend)",
     "fontSize": {
       "dropdownLabel": "Schriftgröße"
     },

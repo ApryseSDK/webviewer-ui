@@ -79,7 +79,7 @@
 
   // customizable styles
   padding: 8px 12px;
-  background: var(--gray-0);
+  background: var(--header-background);
 
   &.opacity-full {
     opacity: 1;
@@ -112,7 +112,7 @@
 .FloatingHeader.stroke {
   border-width: 1px;
   border-style: solid;
-  border-color: var(--gray-6);
+  border-color: var(--floating-header-border);
 }
 
 .FloatingHeader.VerticalHeader {

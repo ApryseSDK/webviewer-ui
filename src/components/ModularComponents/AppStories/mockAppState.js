@@ -40,11 +40,11 @@ const mockHeadersNormalizedRaw = {
       borderWidth: 1
     },
     style: {
-      background: 'var(--gray-1)',
+      background: 'var(--mock-app-panel-background)',
       padding: '8px',
       borderStyle: 'solid',
       borderWidth: 1,
-      borderColor: 'var(--gray-6)'
+      borderColor: 'var(--mock-app-panel-border)'
     },
     items: [
       'page-controls-container'

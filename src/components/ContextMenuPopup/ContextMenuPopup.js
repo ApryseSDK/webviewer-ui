@@ -264,7 +264,7 @@ const ContextMenuPopup = ({
   return isIE || isMobile ? (
     contextMenuPopup
   ) : (
-    <Draggable cancel=".Button, .cell, .sliders-container svg, select, button, input">{contextMenuPopup}</Draggable>
+    <Draggable nodeRef={popupRef} cancel=".Button, .cell, .sliders-container svg, select, button, input">{contextMenuPopup}</Draggable>
   );
 };
 

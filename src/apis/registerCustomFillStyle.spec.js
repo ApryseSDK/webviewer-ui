@@ -14,7 +14,7 @@ jest.mock('helpers/customFillStyleManager', () => ({
 
 const createStore = (customFillStyles = []) => ({
   dispatch: jest.fn(),
-  getState: () => ({ viewer: { customFillStyles } }),
+  getState: () => ({ viewer: { customFillStyles, instanceId: 3 } }),
 });
 
 describe('UI.registerCustomFillStyle API', () => {
@@ -48,7 +48,7 @@ describe('UI.registerCustomFillStyle API', () => {
       appliesTo: ['all'],
     });
     expect(store.dispatch).toHaveBeenCalled();
-    expect(registerFillDrawHandler).toHaveBeenCalledWith('fill-hatch', drawHandler, ['all'], undefined, false);
+    expect(registerFillDrawHandler).toHaveBeenCalledWith('fill-hatch', drawHandler, ['all'], undefined, false, 3);
   });
 
   it('uses the built-in clip when the custom clip toggle is disabled', () => {
@@ -61,7 +61,7 @@ describe('UI.registerCustomFillStyle API', () => {
       drawHandler,
     });
 
-    expect(registerFillDrawHandler).toHaveBeenCalledWith('unclipped', drawHandler, ['all'], undefined, false);
+    expect(registerFillDrawHandler).toHaveBeenCalledWith('unclipped', drawHandler, ['all'], undefined, false, 3);
   });
 
   it('accepts a custom clipping function', () => {
@@ -76,7 +76,7 @@ describe('UI.registerCustomFillStyle API', () => {
       drawHandler,
     });
 
-    expect(registerFillDrawHandler).toHaveBeenCalledWith('custom-clip', drawHandler, ['all'], clipToShapeFn, true);
+    expect(registerFillDrawHandler).toHaveBeenCalledWith('custom-clip', drawHandler, ['all'], clipToShapeFn, true, 3);
   });
 
   it.each([
@@ -132,7 +132,7 @@ describe('UI.unregisterCustomFillStyle API', () => {
 
     expect(actions.unregisterCustomFillStyle).toHaveBeenCalledWith('fill-hatch');
     expect(store.dispatch).toHaveBeenCalled();
-    expect(unregisterFillDrawHandler).toHaveBeenCalledWith('fill-hatch');
+    expect(unregisterFillDrawHandler).toHaveBeenCalledWith('fill-hatch', 3);
   });
 
   it.each([undefined, null, '', '  ', 5])('rejects an invalid key: %p', (key) => {

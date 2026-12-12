@@ -23,7 +23,7 @@
     width: 100%;
     font-size: 16px;
     line-height: 24px;
-    color: var(--gray-9);
+    color: var(--insert-uploaded-text);
     font-weight: 700;
     box-shadow: inset 0px -1px 0px var(--divider);
     padding: 20px 16px 20px 16px;
@@ -117,7 +117,7 @@
       padding: 16px 0px 16px 16px;
       border-radius: 4px;
       overflow: auto;
-      background-color: var(--gray-2);
+      background-color: var(--insert-uploaded-background);
       display: flex;
       flex-wrap: wrap;
       gap: 16px;
@@ -128,7 +128,7 @@
 
         &:hover {
           @extend %icon-button-hover;
-          background: var(--gray-1);
+          background: var(--insert-uploaded-item-hover-background);
         }
       }
 

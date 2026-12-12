@@ -17,7 +17,7 @@
 
   .section {
     width: 100%;
-    border-top: 1px solid var(--gray-5);
+    border-top: 1px solid var(--columns-modal-divider);
 
     .section-label {
       font-weight: var(--font-weight-bold);
@@ -38,12 +38,12 @@
 
     .columns-container {
       height: 156px;
-      background-color: var(--gray-2);
+      background-color: var(--columns-modal-section-background);
       overflow: auto;
-      border: 1px solid var(--gray-5);
+      border: 1px solid var(--columns-modal-border);
 
       .row {
-        background-color: var(--gray-0);
+        background-color: var(--columns-modal-preview-background);
         padding: 7px;
       }
     }

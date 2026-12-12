@@ -19,7 +19,7 @@
   }
 
   .spreadsheet-type-icon {
-    --icon-color: var(--yellow-3);
+    --icon-color: var(--note-icon-color);
   }
 
   .type-icon-container {
@@ -87,7 +87,7 @@
 
             .num-replies {
               font-size: 10px;
-              color: var(--gray-7);
+              color: var(--note-text-secondary);
 
               @include mobile {
                 font-size: 12px;

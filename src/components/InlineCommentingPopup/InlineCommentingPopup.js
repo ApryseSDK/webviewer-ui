@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import Draggable from 'react-draggable';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
@@ -46,6 +46,9 @@ const InlineCommentingPopup = ({
 }) => {
   const [t] = useTranslation();
   const [isExpanded, setExpanded] = useState(false);
+  // Draggable needs a ref to the node it moves; fall back to a local one when the caller doesn't pass popupRef.
+  const fallbackPopupRef = useRef(null);
+  const draggableNodeRef = popupRef || fallbackPopupRef;
 
   const inlineCommentPopup = (
     <div
@@ -55,7 +58,7 @@ const InlineCommentingPopup = ({
         open: isNotesPanelClosed,
         trackedChangePopup: isTrackedChange,
       }, containerClassName)}
-      ref={popupRef}
+      ref={draggableNodeRef}
       data-element={DataElements.INLINE_COMMENT_POPUP}
       css={position}
       onMouseMove={(e) => {
@@ -120,7 +123,7 @@ const InlineCommentingPopup = ({
   return isUndraggable || isTrackedChange ? (
     inlineCommentPopup
   ) : (
-    <Draggable cancel=".Button, .cell, svg, select, button, input, .quill, .note-text-preview">{inlineCommentPopup}</Draggable>
+    <Draggable nodeRef={draggableNodeRef} cancel=".Button, .cell, svg, select, button, input, .quill, .note-text-preview">{inlineCommentPopup}</Draggable>
   );
 };
 

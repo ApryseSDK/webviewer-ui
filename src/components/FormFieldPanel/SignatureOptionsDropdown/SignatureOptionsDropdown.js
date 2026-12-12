@@ -14,12 +14,12 @@ const getStyles = () => ({
     ...provided,
     minHeight: '28px',
     backgroundColor: 'var(--component-background)',
-    borderColor: state.isFocused ? 'var(--gray-10)' : 'hsl(0, 0%, 80%)',
+    borderColor: state.isFocused ? 'var(--signature-options-dropdown-focus-border)' : 'hsl(0, 0%, 80%)',
     borderRadius: state.isFocused ? '4px' : provided.borderRadius,
     borderWidth: state.isFocused ? '2px' : provided.borderWidth,
-    boxShadow: state.isFocused ? '0 0 0 1px var(--gray-10)' : null,
+    boxShadow: state.isFocused ? '0 0 0 1px var(--signature-options-dropdown-focus-border)' : null,
     '&:hover': {
-      borderColor: state.isFocused ? 'var(--gray-10)' : 'hsl(0, 0%, 70%)',
+      borderColor: state.isFocused ? 'var(--signature-options-dropdown-focus-border)' : 'hsl(0, 0%, 70%)',
     },
   }),
   valueContainer: (provided) => ({
@@ -36,13 +36,13 @@ const getStyles = () => ({
   }),
   option: (provided, state) => ({
     ...provided,
-    backgroundColor: state.isSelected ? 'var(--blue-5)' : 'var(--component-background)',
+    backgroundColor: state.isSelected ? 'var(--signature-options-dropdown-selected-background)' : 'var(--component-background)',
     '&:hover': {
-      backgroundColor: 'var(--blue-6)',
-      color: 'var(--gray-0)',
+      backgroundColor: 'var(--signature-options-dropdown-hover-background)',
+      color: 'var(--signature-options-dropdown-selected-text)',
     },
     '&:active': {
-      backgroundColor: state.isSelected ? 'var(--blue-5)' : 'var(--blue-6)',
+      backgroundColor: state.isSelected ? 'var(--signature-options-dropdown-selected-background)' : 'var(--signature-options-dropdown-hover-background)',
     },
     border: state.isFocused ? 'var(--focus-visible-outline) !important' : 'null',
   }),

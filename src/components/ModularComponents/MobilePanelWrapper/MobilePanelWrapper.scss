@@ -52,4 +52,36 @@
       inset-block-start: 0;
     }
   }
+
+  @media (max-height: 320px) {
+    &.half-size {
+      max-height: 100%;
+    }
+
+    .swipe-indicator-wrapper {
+      height: 30px;
+    }
+
+    .mobile-panel-body {
+      inset-block-start: 0; // Start the body directly below the shortened swipe indicator so no panel content sits under it
+    }
+
+    &:has(.ThumbnailsPanel),
+    &:has(.SearchPanel) {
+      overflow-y: auto;
+
+      .mobile-panel-body {
+        height: auto !important;
+      }
+    }
+
+    .ThumbnailsPanel,
+    .SearchPanel .results {
+      height: 230px;
+    }
+
+    .SearchPanel .results {
+      flex: none; // `flex: 1` uses a 0% basis, which does not resolve in an auto-height column, so `height` would be ignored
+    }
+  }
 }

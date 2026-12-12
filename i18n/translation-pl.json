@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Zmień rozmiar panelu",
+    "resizeNamedPanel": "Zmień rozmiar panelu {{panelName}}",
+    "resizeNamedPanelValue": "Panel {{panelName}}, {{width}} pikseli",
+    "resizePanelValue": "{{width}} pikseli",
     "type": {
       "caret": "Wstawka korektorska",
       "custom": "Dowolny",
@@ -1154,7 +1158,7 @@
     "valid": "ważny",
     "invalid": "nieważny",
     "unknown": "nieznany",
-    "title": "{{typ}} Właściwości",
+    "title": "{{type}} Właściwości",
     "header": {
       "documentIntegrity": "Integralność dokumentu",
       "identitiesTrust": "Tożsamości i zaufanie",
@@ -1574,6 +1578,11 @@
     "wrap": "Zawinąć",
     "overflow": "Przelewowy",
     "clip": "Klips",
+    "sort": "Sortuj",
+    "sortAscending": "Sortuj rosnąco",
+    "sortDescending": "Sortuj malejąco",
+    "sortByColumnAscending": "Sortuj według kolumny {{column}} (rosnąco)",
+    "sortByColumnDescending": "Sortuj według kolumny {{column}} (malejąco)",
     "fontSize": {
       "dropdownLabel": "Rozmiar czcionki"
     },

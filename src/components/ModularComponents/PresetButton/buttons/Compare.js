@@ -59,7 +59,7 @@ const CompareButton = forwardRef((props, ref) => {
   useEffect(() => {
     if (isDisabled) {
       if (isFlyoutItem) {
-        return null;
+        return;
       }
       console.warn('The compare preset button can only be used when 2 PDF documents are loaded on both sides');
     }

@@ -3,7 +3,8 @@ import { getWebComponentScale } from './getWebComponentScale';
 import getRootNode from './getRootNode';
 
 // gap between the annotation selection box and the popup element
-const defaultGap = 17;
+/** @ignore */
+export const defaultGap = 17;
 const fallbackPosition = { left: 0, top: 0 };
 
 const isValidPoint = (point) => (
@@ -17,8 +18,14 @@ const hasValidBounds = ({ topLeft, bottomRight } = {}) => (
   isValidPoint(bottomRight)
 );
 
-const getSafeScale = () => {
-  const scale = getWebComponentScale() || {};
+/**
+ * Gets the scale the Web Component host is rendered at, falling back to 1 for an invalid value.
+ * Divide a size measured with getBoundingClientRect by it to get the size in CSS pixels.
+ * @ignore
+ * @param {string} [instanceId] The WebViewer instance to measure. Defaults to the current instance.
+ */
+export const getSafeScale = (instanceId) => {
+  const scale = getWebComponentScale(instanceId) || {};
   const scaleX = Number.isFinite(scale.scaleX) && scale.scaleX !== 0 ? scale.scaleX : 1;
   const scaleY = Number.isFinite(scale.scaleY) && scale.scaleY !== 0 ? scale.scaleY : 1;
   return { scaleX, scaleY };

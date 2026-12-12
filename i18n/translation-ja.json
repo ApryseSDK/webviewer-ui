@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "パネルのサイズを変更",
+    "resizeNamedPanel": "{{panelName}}パネルのサイズを変更",
+    "resizeNamedPanelValue": "{{panelName}}パネル、{{width}} ピクセル",
+    "resizePanelValue": "{{width}} ピクセル",
     "type": {
       "caret": "キャレット",
       "custom": "カスタム",
@@ -1541,7 +1545,7 @@
     "cellBorderColor": "境界線の色",
     "textLabel": "文章",
     "backgroundLabel": "背景",
-    "borderLabel": "国境",
+    "borderLabel": "枠線",
     "textAlignment": "テキストの配置",
     "topAlign": "上揃え",
     "middleAlign": "中央揃え",
@@ -1559,21 +1563,26 @@
     "deleteColumnShiftUp": "セルを削除して上にシフト",
     "deleteColumnShiftLeft": "セルを削除して左にシフト",
     "clearBorder": "境界線をクリア",
-    "all": "すべての国境",
-    "inside": "国境の内側",
-    "outside": "国境の外",
+    "all": "すべての枠線",
+    "inside": "枠線の内側",
+    "outside": "枠線の外",
     "top": "上枠",
     "bottom": "下枠線",
     "left": "左の境界線",
     "right": "右の境界線",
     "vertical": "垂直境界線",
     "horizontal": "水平境界線",
-    "none": "国境なし",
-    "borders": "国境",
+    "none": "枠線なし",
+    "borders": "枠線",
     "textWrap": "テキストの折り返し",
     "wrap": "包む",
     "overflow": "オーバーフロー",
     "clip": "クリップ",
+    "sort": "並べ替え",
+    "sortAscending": "昇順で並べ替え",
+    "sortDescending": "降順で並べ替え",
+    "sortByColumnAscending": "列 {{column}} で並べ替え（昇順）",
+    "sortByColumnDescending": "列 {{column}} で並べ替え（降順）",
     "fontSize": {
       "dropdownLabel": "フォントサイズ"
     },
@@ -5952,7 +5961,7 @@
           "detail": "円グラフの回転角度。デフォルトは0です。"
         },
         "border": {
-          "name": "国境",
+          "name": "枠線",
           "detail": "円グラフの境界線のサイズ、デフォルトはなし 0"
         },
         "Border color": {

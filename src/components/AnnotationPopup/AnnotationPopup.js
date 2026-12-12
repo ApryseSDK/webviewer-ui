@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import Draggable from 'react-draggable';
 import classNames from 'classnames';
 import PropTypes from 'prop-types';
@@ -146,6 +146,9 @@ const AnnotationPopup = ({
 
   toggleStylePanel,
 }) => {
+  // Draggable needs a ref to the node it moves; fall back to a local one when the caller doesn't pass popupRef.
+  const fallbackPopupRef = useRef(null);
+  const draggableNodeRef = popupRef || fallbackPopupRef;
 
   const commentButtonLabel = isDateFreeTextCanEdit ? 'action.changeDate' : 'action.comment';
   const commentButtonImg = isDateFreeTextCanEdit ? 'icon-tool-fill-and-sign-calendar' : 'icon-header-chat-line';
@@ -154,7 +157,7 @@ const AnnotationPopup = ({
     (focusedAnnotation.getIntent() === window.Core.Annotations.FreeTextAnnotation.Intent.FreeText ||
       focusedAnnotation.getIntent() === window.Core.Annotations.FreeTextAnnotation.Intent.FreeTextCallout);
   const activeRoot = getShadowRootFromNode(document.activeElement);
-  const popupRoot = getShadowRootFromNode(popupRef?.current);
+  const popupRoot = getShadowRootFromNode(draggableNodeRef.current);
   const isInstanceActive = !window.isApryseWebViewerWebComponent || Boolean(popupRoot && activeRoot === popupRoot);
   const isReadOnlySignature = focusedAnnotation instanceof window.Core.Annotations.SignatureWidgetAnnotation && focusedAnnotation.fieldFlags.get(window.Core.Annotations.WidgetFlags.READ_ONLY);
 
@@ -345,7 +348,7 @@ const AnnotationPopup = ({
         'is-horizontal': !isRightClickMenu,
         'is-hidden': isVisible === false,
       })}
-      ref={popupRef}
+      ref={draggableNodeRef}
       data-element={DataElements.ANNOTATION_POPUP}
       css={position}
     >
@@ -356,7 +359,7 @@ const AnnotationPopup = ({
   return isIE || isMobile ? (
     annotationPopup
   ) : (
-    <Draggable cancel=".Button, .cell, .sliders-container svg, select, button, input">{annotationPopup}</Draggable>
+    <Draggable nodeRef={draggableNodeRef} cancel=".Button, .cell, .sliders-container svg, select, button, input">{annotationPopup}</Draggable>
   );
 };
 

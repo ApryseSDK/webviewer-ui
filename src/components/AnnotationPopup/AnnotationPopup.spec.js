@@ -1,8 +1,19 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { BasicHorizontal, IsReadOnlyMode } from './AnnotationPopup.stories';
 import AnnotationPopup from './AnnotationPopup';
+import { getShadowRootFromNode } from 'helpers/getRootNode';
+
+// Wraps the real implementation so every other test in this file keeps its normal
+// (non-web-component) behavior; only the describe block below overrides it.
+jest.mock('helpers/getRootNode', () => {
+  const actual = jest.requireActual('helpers/getRootNode');
+  return {
+    ...actual,
+    getShadowRootFromNode: jest.fn(actual.getShadowRootFromNode),
+  };
+});
 
 const TestAnnotationPopup = withProviders(BasicHorizontal);
 
@@ -221,5 +232,139 @@ describe('AnnotationPopup form field button', () => {
 
     userEvent.click(screen.getByRole('button', { name: /clear signature/i }));
     expect(onClearAppearanceSignature).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('AnnotationPopup focus lock in web component mode without an explicit popupRef', () => {
+  let originalIsWebComponent;
+
+  beforeEach(() => {
+    originalIsWebComponent = window.isApryseWebViewerWebComponent;
+    window.isApryseWebViewerWebComponent = true;
+  });
+
+  afterEach(() => {
+    window.isApryseWebViewerWebComponent = originalIsWebComponent;
+    getShadowRootFromNode.mockImplementation(jest.requireActual('helpers/getRootNode').getShadowRootFromNode);
+  });
+
+  it('Should keep focus inside the popup in web component mode when no popupRef is passed', () => {
+    // The popup's own fallback DOM node (used when no popupRef is passed) and
+    // document.activeElement must resolve to the SAME shadow root for the popup's
+    // instance to be considered active. A real element stands in for that shared shadow
+    // root (closer to what getShadowRootFromNode actually returns than a plain object), so
+    // only an undefined/null node (the regression, where popupRoot was read from the unset
+    // popupRef instead of the fallback ref) fails to resolve to it.
+    const sharedShadowRoot = document.createElement('div');
+    getShadowRootFromNode.mockImplementation((node) => (node ? sharedShadowRoot : null));
+
+    const outsideButton = document.createElement('button');
+    outsideButton.textContent = 'outside';
+    document.body.appendChild(outsideButton);
+
+    try {
+      const { container, rerender } = render(<TestAnnotationPopup />);
+      // On the very first render, the fallback popupRef hasn't attached to the DOM yet, so
+      // popupRoot/isInstanceActive are computed from a stale (not-yet-mounted) ref regardless
+      // of the fix. Force a re-render, as any later prop/state change would in the real app, so
+      // the component recomputes with the now-attached ref.
+      rerender(<TestAnnotationPopup />);
+
+      // Scoped to the popup's own container so outsideButton (a sibling in document.body,
+      // also picked up by an unscoped screen query) doesn't shift these indices. Using the
+      // first/last buttons (rather than a fixed-length destructure) doesn't depend on there
+      // being exactly four of them.
+      const buttons = within(container).getAllByRole('button');
+      const firstButton = buttons[0];
+      const lastButton = buttons.at(-1);
+
+      lastButton.focus();
+      userEvent.tab();
+
+      // If the popup's instance were wrongly considered inactive, the focus trap would
+      // no-op and native tab order would move focus to outsideButton instead of wrapping.
+      expect(firstButton).toHaveFocus();
+      expect(outsideButton).not.toHaveFocus();
+    } finally {
+      outsideButton.remove();
+    }
+  });
+});
+
+describe('AnnotationPopup custom popup items', () => {
+  const baseProps = {
+    isOpen: true,
+    isRightClickMenu: false,
+    isVisible: true,
+    focusedAnnotation: {
+      ToolName: '',
+      isContentEditPlaceholder: () => false,
+    },
+    position: { top: 0, left: 0 },
+    showCommentButton: true,
+    onCommentAnnotation: jest.fn(),
+  };
+
+  beforeEach(() => {
+    // CustomizablePopup logs a dev-only error for each built-in child missing from the popup state
+    jest.spyOn(console, 'error').mockImplementation(() => {});
+  });
+
+  afterEach(() => {
+    console.error.mockRestore();
+  });
+
+  const renderWithPopupItems = (items, props = {}) => {
+    const Component = withProviders(AnnotationPopup, {
+      viewer: { modularPopups: { annotationPopup: items } },
+    });
+    return render(<Component {...baseProps} {...props} />);
+  };
+
+  it('should render a custom actionButton from popup state that matches no built-in button', () => {
+    const onClick = jest.fn();
+    renderWithPopupItems([
+      { dataElement: 'annotationCommentButton' },
+      { type: 'actionButton', dataElement: 'myCustomButton', title: 'My custom action', img: 'icon-delete-line', onClick },
+    ]);
+
+    userEvent.click(screen.getByRole('button', { name: 'My custom action' }));
+
+    expect(screen.getByRole('button', { name: 'Comment' })).toBeInTheDocument();
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('should not render a built-in button that is absent from popup state', () => {
+    renderWithPopupItems([
+      { type: 'actionButton', dataElement: 'myCustomButton', title: 'My custom action', img: 'icon-delete-line' },
+    ]);
+
+    expect(screen.getByRole('button', { name: 'My custom action' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Comment' })).not.toBeInTheDocument();
+  });
+
+  it('should render popup state items in the configured order', () => {
+    renderWithPopupItems([
+      { type: 'actionButton', dataElement: 'firstCustom', title: 'First custom', img: 'icon-delete-line' },
+      { dataElement: 'annotationCommentButton' },
+      { type: 'actionButton', dataElement: 'lastCustom', title: 'Last custom', img: 'icon-delete-line' },
+    ]);
+
+    const names = screen.getAllByRole('button').map((button) => button.getAttribute('aria-label'));
+
+    expect(names).toEqual(['First custom', 'Comment', 'Last custom']);
+  });
+
+  it('should render a built-in button as a vertical menu label for right-click popups', () => {
+    renderWithPopupItems([{ dataElement: 'annotationCommentButton' }], { isRightClickMenu: true });
+
+    expect(screen.getByText('Comment')).toBeInTheDocument();
+  });
+
+  it('should render a built-in button as an icon without a text label for horizontal popups', () => {
+    renderWithPopupItems([{ dataElement: 'annotationCommentButton' }]);
+
+    expect(screen.getByRole('button', { name: 'Comment' })).toBeInTheDocument();
+    expect(screen.queryByText('Comment')).not.toBeInTheDocument();
   });
 });

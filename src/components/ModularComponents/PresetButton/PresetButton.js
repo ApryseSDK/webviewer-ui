@@ -6,6 +6,7 @@ import {
   CELL_FORMAT_BUTTONS,
   STYLE_TOGGLE_OPTIONS,
   CELL_TEXT_WRAP_FLYOUT_ITEMS,
+  CELL_SORT_FLYOUT_ITEMS,
   CHANGE_DISPLAY_BUTTONS,
   ROTATE_DOCUMENT_BUTTONS
 } from 'constants/customizationVariables';
@@ -38,6 +39,7 @@ import './buttons/SheetEditor/SheetEditor.scss';
 import StyleButtonContainer from './buttons/StyleButtonContainer';
 import SpreadsheetEditorInsertImageButton from 'src/components/ModularComponents/SpreadsheetEditorInsertImageButton';
 import CellTextWrapButton from './buttons/SheetEditor/CellTextWrapButton';
+import CellSortButton from './buttons/SheetEditor/CellSortButton';
 import ChangeDisplayModeButton from 'components/ModularComponents/PresetButton/buttons/ChangeDisplayModeButton';
 import RotateButton from 'components/ModularComponents/PresetButton/buttons/RotateButton';
 import ToggleMultiViewerMode from 'components/ModularComponents/PresetButton/buttons/ToggleMultiViewerMode';
@@ -140,6 +142,8 @@ const PresetButton = forwardRef((props, ref) => {
               return <CellFormatButton {...props} ref={ref} formatType={buttonType} />;
             } else if (checkIfArrayContains(Object.values(CELL_TEXT_WRAP_FLYOUT_ITEMS), buttonType)) {
               return <CellTextWrapButton {...props} wrapText={buttonType} ref={ref} />;
+            } else if (checkIfArrayContains(CELL_SORT_FLYOUT_ITEMS, buttonType)) {
+              return <CellSortButton {...props} sortType={buttonType} ref={ref} />;
             } else if (checkIfArrayContains(Object.values(CHANGE_DISPLAY_BUTTONS), buttonType)) {
               return <ChangeDisplayModeButton ref={ref} {...props} />;
             } else if (checkIfArrayContains(Object.values(ROTATE_DOCUMENT_BUTTONS), buttonType)) {

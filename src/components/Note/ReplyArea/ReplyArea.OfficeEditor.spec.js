@@ -5,15 +5,6 @@ import NoteContext from 'components/Note/Context';
 import useCore from 'hooks/useCore';
 import mentionsManager from 'helpers/MentionsManager';
 
-const TestReplyArea = withProviders(ReplyArea, {
-  viewer: {
-    isOfficeEditorMode: true,
-  },
-  officeEditor: {
-    editMode: 'editing',
-  },
-});
-
 jest.mock('hooks/useCore');
 jest.mock('helpers/MentionsManager');
 jest.mock('components/NoteTextarea', () => {
@@ -96,21 +87,29 @@ describe('ReplyArea (Office Editor)', () => {
     ...overrides,
   });
 
-  const renderReplyArea = (annotation, contextOverrides = {}) => {
+  const renderReplyArea = (annotation, contextOverrides = {}, stateOverrides = {}) => {
     const contextValue = createContextValue(contextOverrides);
+    const TestReplyAreaWithState = withProviders(ReplyArea, {
+      viewer: { isOfficeEditorMode: true, ...stateOverrides.viewer },
+      officeEditor: { editMode: 'editing', ...stateOverrides.officeEditor },
+    });
     return {
       ...render(
         <NoteContext.Provider value={contextValue}>
-          <TestReplyArea annotation={annotation} />
+          <TestReplyAreaWithState annotation={annotation} />
         </NoteContext.Provider>
       ),
       contextValue,
     };
   };
 
-  it('posts reply using officeEditorCommentUID from annotation customData as parentId', async () => {
-    const annotation = createAnnotation('42');
-    const { container } = renderReplyArea(annotation);
+  it('should post a reply using officeEditorCommentUID from annotation customData as parentId', async () => {
+    const setPendingReply = jest.fn();
+    const clearAttachments = jest.fn();
+    const { container } = renderReplyArea(createAnnotation('42'), {
+      setPendingReply,
+      clearAttachments,
+    });
 
     fireEvent.submit(container.querySelector('form'));
 
@@ -118,9 +117,29 @@ describe('ReplyArea (Office Editor)', () => {
       expect(addCommentReplyMock).toHaveBeenCalledTimes(1);
       expect(addCommentReplyMock).toHaveBeenCalledWith(42, 'Reply text');
     });
+    expect(setPendingReply).toHaveBeenCalledWith('', 100);
+    expect(clearAttachments).toHaveBeenCalledWith(100);
   });
 
-  it('does not post reply when officeEditorCommentUID is not a valid number', async () => {
+  it('should preserve the Office reply draft when posting fails', async () => {
+    const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    addCommentReplyMock.mockRejectedValueOnce(new Error('Posting failed'));
+    const setPendingReply = jest.fn();
+    const clearAttachments = jest.fn();
+    const { container } = renderReplyArea(createAnnotation('42'), {
+      setPendingReply,
+      clearAttachments,
+    });
+
+    fireEvent.submit(container.querySelector('form'));
+
+    await waitFor(() => expect(addCommentReplyMock).toHaveBeenCalledTimes(1));
+    expect(setPendingReply).not.toHaveBeenCalled();
+    expect(clearAttachments).not.toHaveBeenCalled();
+    warnSpy.mockRestore();
+  });
+
+  it('should not post reply when officeEditorCommentUID is not a valid number', async () => {
     const consoleWarnSpy = jest.spyOn(console, 'warn').mockImplementation();
     const annotation = createAnnotation('invalid-id');
     const { container } = renderReplyArea(annotation);
@@ -128,16 +147,30 @@ describe('ReplyArea (Office Editor)', () => {
     fireEvent.submit(container.querySelector('form'));
 
     await waitFor(() => {
-      expect(consoleWarnSpy).toHaveBeenCalledWith(
-        'Failed to post reply to office editor comment',
-        new Error('Invalid comment id')
-      );
+      expect(consoleWarnSpy).toHaveBeenCalledWith('Invalid annotation id value: invalid-id');
     });
     expect(addCommentReplyMock).not.toHaveBeenCalled();
     consoleWarnSpy.mockRestore();
   });
 
-  it('does not post reply when reply text is empty', async () => {
+  it('should not show or post replies while Office Editor is in preview mode', async () => {
+    const annotation = createAnnotation('42');
+    const { container, queryByTestId } = renderReplyArea(annotation, {}, { officeEditor: { editMode: 'preview' } });
+
+    expect(queryByTestId('note-textarea')).not.toBeInTheDocument();
+    expect(container.querySelector('form')).not.toBeInTheDocument();
+    expect(addCommentReplyMock).not.toHaveBeenCalled();
+  });
+
+  it('should not post replies when the document is read-only', async () => {
+    const annotation = createAnnotation('42');
+    const { container } = renderReplyArea(annotation, {}, { viewer: { isReadOnly: true } });
+
+    expect(container.querySelector('form')).not.toBeInTheDocument();
+    expect(addCommentReplyMock).not.toHaveBeenCalled();
+  });
+
+  it('should not post reply when reply text is empty', async () => {
     mentionsManager.getFormattedTextFromDeltas.mockReturnValue('   ');
     const annotation = createAnnotation('42');
     const { container } = renderReplyArea(annotation);

@@ -1,11 +1,11 @@
-import createAnnotationStyleRegistry from './annotationStyleRegistry';
-import core from 'core';
+import { createInstanceScopedAnnotationStyleRegistries } from './annotationStyleRegistry';
+import { getCurrentInstanceId, getDocumentViewers } from 'core/documentViewers';
 
 const CDATA_KEY = '_customStyleKeyFill';
 const FILL_SECTION = 'fill';
 const Core = window.Core;
 
-const customFillStyles = createAnnotationStyleRegistry([FILL_SECTION]);
+const { getStyleRegistryForInstance, getStyleRegistryForAnnotation } = createInstanceScopedAnnotationStyleRegistries([FILL_SECTION]);
 const dispatchersInstalled = new Set();
 const annotationManagersWithListeners = new WeakSet();
 const documentViewersWithListeners = new WeakSet();
@@ -84,13 +84,13 @@ function setCustomData(annotation, key, value = '') {
 function getEffectiveKey(annotation) {
   const liveStyle = getLiveKey(annotation);
 
-  if (customFillStyles.has(FILL_SECTION, liveStyle)) {
+  if (getStyleRegistryForAnnotation(annotation).has(FILL_SECTION, liveStyle)) {
     return liveStyle;
   }
 
   const stored = getCustomData(annotation, CDATA_KEY);
 
-  if (!liveStyle && stored && customFillStyles.has(FILL_SECTION, stored)) {
+  if (!liveStyle && stored && getStyleRegistryForAnnotation(annotation).has(FILL_SECTION, stored)) {
     return stored;
   }
 
@@ -225,7 +225,7 @@ function installDispatcher(AnnotationClass) {
   Annotations.setCustomDrawHandler(
     AnnotationClass,
     function(ctx, pageMatrix, rotation, { annotation, originalDraw }) {
-      const entry = customFillStyles.get(FILL_SECTION, getEffectiveKey(annotation));
+      const entry = getStyleRegistryForAnnotation(annotation).get(FILL_SECTION, getEffectiveKey(annotation));
 
       if (!entry || !styleAppliesToAnnotation(entry.appliesTo, annotation) || isIncompletePolygon(annotation)) {
         originalDraw(ctx, pageMatrix);
@@ -315,7 +315,7 @@ function reconcileFillStyle(annotation) {
   const live = getLiveKey(annotation);
   const stored = getCustomData(annotation, CDATA_KEY);
 
-  if (customFillStyles.has(FILL_SECTION, live)) {
+  if (getStyleRegistryForAnnotation(annotation).has(FILL_SECTION, live)) {
     setCustomData(annotation, CDATA_KEY, live);
     return false;
   }
@@ -325,12 +325,12 @@ function reconcileFillStyle(annotation) {
     return false;
   }
 
-  if (!live && stored && customFillStyles.has(FILL_SECTION, stored)) {
+  if (!live && stored && getStyleRegistryForAnnotation(annotation).has(FILL_SECTION, stored)) {
     setLiveKey(annotation, stored);
     return true;
   }
 
-  if (stored && !customFillStyles.has(FILL_SECTION, stored)) {
+  if (stored && !getStyleRegistryForAnnotation(annotation).has(FILL_SECTION, stored)) {
     setCustomData(annotation, CDATA_KEY, '');
   }
 
@@ -363,8 +363,8 @@ function setupAnnotationManagerListeners(annotManager) {
   restoreAndRedraw(annotManager.getAnnotationsList());
 }
 
-function setupDocumentListeners() {
-  core.getDocumentViewers().forEach((docViewer) => {
+function setupDocumentListeners(instanceId) {
+  getDocumentViewers(instanceId).forEach((docViewer) => {
     if (!documentViewersWithListeners.has(docViewer)) {
       documentViewersWithListeners.add(docViewer);
       docViewer.addEventListener('documentLoaded', () => {
@@ -385,8 +385,8 @@ function setupDocumentListeners() {
  * @param {Array<string>} [appliesTo] The replacement style targets; omit when unregistering
  * @ignore
  */
-function refreshFillStyleAnnotations(key, appliesTo) {
-  core.getDocumentViewers().forEach((docViewer) => {
+function refreshFillStyleAnnotations(key, appliesTo, instanceId) {
+  getDocumentViewers(instanceId).forEach((docViewer) => {
     const annotManager = docViewer.getAnnotationManager();
     const changed = [];
 
@@ -415,8 +415,8 @@ function refreshFillStyleAnnotations(key, appliesTo) {
   });
 }
 
-function resetFillStyleToolDefaults(key) {
-  core.getDocumentViewers().forEach((docViewer) => {
+function resetFillStyleToolDefaults(key, instanceId) {
+  getDocumentViewers(instanceId).forEach((docViewer) => {
     const toolModeMap = docViewer.getToolModeMap?.() || {};
     Object.values(toolModeMap).forEach((tool) => {
       if (tool.defaults?.FillStyle !== key) {
@@ -435,26 +435,28 @@ function resetFillStyleToolDefaults(key) {
  * @param {Array<string>} [appliesTo] The annotation targets the style applies to
  * @param {Function} [clipToShapeFn] Custom clipping function used when clipToShape is true
  * @param {boolean} [clipToShape=false] Whether to use the custom clipping function
+ * @param {number} [instanceId] The WebViewer instance to register the style in. Defaults to the current instance.
  * @ignore
  */
-export function registerFillDrawHandler(key, drawHandler, appliesTo, clipToShapeFn, clipToShape = false) {
-  customFillStyles.register(FILL_SECTION, key, { key, section: FILL_SECTION, drawHandler, appliesTo, clipToShape, clipToShapeFn });
+export function registerFillDrawHandler(key, drawHandler, appliesTo, clipToShapeFn, clipToShape = false, instanceId = getCurrentInstanceId()) {
+  getStyleRegistryForInstance(instanceId).register(FILL_SECTION, key, { key, section: FILL_SECTION, drawHandler, appliesTo, clipToShape, clipToShapeFn });
 
   resolveAnnotationClasses(appliesTo).forEach((annotationClass) => installDispatcher(annotationClass));
 
-  setupDocumentListeners();
-  refreshFillStyleAnnotations(key, appliesTo);
+  setupDocumentListeners(instanceId);
+  refreshFillStyleAnnotations(key, appliesTo, instanceId);
 }
 
 /**
  * Removes a fill style draw handler and resets any annotation still using it.
  * @param {string} key The fill style key
+ * @param {number} [instanceId] The WebViewer instance to unregister the style from. Defaults to the current instance.
  * @ignore
  */
-export function unregisterFillDrawHandler(key) {
-  customFillStyles.unregister(key, FILL_SECTION);
-  resetFillStyleToolDefaults(key);
-  refreshFillStyleAnnotations(key);
+export function unregisterFillDrawHandler(key, instanceId = getCurrentInstanceId()) {
+  getStyleRegistryForInstance(instanceId).unregister(key, FILL_SECTION);
+  resetFillStyleToolDefaults(key, instanceId);
+  refreshFillStyleAnnotations(key, undefined, instanceId);
 }
 
 /**
@@ -465,5 +467,5 @@ export function unregisterFillDrawHandler(key) {
  * @ignore
  */
 export function syncCustomFillStyleSelection(annotation, key) {
-  setCustomData(annotation, CDATA_KEY, customFillStyles.has(FILL_SECTION, key) ? key : '');
+  setCustomData(annotation, CDATA_KEY, getStyleRegistryForAnnotation(annotation).has(FILL_SECTION, key) ? key : '');
 }

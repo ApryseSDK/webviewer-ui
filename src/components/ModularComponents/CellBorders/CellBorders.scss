@@ -12,8 +12,8 @@
 
   .clearBorderButton {
     width: 100%;
-    color: var(--blue-5);
-    border: solid 1px var(--blue-5);
+    color: var(--cell-border-accent);
+    border: solid 1px var(--cell-border-accent);
     border-radius: 4px;
 
     &:hover {

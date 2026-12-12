@@ -6,7 +6,7 @@ import core from 'core';
 import DataElements from 'constants/dataElement';
 import LoadingScreenContexts from 'constants/loadingScreenContexts';
 import { COLOR_PALETTE_STYLES } from 'src/constants/commonColors';
-import { closeElement, openElement, setToolbarGroup } from './exposedActions';
+import { closeElement, closeElements, openElement, setToolbarGroup } from './exposedActions';
 import { panelNames } from 'constants/panel';
 
 // viewer
@@ -146,9 +146,40 @@ export const setDocumentViewerLoading = (documentViewerKey, isLoading) => ({
   type: 'SET_DOCUMENT_VIEWER_LOADING',
   payload: { documentViewerKey, isLoading },
 });
+// Modals that stop applying once a new document starts loading.
+export const MODALS_CLOSED_ON_DOCUMENT_LOAD = [
+  DataElements.SIGNATURE_MODAL,
+  DataElements.PRINT_MODAL,
+  DataElements.LOADING_MODAL,
+  DataElements.ERROR_MODAL,
+  DataElements.PASSWORD_MODAL,
+  DataElements.SAVE_MODAL,
+  DataElements.OPEN_FILE_MODAL,
+  DataElements.WARNING_MODAL,
+  DataElements.COLOR_PICKER_MODAL,
+  DataElements.SCALE_MODAL,
+  DataElements.SETTINGS_MODAL,
+  DataElements.CREATE_PORTFOLIO_MODAL,
+  DataElements.CUSTOM_STAMP_MODAL,
+  DataElements.INSERT_PAGE_MODAL,
+  DataElements.PAGE_REPLACEMENT_MODAL,
+  DataElements.PAGE_REDACT_MODAL,
+  DataElements.SIGNATURE_VALIDATION_MODAL,
+  DataElements.FILTER_MODAL,
+  DataElements.LINK_MODAL,
+];
 export const openDocumentLoadingScreen = (documentViewerKey = null) => (dispatch, getState) => {
+  const wasProgressModalOpen = selectors.isElementOpen(getState(), DataElements.PROGRESS_MODAL);
+  if (!wasProgressModalOpen) {
+    // Closed here rather than only by ProgressModal on mount: with the skeleton loading screen, ProgressModal
+    // only rendered for one frame between two dispatches, which React 18+ batches away. Only do this on the
+    // same transition ProgressModal used to react to, so a second viewer starting to load (multi-viewer mode)
+    // doesn't close a modal (e.g. a password prompt) that another viewer already has open while it loads.
+    dispatch(closeElements(MODALS_CLOSED_ON_DOCUMENT_LOAD));
+  }
+
   const state = getState();
-  const isLegacyProgressOpen = selectors.isElementOpen(state, DataElements.PROGRESS_MODAL)
+  const isLegacyProgressOpen = wasProgressModalOpen
     && selectors.getLoadingScreenContext(state) === LoadingScreenContexts.DEFAULT;
   if (isLegacyProgressOpen) {
     return;

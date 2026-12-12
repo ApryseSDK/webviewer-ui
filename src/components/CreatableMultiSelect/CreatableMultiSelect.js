@@ -4,7 +4,7 @@ import ReactSelectWebComponentProvider from '../ReactSelectWebComponentProvider'
 import './CreatableMultiSelect.scss';
 import PropTypes from 'prop-types';
 
-const CreatableMultiSelect = ({ id, label, ...rest }) => {
+const CreatableMultiSelect = ({ id = '', label = '', ...rest }) => {
   return (
     <ReactSelectWebComponentProvider>
       <label htmlFor={id} className="creatable-multi-select-label">{label}</label>
@@ -24,9 +24,5 @@ CreatableMultiSelect.propTypes = {
   label: PropTypes.string,
 };
 
-CreatableMultiSelect.defaultProps = {
-  id: '',
-  label: '',
-};
 
 export default CreatableMultiSelect;

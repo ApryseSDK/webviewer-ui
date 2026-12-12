@@ -163,6 +163,18 @@ export default function useOnInlineCommentPopupOpen() {
   }, [isSpreadsheetEditorMode, activeDocumentViewerKey]);
 
   useEffect(() => {
+    // Unloading disposes the annotation manager, which drops the annotations and the selection without firing
+    // annotationSelected or annotationChanged. Forget the old document's comment so a later click on the sheet does
+    // not reopen the popup for it, and look the active cell's comment up again in the new document.
+    const onDocumentUnloaded = () => {
+      closeAndReset();
+      setSpreadsheetCommentsVersion((version) => version + 1);
+    };
+    core.addEventListener('documentUnloaded', onDocumentUnloaded, null, activeDocumentViewerKey);
+    return () => core.removeEventListener('documentUnloaded', onDocumentUnloaded, activeDocumentViewerKey);
+  }, [activeDocumentViewerKey]);
+
+  useEffect(() => {
     if (!isSpreadsheetEditorMode) {
       return;
     }

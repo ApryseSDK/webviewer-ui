@@ -51,8 +51,8 @@
         cursor: pointer;
 
         &:hover {
-          border-color: var(--blue-6);
-          color: var(--blue-6);
+          border-color: var(--file-picker-hover-accent);
+          color: var(--file-picker-hover-accent);
         }
 
         &:focus-visible {

@@ -70,7 +70,7 @@
             height: 14px !important;
             width: 14px !important;
             border-radius: 14px !important;
-            border: 1px solid var(--gray-6) !important;
+            border: 1px solid var(--color-picker-border) !important;
           }
         }
 
@@ -120,7 +120,7 @@
         width: fit-content;
 
         &:hover {
-          background: var(--blue-6);
+          background: var(--color-picker-save-button-hover-background);
         }
       }
 
@@ -144,10 +144,10 @@
   .flexbox-fix input {
     padding: 8px !important;
     font-size: 13px !important;
-    border: 1px solid var(--gray-6) !important;
+    border: 1px solid var(--color-picker-border) !important;
     box-shadow: none !important;
     &:focus {
-      border: 1px solid var(--blue-5) !important;
+      border: 1px solid var(--color-picker-selected-border) !important;
       box-shadow: none !important;
     }
   }

@@ -1,8 +1,6 @@
-import React, { useState, useRef, useCallback, useLayoutEffect } from 'react';
+import React, { useState, useRef, useCallback, useContext, useEffect, useLayoutEffect } from 'react';
 import { useSelector, useDispatch, shallowEqual } from 'react-redux';
-import InlineCommentingPopup from './InlineCommentingPopup';
-import InlineCommentingOfficeEditorPopupContainer from './InlineCommentingOfficeEditorPopupContainer';
-import InlineCommentingSpreadsheetEditorPopupContainer from './InlineCommentingSpreadsheetEditorPopupContainer';
+import { POPUP_VARIANTS, getPopupVariantKey } from './popupVariants';
 import useCore from 'hooks/useCore';
 import useInstanceDebouncedCallback from 'hooks/useInstanceDebouncedCallback';
 import { getAnnotationPopupPositionBasedOn as getPopupPosition } from 'helpers/getPopupPosition';
@@ -13,7 +11,9 @@ import selectors from 'selectors';
 import { isMobile as isPhone, isIE, isMobileDevice } from 'helpers/device';
 import DataElements from 'constants/dataElement';
 import getRootNode, { getSpreadsheetEditorRoot, isEventWithinElement } from 'helpers/getRootNode';
+import getSpreadsheetCommentPopupPosition from 'helpers/spreadsheetEditor/getSpreadsheetCommentPopupPosition';
 import PropTypes from 'prop-types';
+import InstanceIdContext from 'src/context/InstanceIdContext';
 import { workerTypes } from 'constants/types';
 import { mapAnnotationToKey, annotationMapKeys } from 'constants/map';
 
@@ -53,6 +53,9 @@ const InlineCommentingPopupContainer = ({ annotation, closeAndReset, lastAnnotat
     shallowEqual,
   );
   const dispatch = useDispatch();
+  // Several WebViewer instances can share a page, so DOM lookups pass this instance's id to find this viewer's sheet,
+  // not another viewer's.
+  const instanceId = useContext(InstanceIdContext);
   const [position, setPosition] = useState({ left: 0, top: 0 });
   const popupRef = useRef();
   // on tablet, the behaviour will be like on desktop, except being draggable
@@ -107,16 +110,25 @@ const InlineCommentingPopupContainer = ({ annotation, closeAndReset, lastAnnotat
   const isNotesPanelClosed = !isNotesPanelOpenOrActive;
 
   const annotationKey = annotation ? mapAnnotationToKey(annotation) : null;
-  const shouldUseOfficeEditorPopup = isOfficeEditorMode && (
-    annotationKey === annotationMapKeys.TRACKED_CHANGE ||
-    annotationKey === annotationMapKeys.OFFICE_EDITOR_COMMENT
-  );
 
   const setPopupPosition = () => {
     if (!annotation) {
       return;
     }
     if (isNotesPanelClosed && popupRef.current && !isMobile) {
+      if (annotationKey === annotationMapKeys.SPREADSHEET_EDITOR_COMMENT) {
+        const spreadsheetPosition = getSpreadsheetCommentPopupPosition(core, annotation, popupRef.current, instanceId);
+        if (spreadsheetPosition) {
+          // Pointer drags and resizes re-run this often, so keep the state (and the render) unchanged when nothing moved.
+          setPosition((previous) => (
+            ['left', 'top', 'maxHeight'].every((key) => previous[key] === spreadsheetPosition[key]) ? previous : spreadsheetPosition
+          ));
+        } else {
+          // The commented cell is hidden, on another sheet or scrolled out of view, so there is nothing to anchor to.
+          dispatch(actions.closeElement(DataElements.INLINE_COMMENT_POPUP));
+        }
+        return;
+      }
       setPosition(getPopupPosition(annotation, popupRef, activeDocumentViewerKey));
     }
   };
@@ -128,6 +140,50 @@ const InlineCommentingPopupContainer = ({ annotation, closeAndReset, lastAnnotat
   const handleResize = useInstanceDebouncedCallback(() => {
     setPopupPosition();
   }, sixtyFramesPerSecondIncrement, { 'trailing': true, 'leading': false });
+
+  // The popup follows its cell, so it also moves when the sheet scrolls, zooms, switches or changes size.
+  useEffect(() => {
+    if (!isSpreadsheetEditorMode) {
+      return;
+    }
+
+    const editorRoot = getSpreadsheetEditorRoot(instanceId);
+    const scrollbars = ['.leadsheet-scrollbar-x', '.leadsheet-scrollbar-y']
+      .map((selector) => editorRoot?.querySelector(selector))
+      .filter(Boolean);
+    const coreEvents = ['zoomUpdated', 'activeSheetChanged', 'sheetChanged'];
+
+    // The editor has no event for row/column resizing, which is a pointer drag, so follow the drag and its release.
+    const onPointerMove = (e) => e.buttons && handleResize();
+
+    scrollbars.forEach((scrollbar) => scrollbar.addEventListener('scroll', handleResize));
+    coreEvents.forEach((eventName) => core.addEventListener(eventName, handleResize, null, activeDocumentViewerKey));
+    window.addEventListener('pointermove', onPointerMove, true);
+    window.addEventListener('pointerup', handleResize, true);
+
+    return () => {
+      window.removeEventListener('pointermove', onPointerMove, true);
+      window.removeEventListener('pointerup', handleResize, true);
+      scrollbars.forEach((scrollbar) => scrollbar.removeEventListener('scroll', handleResize));
+      coreEvents.forEach((eventName) => core.removeEventListener(eventName, handleResize, activeDocumentViewerKey));
+    };
+  }, [isSpreadsheetEditorMode, activeDocumentViewerKey, instanceId]);
+
+  // Adding replies or opening the reply box changes the popup's height, so re-clamp it to the grid when it resizes.
+  // ResizeObserver callbacks run after layout but before paint, so repositioning right away (not debounced) keeps a
+  // grown popup from being painted past the grid for a frame before it moves up.
+  useEffect(() => {
+    const popupElement = popupRef.current;
+    if (!isSpreadsheetEditorMode || !popupElement || typeof ResizeObserver === 'undefined') {
+      return;
+    }
+    const resizeObserver = new ResizeObserver(() => {
+      handleResize();
+      handleResize.flush();
+    });
+    resizeObserver.observe(popupElement);
+    return () => resizeObserver.disconnect();
+  }, [isSpreadsheetEditorMode, annotation]);
 
   useLayoutEffect(() => {
     window.addEventListener('resize', handleResize);
@@ -238,35 +294,14 @@ const InlineCommentingPopupContainer = ({ annotation, closeAndReset, lastAnnotat
     addAttachments,
   };
 
-  // WVR-12705: this container keeps gaining per-editor branches (Office Editor, Spreadsheet Editor, default); consider a variant lookup.
-  if (shouldUseOfficeEditorPopup) {
-    return (
-      <InlineCommentingOfficeEditorPopupContainer
-        {...popupProps}
-        annotationsUnderMouse={lastAnnotationsUnderMouse}
-      />
-    );
-  }
-
-  if (isSpreadsheetEditorCommentAnnotation) {
-    // Keep the annotation (unlike closeAndReset) so clicking the still-selected cell can reopen the popup, and
-    // hand keyboard focus back to the sheet since the popup held it when it closed.
-    const closeSpreadsheetEditorPopup = () => {
-      dispatch(actions.closeElement(DataElements.INLINE_COMMENT_POPUP));
-      getSpreadsheetEditorRoot()?.querySelector('#leadsheetTableContent + table')?.focus({ preventScroll: true });
-    };
-
-    return (
-      <InlineCommentingSpreadsheetEditorPopupContainer
-        {...popupProps}
-        closeAndReset={closeSpreadsheetEditorPopup}
-      />
-    );
-  }
+  const { Component: PopupVariant, getProps: getVariantProps } = POPUP_VARIANTS[
+    getPopupVariantKey({ isOfficeEditorMode, annotationKey })
+  ];
 
   return (
-    <InlineCommentingPopup
+    <PopupVariant
       {...popupProps}
+      {...getVariantProps({ lastAnnotationsUnderMouse, dispatch, instanceId })}
     />
   );
 };

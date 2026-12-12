@@ -13,6 +13,8 @@ import './Dropdown.scss';
 
 const DEFAULT_WIDTH = 100;
 const DEFAULT_HEIGHT = 28;
+// Shared, frozen default so the items/images effects below don't re-run on every render; frozen because it is shared across instances.
+const EMPTY_ARRAY = Object.freeze([]);
 const directionMap = {
   'up': 'down',
   'down': 'up',
@@ -93,8 +95,8 @@ const SelectActions = {
 
 function Dropdown({
   id = '',
-  items,
-  images,
+  items = EMPTY_ARRAY,
+  images = EMPTY_ARRAY,
   width = DEFAULT_WIDTH,
   height,
   columns = 1,
@@ -885,8 +887,4 @@ const displayDropdownAsList = (items, columns) => {
 };
 
 Dropdown.propTypes = propTypes;
-Dropdown.defaultProps = {
-  items: [],
-  images: [],
-};
 export default Dropdown;

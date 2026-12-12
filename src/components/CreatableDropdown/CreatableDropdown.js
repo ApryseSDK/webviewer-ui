@@ -22,7 +22,7 @@ const CreatableDropdown = ({
 
   const customStyles = {
     control: (provided, state) => {
-      const borderColor = state.isFocused ? 'var(--blue-5)' : 'var(--gray-6)';
+      const borderColor = state.isFocused ? 'var(--creatable-dropdown-focus-border)' : 'var(--creatable-dropdown-border)';
       return {
         ...provided,
         minHeight: '28px',

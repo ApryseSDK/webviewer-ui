@@ -25,6 +25,24 @@
       "float": [
         "left",
         "right"
+      ],
+      "/.*/": [
+        "/var\\(--(blue|gray|grey|yellow|red|green|orange|purple)(-\\d+)?[,)]/"
+      ]
+    },
+    "declaration-property-value-allowed-list": {
+      "font-family": [
+        "/^var\\(--font-family(-[\\w-]+)?[,)]/",
+        "inherit",
+        "initial",
+        "unset",
+        "monospace"
+      ],
+      "font": [
+        "inherit",
+        "initial",
+        "unset",
+        "/var\\(--font-family(-[\\w-]+)?[,)]/"
       ]
     }
   }

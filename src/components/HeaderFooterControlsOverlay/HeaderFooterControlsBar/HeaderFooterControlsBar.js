@@ -77,7 +77,7 @@ const HeaderFooterControlsBar = ({ type, pageNumber, isActive }) => {
     setSectionNumber(sectionNumber);
   };
 
-  useEffect(async () => {
+  useEffect(() => {
     // This stops the cursor from moving when the user clicks on the bar
     const onBarClick = (event) => {
       if (event.type === 'mousedown') {

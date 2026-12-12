@@ -172,6 +172,7 @@ const OPACITY_LEVELS = {
 const DEFAULT_STYLES = {
   PADDING: 8,
   WIDTH: 1,
+  // eslint-disable-next-line no-restricted-syntax -- serialized default; exported modular component JSON must keep its original values
   BORDER_COLOR: 'var(--gray-5)',
   BORDER_STYLE: 'solid',
 };
@@ -379,6 +380,16 @@ const CELL_TEXT_WRAP_FLYOUT_ITEMS = [
   CELL_TEXT_WRAP_BUTTONS.OVERFLOW,
 ];
 
+const CELL_SORT_BUTTONS = {
+  ASCENDING: 'sortAscending',
+  DESCENDING: 'sortDescending',
+};
+
+const CELL_SORT_FLYOUT_ITEMS = [
+  CELL_SORT_BUTTONS.ASCENDING,
+  CELL_SORT_BUTTONS.DESCENDING,
+];
+
 const CELL_BORDER_BUTTONS = {
   'None': 'alwaysShow',
   'All':  'showForMultipleCells',
@@ -441,6 +452,8 @@ export {
   CELL_ADJUSTMENT_BUTTONS,
   PANEL_LOCATION,
   CELL_TEXT_WRAP_FLYOUT_ITEMS,
+  CELL_SORT_BUTTONS,
+  CELL_SORT_FLYOUT_ITEMS,
   CHANGE_DISPLAY_BUTTONS,
   ROTATE_DOCUMENT_BUTTONS,
 };

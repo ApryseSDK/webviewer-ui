@@ -29,8 +29,8 @@
     }
 
     li {
-      background: var(--gray-1);
-      border: 1px solid var(--blue-1);
+      background: var(--page-replacement-file-list-background);
+      border: 1px solid var(--page-replacement-file-border);
       box-sizing: border-box;
       border-radius: 6px;
       width: 100%;
@@ -63,7 +63,7 @@
 
       .li-div-img.with-border {
         height: 34px;
-        border: 1px solid var(--blue-1);
+        border: 1px solid var(--page-replacement-file-border);
       }
       .li-div-txt {
         margin-inline-start: 10px;

@@ -1,3 +1,4 @@
+/* stylelint-disable declaration-property-value-disallowed-list */
 :root {
   /* stylelint-disable color-no-hex */
   --blue-1: #e7edf3;
@@ -39,6 +40,7 @@
 
   --error-text-color: var(--red);
   --error-border-color: var(--red);
+  --error-toast-background: var(--red);
 
   --warning-background: var(--yellow-2);
   --warning-border: var(--yellow-3);
@@ -96,6 +98,237 @@
   --border: var(--gray-6);
   --lighter-border: var(--gray-4);
   --focus-border: var(--blue-5);
+
+  /* Shared style partials */
+  --primary-button-hover-text: var(--gray-0);
+  --custom-flyout-item-active-background: var(--blue-5);
+  --custom-flyout-item-active-text: var(--gray-0);
+  --styles-outline-button-accent: var(--blue-6);
+  --styles-text-accent: var(--blue-6);
+  --styles-text-active-accent: var(--blue-5);
+  --styles-outline-button-active-accent: var(--blue-5);
+  --styles-disabled-icon: var(--gray-5);
+  --panel-empty-icon: var(--gray-6);
+  --note-action-text: var(--gray-0);
+  --office-modal-label-text: var(--gray-12);
+  --office-input-border: var(--gray-6);
+  --office-input-disabled-border: var(--gray-5);
+  --office-modal-footer-divider: var(--gray-5);
+  --bookmark-outline-footer-divider: var(--gray-4);
+
+  /* Inline JS styles */
+  --signature-options-dropdown-focus-border: var(--gray-10);
+  --signature-options-dropdown-selected-background: var(--blue-5);
+  --signature-options-dropdown-hover-background: var(--blue-6);
+  --signature-options-dropdown-selected-text: var(--gray-0);
+  --creatable-dropdown-focus-border: var(--blue-5);
+  --creatable-dropdown-border: var(--gray-6);
+
+  /* Small popups and toolbars */
+  --multi-select-divider: var(--gray-5);
+  --logo-bar-background: var(--gray-0);
+  --snipping-tool-text-secondary: var(--gray-6);
+  --document-crop-text-secondary: var(--gray-6);
+  --style-picker-border-accent: var(--blue-5);
+  --create-table-border: var(--gray-8);
+  --link-annotation-text: var(--gray-8);
+
+  /* Smaller modals, panels and popups */
+  --filter-annot-text-secondary: var(--gray-7);
+  --filter-annot-border: var(--gray-6);
+  --filter-annot-accent: var(--blue-5);
+  --calibration-background: var(--gray-0);
+  --calibration-shadow: var(--gray-7);
+  --calibration-text-secondary: var(--gray-5);
+  --calibration-accent: var(--blue-5);
+  --portfolio-item-border: var(--gray-3);
+  --portfolio-item-icon: var(--gray-6);
+  --portfolio-item-text: var(--gray-9);
+  --tab-background: var(--gray-2);
+  --widget-info-accent: var(--blue-5);
+  --widget-info-hover-accent: var(--blue-6);
+  --file-picker-hover-accent: var(--blue-6);
+  --columns-modal-divider: var(--gray-5);
+  --columns-modal-section-background: var(--gray-2);
+  --columns-modal-border: var(--gray-5);
+  --columns-modal-preview-background: var(--gray-0);
+  --insert-uploaded-text: var(--gray-9);
+  --insert-uploaded-background: var(--gray-2);
+  --insert-uploaded-item-hover-background: var(--gray-1);
+  --save-modal-divider: var(--gray-5);
+  --save-modal-accent: var(--blue-5);
+  --save-modal-border: var(--gray-7);
+  --style-panel-icon: var(--gray-6);
+  --formula-bar-border: var(--gray-5);
+  --formula-bar-background: var(--gray-2);
+  --formula-bar-caret: var(--gray-13);
+  --reply-attachment-background: var(--gray-1);
+  --reply-attachment-hover-background: var(--blue-1);
+  --redaction-results-background: var(--gray-0);
+  --redaction-results-section-background: var(--gray-2);
+  --signature-validation-border: var(--gray-4);
+  --signature-validation-divider: var(--gray-5);
+  --link-modal-text-on-accent: var(--gray-0);
+  --error-boundary-text: var(--gray-7);
+
+  /* Stamps, scale, signature list and header-footer controls */
+  --rubber-stamp-accent: var(--blue-5);
+  --rubber-stamp-hover-accent: var(--blue-6);
+  --rubber-stamp-hover-active-background: var(--gray-2);
+  --rubber-stamp-skeleton-background: var(--gray-5);
+  --rubber-stamp-divider: var(--gray-5);
+  --rubber-stamp-hover-background: var(--gray-0);
+  --scale-modal-accent: var(--blue-5);
+  --scale-modal-hover-accent: var(--blue-6);
+  --scale-modal-ring: var(--gray-0);
+  --signature-list-accent: var(--blue-5);
+  --signature-list-hover-accent: var(--blue-6);
+  --signature-list-hover-active-background: var(--gray-2);
+  --custom-stamp-border: var(--gray-6);
+  --custom-stamp-accent: var(--blue-5);
+  --custom-stamp-hover-accent: var(--blue-6);
+  --custom-stamp-background: var(--gray-0);
+  --header-footer-bar-background: var(--gray-0);
+  --header-footer-bar-shadow: var(--gray-7);
+  --header-footer-bar-text: var(--gray-8);
+  --header-footer-accent: var(--blue-5);
+  --header-footer-hover-accent: var(--blue-6);
+  --header-footer-icon: var(--gray-7);
+
+  /* Dropdowns and popups */
+  --context-menu-hover-background: var(--blue-4);
+  --flyout-menu-swipe-indicator: var(--gray-6);
+  --font-size-dropdown-border: var(--gray-4);
+  --font-size-dropdown-accent: var(--blue-5);
+  --color-picker-border: var(--gray-6);
+  --color-picker-save-button-hover-background: var(--blue-6);
+  --color-picker-selected-border: var(--blue-5);
+  --scale-overlay-divider: var(--gray-5);
+  --color-palette-accent: var(--blue-5);
+  --color-palette-header-icon: var(--gray-6);
+
+  /* Panels */
+  --bookmarks-panel-switch-background: var(--gray-6);
+  --form-field-border: var(--gray-6);
+  --form-field-accent: var(--blue-5);
+  --form-field-accent-hover: var(--blue-6);
+  --form-field-option-hover-text: var(--gray-0);
+  --form-field-text: var(--gray-7);
+  --form-field-divider: var(--gray-4);
+  --layers-panel-divider: var(--gray-4);
+  --redaction-panel-icon: var(--gray-5);
+  --outlines-panel-accent: var(--blue-5);
+  --outlines-panel-accent-hover: var(--blue-6);
+  --panel-container-background: var(--gray-0);
+  --panel-secondary-text: var(--gray-7);
+  --layer-hover-background: var(--blue-1);
+  --layer-icon: var(--gray-8);
+  --panel-list-item-hover-accent: var(--blue-6);
+
+  /* Common components */
+  --button-accent: var(--blue-5);
+  --choice-toggle-background: var(--gray-0);
+  --text-button-hover-accent: var(--blue-6);
+  --dropdown-border: var(--gray-4);
+  --modal-wrapper-border: var(--gray-5);
+  --skeleton-block-color: var(--gray-5);
+
+  /* Modular components */
+  --index-panel-text: var(--gray-9);
+  --index-panel-divider: var(--gray-4);
+  --index-panel-accent: var(--blue-5);
+  --index-panel-hover-accent: var(--blue-6);
+  --index-panel-hover-background: var(--gray-2);
+  --index-panel-hover-border: var(--blue-6);
+  --index-panel-icon: var(--gray-5);
+  --ribbon-group-hover-background: var(--blue-1);
+  --ribbon-group-active-background: var(--blue-2);
+  --ribbon-group-active-accent: var(--blue-6);
+  --toggle-element-hover-background: var(--blue-1);
+  --header-background: var(--gray-0);
+  --header-side-divider: var(--gray-5);
+  --header-divider: var(--gray-4);
+  --floating-header-border: var(--gray-6);
+  --editor-file-name-hover-outline: var(--gray-9);
+  --stateful-button-background: var(--gray-4);
+  --index-panel-content-hover-border: var(--blue-6);
+  --index-panel-content-selected-border: var(--blue-5);
+  --index-panel-content-disabled-background: var(--blue-5);
+  --index-panel-content-disabled-text: var(--gray-0);
+  --cell-border-accent: var(--blue-5);
+  --page-controls-background: var(--gray-0);
+  --page-controls-hover-text: var(--gray-0);
+  --list-toggle-icon-hover: var(--gray-7);
+  --list-toggle-hover-accent: var(--blue-6);
+  --color-picker-accent: var(--blue-5);
+  --tool-button-hover-background: var(--gray-3);
+  --tab-panel-hover-border: var(--blue-6);
+  --sheet-tab-background: var(--gray-0);
+  --zoom-text-color: var(--gray-7);
+
+  /* Multi-viewer, notes and thumbnails */
+  --multi-viewer-accent: var(--blue-5);
+  --compare-panel-border: var(--gray-6);
+  --compare-panel-background: var(--gray-0);
+  --change-item-shadow: var(--gray-6);
+  --change-item-icon: var(--gray-6);
+  --change-item-title: var(--gray-9);
+  --change-item-secondary-text: var(--gray-7);
+  --change-item-hover-outline: var(--gray-9);
+  --drop-area-text: var(--gray-7);
+  --note-hover-outline: var(--blue-6);
+  --note-button-hover-background: var(--blue-1);
+  --note-text-secondary: var(--gray-7);
+  --note-icon-color: var(--yellow-3);
+  --notes-panel-icon: var(--gray-6);
+  --thumbnail-card-background: var(--gray-1);
+  --thumbnail-controls-background: var(--gray-2);
+
+  /* Signature and page replacement modals */
+  --signature-close-button-hover-background: var(--gray-2);
+  --signature-input-border: var(--gray-6);
+  --signature-accent: var(--blue-5);
+  --signature-saved-divider: var(--gray-5);
+  --signature-saved-text: var(--gray-7);
+  --page-replacement-panel-background: var(--gray-2);
+  --page-replacement-file-list-background: var(--gray-1);
+  --page-replacement-file-border: var(--blue-1);
+  --page-replacement-input-border: var(--gray-4);
+  --page-replacement-input-text: var(--gray-5);
+  --page-replacement-page-number-text: var(--gray-6);
+
+  /* Settings modal */
+  --settings-border: var(--gray-4);
+  --settings-focus-border: var(--blue-5);
+  --settings-theme-border: var(--gray-6);
+  --settings-active-theme-border: var(--blue-5);
+  --settings-tab-text: var(--gray-9);
+  --settings-tab-hover-accent: var(--blue-6);
+  --settings-tab-selected-background: var(--gray-2);
+  --settings-tab-selected-accent: var(--blue-5);
+  --settings-button-hover-border: var(--blue-6);
+  --settings-shortcut-text: var(--gray-7);
+  --settings-shortcut-background: var(--gray-2);
+
+  /* Flyout */
+  --flyout-background: var(--gray-0);
+  --flyout-item-disabled-text: var(--gray-5);
+  --flyout-hotkey-text: var(--gray-7);
+  --flyout-item-hover-background: var(--blue-6);
+  --flyout-item-active-background: var(--blue-5);
+  --flyout-item-selected-text: var(--gray-0);
+
+  /* Search */
+  --search-value-color: var(--blue-5);
+  --search-options-dot-fill: var(--blue-5);
+  --search-options-filter-fill: var(--gray-6);
+  --search-replace-icon-color: var(--gray-6);
+  --search-clear-button-icon-color: var(--gray-7);
+  --search-replace-button-background: var(--blue-5);
+  --search-replace-button-border-color: var(--blue-5);
+  --search-replace-button-text-color: var(--gray-0);
+  --search-replace-all-button-text-color: var(--blue-5);
+  --search-navigation-button-icon-color: var(--gray-6);
   --hover-border: var(--blue-6);
   --color-palette-border: var(--blue-5);
 

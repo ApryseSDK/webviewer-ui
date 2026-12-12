@@ -325,7 +325,7 @@
     "searchSuggestionsPlaceholder": "Zoeksuggesties",
     "signHere": "Teken hier",
     "insertTextHere": "Vul hier tekst in",
-    "imageSignatureAcceptedFileTypes": "Alleen {{AcceptFileTypes}} worden geaccepteerd",
+    "imageSignatureAcceptedFileTypes": "Alleen {{acceptedFileTypes}} worden geaccepteerd",
     "signatureRequired": "Om door te gaan, zijn een handtekening en paraaf vereist",
     "enterMeasurement": "Voer de meting tussen de twee punten in",
     "errorEnterMeasurement": "Het getal dat je hebt ingevoerd is ongeldig, je kunt waarden invoeren zoals 7,5 of 7 1/2",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Paneelformaat wijzigen",
+    "resizeNamedPanel": "Paneel {{panelName}} formaat wijzigen",
+    "resizeNamedPanelValue": "Paneel {{panelName}}, {{width}} pixels",
+    "resizePanelValue": "{{width}} pixels",
     "type": {
       "caret": "caret",
       "custom": "Aangepast",
@@ -1217,7 +1221,7 @@
       "unsupportedPermissionsFeatures": "Er zijn niet-ondersteunde machtigingsfuncties aangetroffen."
     },
     "trustStatus": {
-      "trustVerified": "Succesvol vertrouwen gevestigd in {{verificatieType}}.",
+      "trustVerified": "Succesvol vertrouwen gevestigd in {{verificationType}}.",
       "untrusted": "Vertrouwen kon niet worden gevestigd.",
       "trustVerificationDisabled": "Vertrouwensverificatie is uitgeschakeld.",
       "noTrustStatus": "Geen vertrouwensstatus om te melden."
@@ -1574,6 +1578,11 @@
     "wrap": "Wrap",
     "overflow": "Overloop",
     "clip": "Klem",
+    "sort": "Sorteren",
+    "sortAscending": "Oplopend sorteren",
+    "sortDescending": "Aflopend sorteren",
+    "sortByColumnAscending": "Sorteren op kolom {{column}} (oplopend)",
+    "sortByColumnDescending": "Sorteren op kolom {{column}} (aflopend)",
     "fontSize": {
       "dropdownLabel": "Lettergrootte"
     },

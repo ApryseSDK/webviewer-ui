@@ -465,7 +465,11 @@ const OutlinesPanel = ({ isTest = false }) => {
           <DndProvider backend={isMobileDevice ? TouchBackend : HTML5Backend}>
             <OutlinesDragLayer />
 
-            <div className="bookmark-outline-row">
+            <div className={classNames('bookmark-outline-row', {
+              'is-adding': isAddingNewOutline,
+              // The top-level add form renders above the list; a child's form renders inside the list.
+              'is-adding-root': isAddingNewOutline && activeOutlinePath === null,
+            })}>
               {!isAddingNewOutline && (outlinesNotLoaded || outlines?.length === 0) &&
                 <div className="msg msg-no-bookmark-outline">{t('message.noOutlines')}</div>
               }

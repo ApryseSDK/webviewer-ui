@@ -26,16 +26,22 @@ const OfficeSuggestionsContainer = ({
   const canShowSuggestions = !isSpellCheckSuggestionsDisabled &&
   hasSpellingError &&
   !!spellCheckManager?.isSpellCheckEnabled();
+  // A misspelling outside the part being edited, such as a header one while editing the body, can't be corrected
+  // until the user switches to that part, so its suggestions are shown disabled, as Add Comment is outside the body.
+  const isApplyDisabled = canShowSuggestions && !spellCheckManager.canApplySuggestion(spellingErrorId);
   const isLoadingSuggestions = suggestions === null;
 
   const getSpellCheckSuggestions = async () => {
-    // Load the suggestions for misspelledWord with spellCheckManager.suggest here
-    return [];
+    const suggestions = await spellCheckManager.suggest(misspelledWord);
+    return suggestions;
   };
 
-  // eslint-disable-next-line no-unused-vars
   const replaceSpellingError = async (suggestion) => {
-    // Replace the spelling error for spellingErrorId with suggestion using spellCheckManager here
+    try {
+      await spellCheckManager.applySuggestion(spellingErrorId, suggestion);
+    } catch (e) {
+      console.warn('Failed to apply spell check suggestion', e);
+    }
   };
 
   useEffect(() => {
@@ -73,6 +79,7 @@ const OfficeSuggestionsContainer = ({
     <OfficeSuggestions
       suggestions={suggestions}
       handleSuggestionClick={handleSuggestionClick}
+      disabled={isApplyDisabled}
     />
   );
 };

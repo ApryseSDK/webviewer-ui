@@ -13,6 +13,8 @@ import createItemsForBookmarkOutlineFlyout from 'src/helpers/createItemsForBookm
 import { menuItems as MenuItemsForBookmarkOutlines, menuTypes } from 'helpers/outlineFlyoutHelper';
 import { setClickMiddleWare } from 'helpers/clickTracker';
 import { mockHeadersNormalized, mockModularComponents } from '../AppStories/mockAppState';
+import { mockSavedSignatures } from 'components/SignaturePanel/mockedSignatures';
+import actions from 'actions';
 import { getTranslatedText } from 'src/helpers/testTranslationHelper';
 import { disableRtlModeParameters } from 'helpers/storybookParams';
 
@@ -826,8 +828,18 @@ RubberStampPanelCustomTabInFlyout.play = async ({ canvasElement }) => {
   await userEvent.click(customTab);
 };
 
-export const SignatureListPanelInFlyout = createTemplate({ headers: mockHeadersNormalized, components: mockModularComponents, panels: {}, flyoutMap: panelsInFlyoutMap });
-SignatureListPanelInFlyout.play = async ({ canvasElement }) => {
+export const SignatureListPanelInFlyout = createTemplate({
+  headers: mockHeadersNormalized,
+  components: mockModularComponents,
+  panels: {},
+  flyoutMap: panelsInFlyoutMap,
+  viewerRedux: {
+    savedSignatures: mockSavedSignatures.slice(0, 1),
+  },
+  storeRef: { current: null },
+});
+SignatureListPanelInFlyout.tags = ['vitest'];
+SignatureListPanelInFlyout.play = async ({ canvasElement, args }) => {
   const canvas = within(canvasElement);
 
   const insertRibbon = canvas.getByRole('button', { name: getTranslatedText('option.toolbarGroup.toolbarGroup-Insert') });
@@ -835,10 +847,60 @@ SignatureListPanelInFlyout.play = async ({ canvasElement }) => {
   const signatureListButton = canvas.getByRole('button', { name: getTranslatedText('annotation.signature') });
   await userEvent.click(signatureListButton);
 
+  const signatureListPanel = await canvas.findByRole('button', { name: `${getTranslatedText('option.toolsOverlay.signatureAltText')} 1` });
+  expect(signatureListPanel).toBeVisible();
+
+  const store = args.storeRef.current;
+  const flyout = canvasElement.querySelector('.Flyout');
+  const flyoutPanel = canvasElement.querySelector('[data-element="signature-list-flyout"]');
+  const initialFlyoutHeight = flyout.getBoundingClientRect().height;
+  const initialPanelHeight = flyoutPanel.getBoundingClientRect().height;
+  store.dispatch(actions.setSavedSignatures(Array(2).fill(mockSavedSignatures[0])));
+
   await waitFor(() => {
-    const signatureListPanel = document.querySelector('[data-element="signature-list-flyout"]');
-    expect(signatureListPanel).toBeInTheDocument();
+    expect(flyout.getBoundingClientRect().height).toBeGreaterThan(initialFlyoutHeight);
   });
+  expect(flyout.getBoundingClientRect().height).toBeLessThan(296);
+  expect(flyoutPanel.getBoundingClientRect().height).toBeGreaterThan(initialPanelHeight);
+  const shortListScroller = await waitFor(() => {
+    const scroller = canvasElement.querySelector('[data-virtuoso-scroller="true"]');
+    expect(scroller).toBeInTheDocument();
+    expect(scroller.scrollHeight).toBeLessThanOrEqual(scroller.clientHeight);
+    return scroller;
+  });
+  expect(shortListScroller).toBeInTheDocument();
+  store.dispatch(actions.setSavedSignatures(Array(50).fill(mockSavedSignatures[0])));
+
+  await waitFor(() => {
+    expect(flyout.getBoundingClientRect().height).toBeGreaterThan(initialFlyoutHeight);
+  });
+  await waitFor(() => {
+    expect(flyoutPanel.getBoundingClientRect().height).toBeCloseTo(296, 0);
+  });
+
+  const signatureScroller = flyoutPanel.querySelector('[data-virtuoso-scroller="true"]');
+  const signatureListContainer = flyoutPanel.querySelector('.saved-signatures-virtuoso-container');
+  expect(flyoutPanel.querySelector('.saved-signatures-virtuoso-flyout')).toBeInTheDocument();
+  const addSignatureButton = canvas.getByRole('button', { name: getTranslatedText('signatureListPanel.newSignature') });
+  const signatureListHeader = flyoutPanel.querySelector('.signature-list-header');
+  const initialAddButtonTop = addSignatureButton.getBoundingClientRect().top;
+  const initialListHeaderTop = signatureListHeader.getBoundingClientRect().top;
+
+  expect(getComputedStyle(signatureScroller).overflowY).toBe('auto');
+  expect(signatureScroller.scrollHeight).toBeGreaterThan(signatureScroller.clientHeight);
+  expect(getComputedStyle(signatureListContainer).overflowY).not.toBe('auto');
+  expect(addSignatureButton).toBeVisible();
+  expect(flyoutPanel.scrollHeight).toBe(flyoutPanel.clientHeight);
+
+  signatureScroller.scrollTop = signatureScroller.scrollHeight;
+  expect(signatureScroller.scrollTop).toBeGreaterThan(0);
+  expect(addSignatureButton).toBeVisible();
+  expect(addSignatureButton.getBoundingClientRect().top).toBeCloseTo(initialAddButtonTop, 0);
+  expect(signatureListHeader.getBoundingClientRect().top).toBeCloseTo(initialListHeaderTop, 0);
+  expect(flyoutPanel.scrollTop).toBe(0);
+
+  // Leave the story in its normal initial view after verifying the inner list scrolls.
+  signatureScroller.scrollTop = 0;
 };
 
 const getDirectionalArgs = (location, alignment) => ({

@@ -16,6 +16,7 @@ import DataElements from 'constants/dataElement';
 // and then call jest.mock them.
 import { getOverrideSearchExecution } from 'helpers/search';
 import searchTextFullFactory from '../../apis/searchTextFull';
+import isSpreadsheetEditorMode from 'src/helpers/spreadsheetEditor/isSpreadsheetEditorMode';
 
 // wrap story component with i18n provider, so component can use useTranslation()
 const BasicSearchOverlayStory = withI18n(Basic);
@@ -560,6 +561,99 @@ describe('SearchOverlay', () => {
       );
       const resultLabel = container.querySelector('p[aria-live]');
       expect(resultLabel.textContent).toBe('4 results found');
+    });
+  });
+
+  describe('Spreadsheet replace', () => {
+    afterEach(() => {
+      isSpreadsheetEditorMode.mockReturnValue(false);
+      delete core.getPageSearchResults;
+      delete core.getActiveSearchResult;
+    });
+
+    it('searches again after replacing all results so the results reflect the edited cells', async () => {
+      isSpreadsheetEditorMode.mockReturnValue(true);
+      const replace = jest.fn(() => Promise.resolve());
+      const results = [{ cell: 'A1' }, { cell: 'A2' }];
+      core.getPageSearchResults = jest.fn(() => results);
+      core.getActiveSearchResult = jest.fn(() => results[0]);
+      core.getDocumentViewer.mockReturnValue({ replace });
+      const refreshSpreadsheetSearch = jest.fn();
+      const store = createMockStore();
+
+      render(
+        <Provider store={store}>
+          <SearchOverlay
+            searchValue="invoice"
+            replaceValue="test"
+            nextResultValue={results[0]}
+            searchResults={results}
+            searchStatus="SEARCH_DONE"
+            isPanelOpen
+            setSearchValue={noop}
+            setReplaceValue={noop}
+            setCaseSensitive={noop}
+            setWholeWord={noop}
+            setWildcard={noop}
+            setSearchStatus={noop}
+            setShowReplaceSpinner={noop}
+            executeSearch={noop}
+            refreshSpreadsheetSearch={refreshSpreadsheetSearch}
+          />
+        </Provider>
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Replace Options' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Replace All' }));
+      await act(async () => {
+        await store.getState().viewer.warning.onConfirm();
+      });
+
+      expect(replace).toHaveBeenCalledWith(results, 'test');
+      expect(refreshSpreadsheetSearch).toHaveBeenCalled();
+    });
+
+    it('disables the replace buttons right after a single replace leaves no results, without waiting for the debounced refresh', async () => {
+      isSpreadsheetEditorMode.mockReturnValue(true);
+      const replace = jest.fn(() => Promise.resolve());
+      const results = [{ cell: 'A1' }];
+      core.getPageSearchResults = jest.fn(() => []);
+      core.getActiveSearchResult = jest.fn(() => results[0]);
+      core.getDocumentViewer.mockReturnValue({ replace });
+      const refreshSpreadsheetSearch = jest.fn();
+      const store = createMockStore();
+
+      render(
+        <Provider store={store}>
+          <SearchOverlay
+            searchValue="invoice"
+            replaceValue="test"
+            nextResultValue={results[0]}
+            searchResults={results}
+            searchStatus="SEARCH_DONE"
+            isPanelOpen
+            setSearchValue={noop}
+            setReplaceValue={noop}
+            setCaseSensitive={noop}
+            setWholeWord={noop}
+            setWildcard={noop}
+            setSearchStatus={noop}
+            setShowReplaceSpinner={noop}
+            executeSearch={noop}
+            refreshSpreadsheetSearch={refreshSpreadsheetSearch}
+          />
+        </Provider>
+      );
+
+      fireEvent.click(screen.getByRole('button', { name: 'Replace Options' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Replace' }));
+      await act(async () => {
+        await store.getState().viewer.warning.onConfirm();
+      });
+
+      expect(replace).toHaveBeenCalledWith([results[0]], 'test');
+      expect(screen.getByRole('button', { name: 'Replace' })).toBeDisabled();
+      expect(screen.getByRole('button', { name: 'Replace All' })).toBeDisabled();
     });
   });
 

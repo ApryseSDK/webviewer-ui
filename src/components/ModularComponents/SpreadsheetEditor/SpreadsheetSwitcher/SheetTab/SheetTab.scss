@@ -56,7 +56,7 @@
   &.active {
     border: 1px solid var(--border);
     border-bottom: none;
-    background: var(--gray-0);
+    background: var(--sheet-tab-background);
 
     .tab-body {
       border-inline-end: 1px solid transparent;

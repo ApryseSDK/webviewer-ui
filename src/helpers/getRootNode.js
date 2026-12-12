@@ -203,10 +203,11 @@ export const getInstanceRect = (element) => {
  * WebViewer root cannot reach. Otherwise the WebViewer root is returned.
  *
  * @ignore
+ * @param {string} [instanceId] The WebViewer instance to look in. Defaults to the current instance.
  * @returns {Document|ShadowRoot|undefined}
  */
-export const getSpreadsheetEditorRoot = () => {
-  const root = getRootNode();
+export const getSpreadsheetEditorRoot = (instanceId) => {
+  const root = getRootNode(instanceId);
   return root?.querySelector('ltleadsheet-element')?.shadowRoot ?? root;
 };
 

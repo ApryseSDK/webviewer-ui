@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import actions from 'actions';
 import selectors from 'selectors';
 import DataElements from 'constants/dataElement';
+import { MODALS_CLOSED_ON_DOCUMENT_LOAD } from 'actions/internalActions';
 
 import './ProgressModal.scss';
 
@@ -24,27 +25,7 @@ const ProgressModal = () => {
   useEffect(() => {
     if (isOpen) {
       dispatch(
-        actions.closeElements([
-          DataElements.SIGNATURE_MODAL,
-          DataElements.PRINT_MODAL,
-          DataElements.LOADING_MODAL,
-          DataElements.ERROR_MODAL,
-          DataElements.PASSWORD_MODAL,
-          DataElements.SAVE_MODAL,
-          DataElements.OPEN_FILE_MODAL,
-          DataElements.WARNING_MODAL,
-          DataElements.COLOR_PICKER_MODAL,
-          DataElements.SCALE_MODAL,
-          DataElements.SETTINGS_MODAL,
-          DataElements.CREATE_PORTFOLIO_MODAL,
-          DataElements.CUSTOM_STAMP_MODAL,
-          DataElements.INSERT_PAGE_MODAL,
-          DataElements.PAGE_REPLACEMENT_MODAL,
-          DataElements.PAGE_REDACT_MODAL,
-          DataElements.SIGNATURE_VALIDATION_MODAL,
-          DataElements.FILTER_MODAL,
-          DataElements.LINK_MODAL
-        ]),
+        actions.closeElements(MODALS_CLOSED_ON_DOCUMENT_LOAD),
       );
     }
   }, [dispatch, isOpen]);

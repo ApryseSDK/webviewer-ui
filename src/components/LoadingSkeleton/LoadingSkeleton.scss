@@ -2,7 +2,7 @@
   --loading-skeleton-page: var(--component-background, rgb(255, 255, 255));
   --loading-skeleton-canvas: var(--document-background-color, rgb(241, 243, 245));
   --loading-skeleton-divider: var(--divider, rgb(207, 212, 218));
-  --loading-skeleton-block: var(--gray-5, rgb(207, 212, 218));
+  --loading-skeleton-block: var(--skeleton-block-color, rgb(207, 212, 218));
   --loading-skeleton-highlight: rgba(255, 255, 255, 0.75);
 
   position: absolute;
@@ -215,7 +215,7 @@ html.dark .LoadingSkeleton {
   --loading-skeleton-page: var(--component-background, rgb(33, 36, 42));
   --loading-skeleton-canvas: var(--document-background-color, rgb(33, 36, 42));
   --loading-skeleton-divider: var(--divider, rgb(72, 80, 86));
-  --loading-skeleton-block: var(--gray-4, rgb(72, 80, 86));
+  --loading-skeleton-block: var(--skeleton-block-color, rgb(72, 80, 86));
   --loading-skeleton-highlight: rgba(255, 255, 255, 0.12);
 }
 

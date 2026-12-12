@@ -325,7 +325,7 @@
     "searchSuggestionsPlaceholder": "Sugestões de pesquisa",
     "signHere": "Assine aqui",
     "insertTextHere": "Insira texto aqui",
-    "imageSignatureAcceptedFileTypes": "Somente {{acceptFileTypes}} são aceitos",
+    "imageSignatureAcceptedFileTypes": "Somente {{acceptedFileTypes}} são aceitos",
     "signatureRequired": "Uma assinatura e inicial são necessárias para continuar",
     "enterMeasurement": "Digite a medição entre os dois pontos",
     "errorEnterMeasurement": "O número inserido é inválido, você pode inserir valores como 7,5 ou 7 1/2",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Redimensionar painel",
+    "resizeNamedPanel": "Redimensionar painel {{panelName}}",
+    "resizeNamedPanelValue": "Painel {{panelName}}, {{width}} pixels",
+    "resizePanelValue": "{{width}} pixels",
     "type": {
       "caret": "falta",
       "custom": "Personalizado",
@@ -1574,6 +1578,11 @@
     "wrap": "Enrolar",
     "overflow": "Transbordamento",
     "clip": "Grampo",
+    "sort": "Classificar",
+    "sortAscending": "Classificar em ordem crescente",
+    "sortDescending": "Classificar em ordem decrescente",
+    "sortByColumnAscending": "Classificar por coluna {{column}} (crescente)",
+    "sortByColumnDescending": "Classificar por coluna {{column}} (decrescente)",
     "fontSize": {
       "dropdownLabel": "Tamanho da fonte"
     },

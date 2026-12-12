@@ -1,6 +1,7 @@
 const FILL_CDATA_KEY = '_customStyleKeyFill';
 
-jest.mock('core', () => ({
+jest.mock('core/documentViewers', () => ({
+  ...jest.requireActual('core/documentViewers'),
   getDocumentViewers: () => globalThis.Core.getDocumentViewers(),
 }));
 
@@ -620,5 +621,67 @@ describe('customFillStyleManager', () => {
     documentLoadedListeners.forEach((cb) => cb());
 
     expect(annotManager.listeners['annotationSelected']).toHaveLength(listenerCount);
+  });
+
+  describe('with two WebViewer instances', () => {
+    let documentViewers;
+
+    beforeEach(() => {
+      loadManager();
+      documentViewers = require('core/documentViewers');
+      documentViewers.resetInstances();
+      documentViewers.registerInstance(1);
+      documentViewers.registerInstance(2);
+    });
+
+    afterEach(() => {
+      documentViewers.resetInstances();
+    });
+
+    it('should keep drawing a fill style in one instance after it is unregistered in the other', () => {
+      const firstHandler = jest.fn();
+      documentViewers.setCurrentInstanceId(1);
+      manager.registerFillDrawHandler('hatch', firstHandler, ['all']);
+      documentViewers.setCurrentInstanceId(2);
+      manager.registerFillDrawHandler('hatch', jest.fn(), ['all']);
+      manager.unregisterFillDrawHandler('hatch');
+
+      documentViewers.setCurrentInstanceId(1);
+      handlers.draw(createContext(), 'matrix', 0, { annotation: createAnnotation({ FillStyle: 'hatch' }), originalDraw: jest.fn() });
+
+      expect(firstHandler).toHaveBeenCalled();
+    });
+
+    it('should draw an annotation with the fill style registered in the instance that owns it', () => {
+      const firstHandler = jest.fn();
+      documentViewers.setCurrentInstanceId(1);
+      manager.registerFillDrawHandler('hatch', firstHandler, ['all']);
+      documentViewers.setCurrentInstanceId(2);
+      manager.registerFillDrawHandler('hatch', jest.fn(), ['all']);
+      manager.unregisterFillDrawHandler('hatch');
+      const annotation = createAnnotation({ FillStyle: 'hatch', Id: 'fill-1' });
+      documentViewers.setDocumentViewer(1, {
+        getAnnotationManager: () => ({ getAnnotationById: (id) => (id === annotation.Id ? annotation : undefined) }),
+      }, 1);
+
+      handlers.draw(createContext(), 'matrix', 0, { annotation, originalDraw: jest.fn() });
+
+      expect(firstHandler).toHaveBeenCalled();
+    });
+
+    it('should stop drawing a fill style in the instance that unregistered it', () => {
+      const secondHandler = jest.fn();
+      const originalDraw = jest.fn();
+      documentViewers.setCurrentInstanceId(1);
+      manager.registerFillDrawHandler('hatch', jest.fn(), ['all']);
+      documentViewers.setCurrentInstanceId(2);
+      manager.registerFillDrawHandler('hatch', secondHandler, ['all']);
+      manager.unregisterFillDrawHandler('hatch');
+
+      handlers.draw(createContext(), 'matrix', 0, { annotation: createAnnotation({ FillStyle: 'hatch' }), originalDraw });
+
+      expect(secondHandler).not.toHaveBeenCalled();
+      expect(originalDraw).toHaveBeenCalled();
+    });
   });
 });

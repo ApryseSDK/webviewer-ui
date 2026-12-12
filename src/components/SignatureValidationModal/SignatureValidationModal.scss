@@ -36,7 +36,7 @@
     position: relative;
     display: flex;
     border: solid 1px;
-    border-color: var(--gray-4);
+    border-color: var(--signature-validation-border);
     border-radius: 5px;
     padding: 16px;
     font-weight: bold;
@@ -73,7 +73,7 @@
   div.body > div.section {
     margin: 16px 16px;
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--gray-5);
+    border-bottom: 1px solid var(--signature-validation-divider);
   }
 
   div.body > div.section:last-child {

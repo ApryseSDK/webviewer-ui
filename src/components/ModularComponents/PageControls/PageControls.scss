@@ -27,9 +27,9 @@
   form input {
     height: 100%;
     text-align: center;
-    font-family: Lato, sans-serif;
+    font-family: var(--font-family-ui);
     font-weight: 700;
-    background: var(--gray-0);
+    background: var(--page-controls-background);
     cursor: pointer;
     outline: none;
     border-radius: 3px;
@@ -51,7 +51,7 @@
 .page-nav-display {
   &:hover {
     form input:not(:focus) {
-      color: var(--gray-0);
+      color: var(--page-controls-hover-text);
     }
   }
 
@@ -72,7 +72,7 @@
   input {
     font-size: 13px !important;
     width: 17px;
-    font-family: Lato, sans-serif;
+    font-family: var(--font-family-ui);
     cursor: pointer;
     outline: none;
     padding: 0;
@@ -85,7 +85,7 @@
     border-radius: 3px;
 
     &:focus {
-      background: var(--gray-0);
+      background: var(--page-controls-background);
       border: 1px solid var(--border);
     }
   }

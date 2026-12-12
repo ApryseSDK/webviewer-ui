@@ -38,13 +38,13 @@
       }
 
       input[type='radio']:checked {
-        accent-color: var(--blue-5);
+        accent-color: var(--signature-accent);
       }
 
       .contentContainer {
         padding-bottom: 4px;
         margin-bottom: 4px;
-        border-bottom: 1px solid var(--gray-5);
+        border-bottom: 1px solid var(--signature-saved-divider);
         display: grid;
         align-items: center;
         grid-template-columns: 1fr 1fr 1fr;
@@ -66,13 +66,13 @@
 
         .radioButton {
           border-radius: 100px;
-          border: 1px solid var(--blue-5);
+          border: 1px solid var(--signature-accent);
           width: 16px;
           height: 16px;
           border-spacing: 2px;
 
           &.selected {
-            background-color: var(--blue-5);
+            background-color: var(--signature-accent);
           }
         }
 
@@ -92,7 +92,7 @@
       display: grid;
       grid-template-columns: 1fr 2fr;
       padding-inline-start: 28px;
-      color: var(--gray-7);
+      color: var(--signature-saved-text);
     }
 
     &.no-initials {

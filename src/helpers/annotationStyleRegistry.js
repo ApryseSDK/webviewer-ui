@@ -1,3 +1,5 @@
+import { createInstanceScopedState, getCurrentInstanceId, getInstanceIdForAnnotation } from 'core/documentViewers';
+
 /**
  * Creates an isolated registry for one annotation styling domain.
  * Separate domains should use separate instances so their handlers can compose independently.
@@ -46,6 +48,22 @@ const createAnnotationStyleRegistry = (scopes) => {
       const entry = getScope(scope)?.get(key);
       return entry && isApplicable(entry) ? entry : undefined;
     },
+  };
+};
+
+/**
+ * Creates one registry per WebViewer instance, since the UI module is shared by every instance.
+ * Use `getStyleRegistryForInstance` when the instance is known (public API calls). Core invokes draw and
+ * serialize handlers unbound, so `getStyleRegistryForAnnotation` resolves the registry from the annotation's owning
+ * instance instead, falling back to the current instance for annotations no instance owns yet.
+ * @ignore
+ */
+export const createInstanceScopedAnnotationStyleRegistries = (scopes) => {
+  const registries = createInstanceScopedState(() => createAnnotationStyleRegistry(scopes));
+
+  return {
+    getStyleRegistryForInstance: (instanceId) => registries.get(instanceId),
+    getStyleRegistryForAnnotation: (annotation) => registries.get(getInstanceIdForAnnotation(annotation) ?? getCurrentInstanceId()),
   };
 };
 

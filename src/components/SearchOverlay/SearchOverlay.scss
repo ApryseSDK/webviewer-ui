@@ -32,11 +32,11 @@
         height: 24px;
 
         .dot {
-          fill: var(--blue-5);
+          fill: var(--search-options-dot-fill);
         }
 
         .filter {
-          fill: var(--gray-6);
+          fill: var(--search-options-filter-fill);
         }
       }
     }
@@ -45,8 +45,8 @@
   .replace-icon {
     .Icon {
       svg {
-        fill: var(--gray-6);
-        color: var(--gray-6)
+        fill: var(--search-replace-icon-color);
+        color: var(--search-replace-icon-color)
       }
     }
     margin: 0 8px 0 0;
@@ -114,7 +114,7 @@
       height: 24px;
 
       svg {
-        color: var(--gray-7);
+        color: var(--search-clear-button-icon-color);
       }
       &:hover {
         @extend %icon-button-hover;
@@ -178,9 +178,9 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        background-color: var(--blue-5);
-        border: 1px solid var(--blue-5);
-        color: var(--gray-0);
+        background-color: var(--search-replace-button-background);
+        border: 1px solid var(--search-replace-button-border-color);
+        color: var(--search-replace-button-text-color);
         padding: 6px 18px;
         width: auto;
         width: -webkit-fit-content;
@@ -203,7 +203,7 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        color: var(--blue-5);
+        color: var(--search-replace-all-button-text-color);
         padding: 6px 18px;
         width: auto;
         width: -webkit-fit-content;
@@ -263,7 +263,7 @@
         cursor: pointer;
 
         svg {
-          color: var(--gray-6);
+          color: var(--search-navigation-button-icon-color);
         }
 
         &:hover {

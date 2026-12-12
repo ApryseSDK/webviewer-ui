@@ -16,7 +16,7 @@
     padding: 0px;
 
     .header {
-      border-bottom: 1px solid var(--gray-5);
+      border-bottom: 1px solid var(--save-modal-divider);
       padding: 16px;
       height: 64px;
       width: 100%;
@@ -121,12 +121,12 @@
 
         .ui__choice--checked {
           .ui__choice__input__check {
-            border-color: var(--blue-5);
+            border-color: var(--save-modal-accent);
           }
         }
 
         .ui__choice__input__check {
-          border-color: var(--gray-7);
+          border-color: var(--save-modal-border);
         }
 
         .page-number-input-container {
@@ -171,7 +171,7 @@
       padding: 16px;
       display: flex;
       justify-content: flex-end;
-      border-top: 1px solid var(--gray-5);
+      border-top: 1px solid var(--save-modal-divider);
 
       button {
         border: none;

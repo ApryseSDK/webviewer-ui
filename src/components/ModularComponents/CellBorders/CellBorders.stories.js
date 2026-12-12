@@ -174,7 +174,7 @@ export default {
           <style>
             {`
               .icon-grid .row .Button.active {
-                box-shadow: inset 0 0 0 1px var(--blue-5);
+                box-shadow: inset 0 0 0 1px var(--cell-border-story-accent);
               }
             `}
           </style>

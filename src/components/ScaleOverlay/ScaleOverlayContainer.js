@@ -202,6 +202,7 @@ const ScaleOverlayContainer = ({ annotations, selectedTool }) => {
   } else {
     return (
       <Draggable
+        nodeRef={containerRef}
         position={position}
         bounds={dragBounds}
         onDrag={handleDrag}

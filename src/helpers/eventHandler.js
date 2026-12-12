@@ -27,7 +27,7 @@ export default (store, documentViewerKey = 1, skipHotkeys = false, instanceId = 
   const enableRedactionElements = eventListeners.enableRedactionElements(dispatch);
   const addPageLabelsToRedux = eventListeners.addPageLabelsToRedux(store, documentViewerKey);
   const handlePasswordModal = eventListeners.handlePasswordModal(dispatch, documentViewerKey);
-  const showProgressModal = eventListeners.showProgressModal(dispatch);
+  const showProgressModal = eventListeners.showProgressModal(dispatch, viewerInstanceId);
   const setPrintHandler = eventListeners.setPrintHandler(store, documentViewerKey);
   const toggleAnnotations = eventListeners.toggleAnnotations();
   const setServerProperties = eventListeners.setServerProperties();

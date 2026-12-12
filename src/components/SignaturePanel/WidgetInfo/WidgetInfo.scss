@@ -34,7 +34,7 @@
 
     &:hover,
     &:focus {
-      color: var(--blue-5);
+      color: var(--widget-info-accent);
     }
   }
 
@@ -135,7 +135,7 @@
 
       &:hover {
         .Icon {
-          color: var(--blue-6);
+          color: var(--widget-info-hover-accent);
         }
       }
 

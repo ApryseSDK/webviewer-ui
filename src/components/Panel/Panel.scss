@@ -223,7 +223,7 @@
       }
     }
 
-    background-color: var(--gray-0);
+    background-color: var(--panel-container-background);
 
     .resize-bar {
       border-color: var(--lighter-border);
@@ -246,7 +246,7 @@
     }
 
     .msg.msg-no-bookmark-outline {
-      color: var(--gray-7);
+      color: var(--panel-secondary-text);
     }
 
     &.ModularPanel {
@@ -341,6 +341,17 @@
 
       .ModularPanel-container {
         height: 100%;
+      }
+    }
+  }
+
+  @media (max-height: 320px) {
+    .ModularPanel-container.tabPanel:has(.ThumbnailsPanel) {
+      overflow-y: auto; // Override `overflow-y: hidden` so that container scrolls when content exceeds short viewport
+
+      .ThumbnailsPanel {
+        flex: none; // Prevent flex column from shrinking panel
+        height: 230px;
       }
     }
   }

@@ -14,7 +14,7 @@
   padding: 3px 4px;
 
   &.disabled {
-    border: 1px solid var(--gray-4);
+    border: 1px solid var(--font-size-dropdown-border);
   }
 
   @include mobile {
@@ -31,7 +31,7 @@
     text-overflow: ellipsis;
 
     &:focus {
-      border: 1px solid var(--blue-5);
+      border: 1px solid var(--font-size-dropdown-accent);
     }
 
     &.error {

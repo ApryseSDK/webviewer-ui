@@ -11,13 +11,21 @@ export default function useOnContentEditHistoryUndoRedoChanged() {
 
   const handleUndo = useCallback(async () => {
     if (isUndoEnabled) {
-      await contentEditManager.undo?.();
+      try {
+        await contentEditManager.undo?.();
+      } catch (error) {
+        console.error('Content edit undo failed: ', error);
+      }
     }
   }, [isUndoEnabled, contentEditManager]);
 
   const handleRedo = useCallback(async () => {
     if (isRedoEnabled) {
-      await contentEditManager.redo?.();
+      try {
+        await contentEditManager.redo?.();
+      } catch (error) {
+        console.error('Content edit redo failed: ', error);
+      }
     }
   }, [isRedoEnabled, contentEditManager]);
 

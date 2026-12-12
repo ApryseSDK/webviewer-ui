@@ -5,7 +5,7 @@
   z-index: 90;
   position: absolute;
   display: flex;
-  background: var(--gray-0);
+  background: var(--flyout-background);
   border-radius: 4px;
 
   .FlyoutContainer {
@@ -109,7 +109,7 @@
         }
 
         &[disabled] {
-          color: var(--gray-5);
+          color: var(--flyout-item-disabled-text);
           cursor: not-allowed;
         }
 
@@ -127,34 +127,34 @@
       }
 
       &:hover:not(.disabled) {
-        background-color: var(--blue-6);
+        background-color: var(--flyout-item-hover-background);
       }
 
       &.active:not(.disabled) {
-        background-color: var(--blue-5);
+        background-color: var(--flyout-item-active-background);
       }
 
       &.active:not(.disabled),
       &:hover:not(.disabled) {
-        color: var(--gray-0);
+        color: var(--flyout-item-selected-text);
 
         > .flyout-item:not(.tool-style) {
           .Icon,
           .Icon svg * {
-            color: var(--gray-0);
+            color: var(--flyout-item-selected-text);
           }
         }
 
         .hotkey-wrapper,
         .flyout-item-label,
         .secondary-label {
-          color: var(--gray-0);
+          color: var(--flyout-item-selected-text);
         }
 
         .ZoomText {
           .label,
           .value {
-            color: var(--gray-0);
+            color: var(--flyout-item-selected-text);
           }
         }
       }
@@ -176,7 +176,7 @@
       }
 
       .hotkey-wrapper {
-        color: var(--gray-7);
+        color: var(--flyout-hotkey-text);
         margin-inline-start: 8px;
         margin-inline-end: 2px;
       }
@@ -187,11 +187,11 @@
         button,
         .Icon,
         .Icon svg * {
-          color: var(--gray-5);
+          color: var(--flyout-item-disabled-text);
         }
 
         .hotkey-wrapper {
-          color: var(--gray-5);
+          color: var(--flyout-item-disabled-text);
           pointer-events: none;
         }
       }
@@ -217,13 +217,13 @@
         }
 
         &:hover {
-          color: var(--gray-0);
+          color: var(--flyout-item-selected-text);
 
           .Icon,
           .Icon svg *,
           .hotkey-wrapper,
           .ZoomText .label .value {
-            color: var(--gray-0);
+            color: var(--flyout-item-selected-text);
           }
         }
       }
@@ -238,7 +238,6 @@
   &.mobile {
     position: fixed;
     width: 100%;
-    max-height: 100vh;
     inset-inline-start: 0;
     inset-block-end: 0;
     border-radius: 0px;

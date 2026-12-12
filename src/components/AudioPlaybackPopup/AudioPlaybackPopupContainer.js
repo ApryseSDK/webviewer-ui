@@ -23,6 +23,7 @@ function AudioPlaybackPopupContainer() {
 
   const dispatch = useDispatch();
   const draggableRef = useRef();
+  const popupRef = useRef(null);
   const isMobile = isMobileSize();
 
   useOnClickPrepareSoundAnnotation();
@@ -81,6 +82,7 @@ function AudioPlaybackPopupContainer() {
 
   const renderAudioPlaybackPopup = () => (
     <DataElementWrapper
+      ref={popupRef}
       data-element="audioPlaybackPopup"
       className={classNames({
         Popup: true,
@@ -108,7 +110,7 @@ function AudioPlaybackPopupContainer() {
   }
 
   return (
-    <Draggable ref={draggableRef} cancel=".Button, .audio-playback-progress">
+    <Draggable ref={draggableRef} nodeRef={popupRef} cancel=".Button, .audio-playback-progress">
       {renderAudioPlaybackPopup()}
     </Draggable>
   );

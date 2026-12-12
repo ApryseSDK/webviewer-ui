@@ -47,6 +47,7 @@ import getRootNode, { getInstanceID, releaseRootNode, setInstanceRootNode } from
 import { createHotkeysManager, setHotkeysManagerForStore } from 'helpers/hotkeysManager';
 import { setItemToFlyoutStore } from 'helpers/itemToFlyoutHelper';
 import ensureReactDraggableStyleEl from 'helpers/ensureReactDraggableStyleEl';
+import { clearProgressModalTimeout } from 'src/event-listeners/onDocumentLoaded';
 import EmotionProvider from '../emotion/EmotionProvider';
 import InstanceRootNodeContext from 'src/context/InstanceRootNodeContext';
 import InstanceIdContext from 'src/context/InstanceIdContext';
@@ -149,7 +150,7 @@ export function setupSpamToggleHelpers() {
   };
 }
 
-function createFullAPIReady(state) {
+export function createFullAPIReady(state) {
   if (!state.advanced.fullAPI && !state.viewer.isAccessibleMode) {
     return Promise.resolve();
   }
@@ -160,7 +161,7 @@ function createFullAPIReady(state) {
     ? `${window.webViewerPath}core/pdf/PDFNet.js`
     : '../core/pdf/PDFNet.js';
 
-  if (state.viewer.isAccessibleMode) {
+  if (state.viewer.isAccessibleMode && !state.advanced.fullAPI) {
     console.warn('FullAPI is required for accessibleMode. It has been automatically enabled to ensure accesible reading order mode will work.');
   }
 
@@ -634,6 +635,7 @@ export function buildInstanceCleanup(instanceRoot, removeEventHandlers, removeAc
     }
     removeEventHandlers();
 
+    clearProgressModalTimeout(viewerInstanceId);
     unmountAndDeleteDocumentViewers(viewerInstanceId);
 
     const appEl = instanceRoot.getElementById('app');

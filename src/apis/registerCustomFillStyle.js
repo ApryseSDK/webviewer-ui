@@ -1,4 +1,5 @@
 import actions from 'actions';
+import selectors from 'selectors';
 import { SOLID_FILL_STYLE_KEY } from 'constants/strokeStyleIcons';
 import { registerFillDrawHandler, unregisterFillDrawHandler } from 'helpers/customFillStyleManager';
 
@@ -124,7 +125,7 @@ const registerCustomFillStyle = (store) => (options) => {
   const { key, appliesTo, title, svg, drawHandler, clipToShape = false, clipToShapeFn } = options;
 
   store.dispatch(actions.registerCustomFillStyle({ key, title, svg, appliesTo }));
-  registerFillDrawHandler(key, drawHandler, appliesTo, clipToShapeFn, clipToShape);
+  registerFillDrawHandler(key, drawHandler, appliesTo, clipToShapeFn, clipToShape, selectors.getInstanceId(store.getState()));
 };
 
 /**
@@ -144,7 +145,7 @@ const unregisterCustomFillStyle = (store) => (key) => {
   }
 
   store.dispatch(actions.unregisterCustomFillStyle(key));
-  unregisterFillDrawHandler(key);
+  unregisterFillDrawHandler(key, selectors.getInstanceId(store.getState()));
 };
 
 export { registerCustomFillStyle, unregisterCustomFillStyle };

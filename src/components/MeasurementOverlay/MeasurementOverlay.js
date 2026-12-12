@@ -140,6 +140,7 @@ const MeasurementOverlay = (props) => {
 
   return (
     <Draggable
+      nodeRef={overlayRef}
       cancel="input"
       position={position}
       onDrag={(e, { x, y }) => setPosition({ x, y })}

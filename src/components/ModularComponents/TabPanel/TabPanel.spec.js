@@ -179,6 +179,51 @@ describe('TabPanel overflow layout', () => {
     await waitFor(() => expect(getPanelTabs()).toHaveLength(2));
   });
 
+  describe('re-checking overflow after the header layout is ready', () => {
+    let frameCallbacks;
+    let requestFrameSpy;
+    let cancelFrameSpy;
+
+    const runPendingFrames = () => {
+      const callbacks = frameCallbacks;
+      frameCallbacks = [];
+      act(() => callbacks.forEach((callback) => callback(0)));
+    };
+
+    beforeEach(() => {
+      frameCallbacks = [];
+      requestFrameSpy = jest.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => frameCallbacks.push(callback));
+      cancelFrameSpy = jest.spyOn(window, 'cancelAnimationFrame').mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+      requestFrameSpy.mockRestore();
+      cancelFrameSpy.mockRestore();
+    });
+
+    it('should move tabs into overflow when the header narrows after the first layout without a resize event', async () => {
+      mockInitialHeaderWidth = 400;
+      renderTabPanel();
+      await waitFor(() => expect(getPanelTabs()).toHaveLength(3));
+
+      // The panel settles to a narrower width, but no resize notification follows.
+      mockHeaderWidth = 100;
+      runPendingFrames();
+
+      await waitFor(() => expect(getPanelTabs()).toHaveLength(1));
+    });
+
+    it('should cancel the pending re-check when the panel unmounts', async () => {
+      mockInitialHeaderWidth = 400;
+      const { unmount } = renderTabPanel();
+      await waitFor(() => expect(getPanelTabs()).toHaveLength(3));
+
+      unmount();
+
+      expect(cancelFrameSpy).toHaveBeenCalled();
+    });
+  });
+
   it('keeps the header hidden until its initial layout is measured', async () => {
     renderTabPanel();
     await waitFor(() => expect(getPanelTabs({ hidden: true })).toHaveLength(3));

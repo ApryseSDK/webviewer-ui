@@ -1,3 +1,11 @@
+/* Tokens used only by stories and story mocks. Kept out of the production theme files. */
+:root {
+  --stories-error-text: var(--gray-7);
+  --mock-app-panel-background: var(--gray-1);
+  --mock-app-panel-border: var(--gray-6);
+  --cell-border-story-accent: var(--blue-5);
+}
+
 /* Mimics styles we apply globally to the app */
 input,
 button,

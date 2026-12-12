@@ -42,6 +42,9 @@ const propTypes = {
   activeDocumentViewerKey: PropTypes.number,
   showReplaceSpinner: PropTypes.bool,
   setShowReplaceSpinner: PropTypes.func,
+  // Only SearchPanel currently wires this up for spreadsheet mode. If SearchOverlay is ever mounted
+  // somewhere else in spreadsheet mode, replace will silently stop refreshing results without this.
+  refreshSpreadsheetSearch: PropTypes.func,
 };
 
 function SearchOverlay(props) {
@@ -50,6 +53,7 @@ function SearchOverlay(props) {
   const { isSearchOverlayDisabled, searchResults, activeResultIndex, selectNextResult, selectPreviousResult, isProcessingSearchResults, activeDocumentViewerKey } = props;
   const { searchValue, setSearchValue, executeSearch, replaceValue, nextResultValue, setReplaceValue } = props;
   const { isCaseSensitive, setCaseSensitive, isWholeWord, setWholeWord, isWildcard, setWildcard, setSearchStatus } = props;
+  const { refreshSpreadsheetSearch } = props;
   const { searchStatus, isPanelOpen } = props;
   const { showReplaceSpinner, setShowReplaceSpinner } = props;
   const [isReplaceBtnDisabled, setReplaceBtnDisabled] = useState(true);
@@ -138,16 +142,18 @@ function SearchOverlay(props) {
   const searchParamsRef = useRef({
     searchValue,
     throttleSearch,
-    officeEditorIsReplaceInProgress
+    officeEditorIsReplaceInProgress,
+    refreshSpreadsheetSearch,
   });
 
   useEffect(() => {
     searchParamsRef.current = {
       searchValue,
       throttleSearch,
-      officeEditorIsReplaceInProgress
+      officeEditorIsReplaceInProgress,
+      refreshSpreadsheetSearch,
     };
-  }, [searchValue, throttleSearch, officeEditorIsReplaceInProgress, isCaseSensitive, isWholeWord, isWildcard]);
+  }, [searchValue, throttleSearch, officeEditorIsReplaceInProgress, isCaseSensitive, isWholeWord, isWildcard, refreshSpreadsheetSearch]);
 
   useEffect(() => {
     core.addEventListener('pagesUpdated', onPagesUpdated);
@@ -271,17 +277,17 @@ function SearchOverlay(props) {
     }
 
     if (isSpreadsheetEditorMode()) {
-      const previousSearchValue = searchValue;
-      const previousReplaceValue = replaceValue;
-      clearSearchResult();
-      setSearchValue(previousSearchValue);
-      setReplaceValue(previousReplaceValue);
-
+      // Ask the owner of the spreadsheet results to search again. Clearing and restoring searchValue used to
+      // trigger that through a re-render, but React 18+ batches both updates so the value never changes.
+      // Read through the ref (rather than close over the prop) because searchAndReplaceAll/searchAndReplaceOne
+      // are memoized with deps that don't include refreshSpreadsheetSearch, so a stale closure would call an
+      // old refresh function captured with stale search options. The refreshed results themselves land later
+      // (debounced), so disable the replace buttons here using the already-updated core results, rather than
+      // waiting on that debounce to resolve.
+      searchParamsRef.current.refreshSpreadsheetSearch?.();
       const shouldEnableReplaceButtons = core.getPageSearchResults()?.length > 0;
-      if (shouldEnableReplaceButtons) {
-        setReplaceBtnDisabled(false);
-        setReplaceAllBtnDisabled(false);
-      }
+      setReplaceBtnDisabled(!shouldEnableReplaceButtons);
+      setReplaceAllBtnDisabled(!shouldEnableReplaceButtons);
     }
   };
 
@@ -297,7 +303,6 @@ function SearchOverlay(props) {
       await documentViewer.replace(results, replaceValue);
       retriggerSearch();
       setShowReplaceSpinner(false);
-      setReplaceAllBtnDisabled(true);
     },
     [replaceValue, isReplaceAllBtnDisabled, nextResultValue]
   );

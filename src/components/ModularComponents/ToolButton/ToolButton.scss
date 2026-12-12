@@ -10,7 +10,7 @@
 
   @include mobile {
     &:hover {
-      background: var(--gray-3);
+      background: var(--tool-button-hover-background);
     }
     &.active {
       background: var(--tools-button-active);

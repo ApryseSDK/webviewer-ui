@@ -1,4 +1,5 @@
 import actions from 'actions';
+import selectors from 'selectors';
 import {
   registerCustomLineStyle as registerLineStyleWithManager,
   unregisterCustomLineStyle as unregisterLineStyleWithManager,
@@ -83,7 +84,7 @@ const registerCustomLineStyle = (store) => (options) => {
 
   const resolvedAppliesTo = !appliesTo || appliesTo.includes('all') ? LINE_ANNOTATION_TYPES : appliesTo;
   store.dispatch(actions.registerCustomLineStyle({ key, section, title, svg, appliesTo: resolvedAppliesTo }));
-  registerLineStyleWithManager({ key, section, appliesTo: resolvedAppliesTo, drawHandler, padding });
+  registerLineStyleWithManager({ key, section, appliesTo: resolvedAppliesTo, drawHandler, padding, instanceId: selectors.getInstanceId(store.getState()) });
 };
 
 /**
@@ -109,7 +110,7 @@ const unregisterCustomLineStyle = (store) => (key, section) => {
   }
 
   store.dispatch(actions.unregisterCustomLineStyle(key, section));
-  unregisterLineStyleWithManager(key, section);
+  unregisterLineStyleWithManager(key, section, selectors.getInstanceId(store.getState()));
 };
 
 export { registerCustomLineStyle, unregisterCustomLineStyle };

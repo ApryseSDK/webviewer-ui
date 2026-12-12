@@ -3,6 +3,8 @@ import { renderHook, act } from '@testing-library/react-hooks';
 import debounce from 'lodash/debounce';
 import useReplyAutosave, { replyDraftsByInstance } from './useReplyAutosave';
 import useCore from 'hooks/useCore';
+import getNotesPanelModeStrategy from 'helpers/getNotesPanelModeStrategy';
+import { NotesPanelMode } from 'constants/notesPanelModeStrategies';
 import selectors from 'selectors';
 import NoteContext from 'components/Note/Context';
 import InstanceIdContext from 'src/context/InstanceIdContext';
@@ -108,7 +110,7 @@ describe('useReplyAutosave', () => {
     };
   };
 
-  const renderUseReplyAutosave = ({ annotation, textareaRef, noteContextValue = {}, instanceId = null }) => {
+  const renderUseReplyAutosave = ({ annotation, textareaRef, noteContextValue = {}, instanceId = null, modeStrategy, strategyReplyOptions, isReplyAllowed = true }) => {
     const defaultContextValue = {
       isOfficeEditorCommentAnnotation: false,
       setPendingReply: jest.fn(),
@@ -126,7 +128,7 @@ describe('useReplyAutosave', () => {
     );
 
     return {
-      ...renderHook(() => useReplyAutosave({ annotation, textareaRef }), { wrapper }),
+      ...renderHook(() => useReplyAutosave({ annotation, textareaRef, modeStrategy, strategyReplyOptions, isReplyAllowed }), { wrapper }),
       contextValue: { ...defaultContextValue, ...noteContextValue },
     };
   };
@@ -200,13 +202,65 @@ describe('useReplyAutosave', () => {
     expect(setPendingReply).toHaveBeenCalledWith('', annotationId);
   });
 
-  it('does not commit office editor autosaved draft on unmount', async () => {
+  it.each([
+    ['autosave disabled', { autosaveEnabled: false, isReplyAllowed: true }],
+    ['replies not allowed', { autosaveEnabled: true, isReplyAllowed: false }],
+  ])('should preserve a draft and skip commit when %s', async (_reason, options) => {
+    selectors.getAutosaveEnabled.mockReturnValue(options.autosaveEnabled);
     const annotation = makeAnnotation();
-    const { core } = useCore();
-    const addCommentReply = jest.fn(() => Promise.resolve());
-    core.getOfficeEditor = jest.fn(() => ({
-      getCommentManager: jest.fn(() => ({ addCommentReply })),
+    const addReply = jest.fn();
+    const modeStrategy = getNotesPanelModeStrategy(NotesPanelMode.SPREADSHEET);
+    mockCore.getDocumentViewer = jest.fn(() => ({
+      getSpreadsheetEditorManager: () => ({ getCommentManager: () => ({ addReply }) }),
     }));
+    replyDraftsByInstance.get().set(`${viewerKey}:${annotationId}`, 'Draft reply');
+
+    const { unmount } = renderUseReplyAutosave({
+      annotation,
+      textareaRef: makeTextareaRef(),
+      noteContextValue: { isSpreadsheetEditorCommentAnnotation: true },
+      modeStrategy,
+      strategyReplyOptions: { isSpreadsheetEditorCommentAnnotation: true },
+      isReplyAllowed: options.isReplyAllowed,
+    });
+
+    await act(async () => {
+      unmount();
+    });
+
+    expect(addReply).not.toHaveBeenCalled();
+    expect(replyDraftsByInstance.get().get(`${viewerKey}:${annotationId}`)).toBe('Draft reply');
+  });
+
+  it('should commit a restored draft through the default strategy when no draft annotation exists', async () => {
+    const annotation = makeAnnotation();
+    const setPendingReply = jest.fn();
+    const clearAttachments = jest.fn();
+    const replyAnnotation = { Id: 'committed-reply' };
+    mockCore.createAnnotationReply.mockReturnValueOnce(replyAnnotation);
+    replyDraftsByInstance.get().set(`${viewerKey}:${annotationId}`, 'Draft reply');
+
+    const { unmount } = renderUseReplyAutosave({
+      annotation,
+      textareaRef: makeTextareaRef(),
+      noteContextValue: { setPendingReply, clearAttachments },
+    });
+
+    await act(async () => {
+      unmount();
+    });
+
+    expect(mockAnnotationManager.trigger).toHaveBeenCalledWith(
+      'annotationChanged', [[replyAnnotation], 'modify', {}]
+    );
+    expect(replyDraftsByInstance.get().has(`${viewerKey}:${annotationId}`)).toBe(false);
+    expect(setPendingReply).toHaveBeenCalledWith('', annotationId);
+    expect(clearAttachments).toHaveBeenCalledWith(annotationId);
+  });
+
+  it('should not commit Office Editor autosaved draft on unmount', async () => {
+    const annotation = makeAnnotation();
+    const modeStrategy = getNotesPanelModeStrategy(NotesPanelMode.OFFICE_EDITOR);
     replyDraftsByInstance.get().set(`${viewerKey}:${annotationId}`, 'Draft reply');
 
     const { unmount } = renderUseReplyAutosave({
@@ -215,13 +269,79 @@ describe('useReplyAutosave', () => {
       noteContextValue: {
         isOfficeEditorCommentAnnotation: true,
       },
+      modeStrategy,
+      strategyReplyOptions: { isOfficeEditorCommentAnnotation: true },
     });
 
     await act(async () => {
       unmount();
     });
 
-    expect(addCommentReply).not.toHaveBeenCalled();
+    expect(replyDraftsByInstance.get().get(`${viewerKey}:${annotationId}`)).toBe('Draft reply');
+  });
+
+  it('should commit a Spreadsheet autosaved reply through its mode strategy on unmount', async () => {
+    const annotation = makeAnnotation();
+    const modeStrategy = getNotesPanelModeStrategy(NotesPanelMode.SPREADSHEET);
+    const textareaRef = makeTextareaRef();
+    const setPendingReply = jest.fn();
+    const clearAttachments = jest.fn();
+    replyDraftsByInstance.get().set(`${viewerKey}:${annotationId}`, 'Draft reply');
+
+    const officeReply = jest.fn().mockResolvedValue(undefined);
+    mockCore.getDocumentViewer = jest.fn(() => ({
+      getSpreadsheetEditorManager: () => ({ getCommentManager: () => ({ addReply: officeReply }) }),
+    }));
+    const { unmount } = renderUseReplyAutosave({
+      annotation,
+      textareaRef,
+      noteContextValue: {
+        isSpreadsheetEditorCommentAnnotation: true,
+        setPendingReply,
+        clearAttachments,
+      },
+      modeStrategy,
+      strategyReplyOptions: {
+        isSpreadsheetEditorCommentAnnotation: true,
+        spreadsheetEditorEditMode: 'editing',
+      },
+      isReplyAllowed: true,
+    });
+
+    await act(async () => {
+      unmount();
+    });
+
+    expect(officeReply).toHaveBeenCalledWith(annotationId, 'Draft reply');
+    expect(replyDraftsByInstance.get().get(`${viewerKey}:${annotationId}`)).toBeUndefined();
+    expect(setPendingReply).toHaveBeenCalledWith('', annotationId);
+    expect(clearAttachments).toHaveBeenCalledWith(annotationId);
+  });
+
+  it('should not commit a Spreadsheet autosaved reply when posting fails', async () => {
+    const annotation = makeAnnotation();
+    const modeStrategy = getNotesPanelModeStrategy(NotesPanelMode.SPREADSHEET);
+    const replyManager = { addReply: jest.fn().mockRejectedValue(new Error('Post failed')) };
+    mockCore.getDocumentViewer = jest.fn(() => ({
+      getSpreadsheetEditorManager: () => ({ getCommentManager: () => replyManager }),
+    }));
+    replyDraftsByInstance.get().set(`${viewerKey}:${annotationId}`, 'Draft reply');
+
+    const { unmount } = renderUseReplyAutosave({
+      annotation,
+      textareaRef: makeTextareaRef(),
+      noteContextValue: { isSpreadsheetEditorCommentAnnotation: true },
+      modeStrategy,
+      strategyReplyOptions: { isSpreadsheetEditorCommentAnnotation: true },
+      isReplyAllowed: true,
+    });
+
+    await act(async () => {
+      unmount();
+    });
+
+    expect(replyManager.addReply).toHaveBeenCalledWith(annotationId, 'Draft reply');
+    expect(mockCore.getAnnotationManager).not.toHaveBeenCalledWith(viewerKey);
     expect(replyDraftsByInstance.get().get(`${viewerKey}:${annotationId}`)).toBe('Draft reply');
   });
 

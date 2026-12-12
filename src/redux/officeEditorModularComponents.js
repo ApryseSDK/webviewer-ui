@@ -69,10 +69,12 @@ const defaultOfficeEditorModularHeaders = {
       borderWidth: 1
     },
     style: {
+      // eslint-disable-next-line no-restricted-syntax -- serialized default; exported modular component JSON must keep its original values
       background: 'var(--gray-1)',
       padding: '8px',
       borderStyle: 'solid',
       borderWidth: 1,
+      // eslint-disable-next-line no-restricted-syntax -- serialized default; exported modular component JSON must keep its original values
       borderColor: 'var(--gray-5)'
     },
     items: [

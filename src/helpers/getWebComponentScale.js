@@ -1,8 +1,8 @@
 import getRootNode from './getRootNode';
 
-export const getWebComponentScale = () => {
+export const getWebComponentScale = (instanceId) => {
   if (window.isApryseWebViewerWebComponent) {
-    const hostContainer = getRootNode().host;
+    const hostContainer = getRootNode(instanceId).host;
     const containerBox = hostContainer.getBoundingClientRect();
     return {
       scaleX: containerBox.width / hostContainer.offsetWidth,

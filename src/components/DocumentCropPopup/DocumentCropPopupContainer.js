@@ -240,6 +240,7 @@ function DocumentCropPopupContainer() {
     }
     return (
       <Draggable
+        nodeRef={containerRef}
         cancel={'input, button, .collapsible-menu, .ui__choice__label, .Dropdown__wrapper'}
         position={position}
         bounds={dragBounds}

@@ -39,13 +39,13 @@ body,
   margin: 0;
   padding: 0;
   overflow: hidden;
-  font-family: 'Lato', sans-serif;
+  font-family: var(--font-family-ui);
   color: var(--text-color);
   visibility: visible !important;
 }
 // This needed in WebComponent mode
 #note-state-popup-portal {
-  font-family: 'Lato', sans-serif;
+  font-family: var(--font-family-ui);
   color: var(--text-color);
 }
 
@@ -57,9 +57,8 @@ form,
 select,
 #app {
   font-size: 13px;
-  font-family: 'Lato', sans-serif;
+  font-family: var(--font-family-ui);
   color: var(--text-color);
-  font-family: 'Lato', sans-serif;
 }
 
 input,
@@ -119,7 +118,7 @@ select {
   }
 
   input[type='text'] {
-    font-family: 'Lato';
+    font-family: var(--font-family-lato);
     appearance: none;
     user-select: text !important;
   }
@@ -188,7 +187,7 @@ select {
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  background-color: var(--red);
+  background-color: var(--error-toast-background);
   color: white;
   padding: 16px;
   font-size: var(--font-size-medium);

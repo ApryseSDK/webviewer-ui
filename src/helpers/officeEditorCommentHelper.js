@@ -24,6 +24,29 @@ const updateOfficeEditorCommentMessage = async ({
   }
 };
 
+const postOfficeEditorCommentReply = async ({
+  annotation,
+  text,
+  core,
+}) => {
+  if (!annotation) {
+    console.warn('Missing annotation for office editor comment reply');
+    return false;
+  }
+  const commentId = parseRecordId(annotation.getCustomData(OFFICE_EDITOR_COMMENT_KEY));
+  if (commentId === null) {
+    return false;
+  }
+
+  try {
+    await core.getOfficeEditor().getCommentManager().addCommentReply(commentId, text);
+    return true;
+  } catch (error) {
+    console.warn(`Failed to post office editor comment reply (id: ${commentId})`, error);
+    return false;
+  }
+};
+
 const deleteOfficeEditorComment = async ({
   annotation,
   core,
@@ -44,4 +67,4 @@ const deleteOfficeEditorComment = async ({
   }
 };
 
-export { deleteOfficeEditorComment, updateOfficeEditorCommentMessage };
+export { deleteOfficeEditorComment, postOfficeEditorCommentReply, updateOfficeEditorCommentMessage };

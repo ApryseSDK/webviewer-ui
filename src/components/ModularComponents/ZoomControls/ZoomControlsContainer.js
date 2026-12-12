@@ -8,7 +8,7 @@ import { getSizeManager, useSizeStore } from 'helpers/responsivenessHelper';
 import { getZoomHandlers, getZoomFlyoutItems } from 'components/ModularComponents/ZoomControls/ZoomHelper';
 import PropTypes from 'prop-types';
 import { isOfficeEditorMode } from 'src/helpers/officeEditor';
-import { defaultZoomList } from 'constants/zoomFactors';
+import { defaultZoomList, getMinZoomLevel, getMaxZoomLevel } from 'constants/zoomFactors';
 import useCore from 'hooks/useCore';
 
 const ZoomControlsContainer = ({ dataElement = 'zoom-container', headerDirection, className, style: zoomControlsStyle }) => {
@@ -106,6 +106,14 @@ const ZoomControlsContainer = ({ dataElement = 'zoom-container', headerDirection
     return Math.ceil(core.getZoom() * 100).toString();
   };
 
+  const zoomToInputValue = (zoomFactor) => {
+    // Office Editor limits zoom to a fixed range, so clamp typed values here instead of relying on the Core warning
+    if (isOfficeEditorMode()) {
+      zoomFactor = Math.min(Math.max(zoomFactor, getMinZoomLevel()), getMaxZoomLevel());
+    }
+    zoomTo(zoomFactor);
+  };
+
   useEffect(() => {
     updateZoomItems();
   }, [size, core]);
@@ -116,7 +124,7 @@ const ZoomControlsContainer = ({ dataElement = 'zoom-container', headerDirection
     getZoom: core.getZoom,
     setZoomHandler: setZoomValue,
     zoomValue: zoomValue,
-    zoomTo: zoomTo,
+    zoomTo: zoomToInputValue,
     getCurrentZoom: getCurrentZoom,
     onZoomInClicked: onZoomInClicked,
     onZoomOutClicked: onZoomOutClicked,

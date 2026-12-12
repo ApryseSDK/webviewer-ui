@@ -9,7 +9,12 @@ import getRootNode from 'helpers/getRootNode';
 const getAppRect = (root) => {
   const isStorybook = !!window.storybook;
   const node = root || getRootNode();
-  return node?.getElementById(isStorybook ? 'storybook-root' : 'app')?.getBoundingClientRect();
+  const appElement = node?.getElementById(isStorybook ? 'storybook-root' : 'app');
+  if (appElement) {
+    return appElement.getBoundingClientRect();
+  }
+
+  return isStorybook ? node?.documentElement?.getBoundingClientRect() : undefined;
 };
 
 export default getAppRect;

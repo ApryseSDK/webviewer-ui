@@ -284,6 +284,25 @@ describe('useOnInlineCommentPopupOpen hook', () => {
 
         expect(mockDispatch).not.toHaveBeenCalledWith(actions.openElement(DataElements.INLINE_COMMENT_POPUP));
       });
+
+      it('should not open the popup for the previous document\'s comment when the sheet is clicked after a new document loads', () => {
+        const comment = createSpreadsheetComment();
+        const { result } = renderHook(() => useOnInlineCommentPopupOpen(), { wrapper: createWrapper({ viewer: spreadsheetViewer }) });
+        act(() => core.selectAnnotation(comment));
+        expect(result.current.annotation).toBe(comment);
+
+        // Unloading disposes the annotation manager, which drops the annotations and the selection without events.
+        selectedAnnotations = [];
+        fireCoreEvent('documentUnloaded');
+        mockDispatch.mockClear();
+        act(() => {
+          sheet.dispatchEvent(new Event('pointerdown', { bubbles: true, composed: true }));
+          sheet.dispatchEvent(new Event('pointerup', { bubbles: true, composed: true }));
+        });
+
+        expect(result.current.annotation).toBeNull();
+        expect(mockDispatch).not.toHaveBeenCalledWith(actions.openElement(DataElements.INLINE_COMMENT_POPUP));
+      });
     });
 
     it('should not reopen a closed popup when the pointer is released after an unrelated click', () => {
@@ -395,6 +414,50 @@ describe('useOnInlineCommentPopupOpen hook', () => {
       sheet.remove();
 
       expect(mockDispatch).toHaveBeenCalledWith(actions.openElement(DataElements.INLINE_COMMENT_POPUP));
+    });
+
+    it('should not select the previous document\'s comment on the same cell when the notes panel closes after a new document loads', () => {
+      const initialState = {
+        viewer: {
+          activeDocumentViewerKey: 1,
+          disabledElements: {},
+          openElements: {},
+          inlineCommentFilter: () => true,
+          isSpreadsheetEditorModeEnabled: true,
+        },
+        featureFlags: {},
+        spreadsheetEditor: { cellProperties: { topLeftRow: 2, topLeftColumn: 3 } },
+      };
+      const store = configureStore({
+        reducer: (state = initialState, action) => (action.type === 'SET_NOTES_PANEL_OPEN'
+          ? { ...state, viewer: { ...state.viewer, openElements: { [DataElements.NOTES_PANEL]: action.payload } } }
+          : state),
+      });
+      const setNotesPanelOpen = (isOpen) => act(() => {
+        store.dispatch({ type: 'SET_NOTES_PANEL_OPEN', payload: isOpen });
+      });
+      // The comment is selected on the first render, before the hook's annotationSelected listener is registered.
+      core.selectAnnotation.mockImplementation((annotation) => {
+        selectedAnnotations.push(annotation);
+        getListeners('annotationSelected').forEach((handler) => handler([annotation], 'selected'));
+      });
+      const previousComment = createSpreadsheetComment({ row: 2, column: 3 });
+      core.getAnnotationsList.mockReturnValue([previousComment]);
+      const { result } = renderHook(() => useOnInlineCommentPopupOpen(), {
+        wrapper: ({ children }) => <Provider store={store}>{children}</Provider>,
+      });
+      expect(core.selectAnnotation).toHaveBeenCalledWith(previousComment, 1);
+
+      setNotesPanelOpen(true);
+      // The new document has no comments, and its active cell has the same coordinates as before.
+      selectedAnnotations = [];
+      core.getAnnotationsList.mockReturnValue([]);
+      fireCoreEvent('documentUnloaded');
+      core.selectAnnotation.mockClear();
+      setNotesPanelOpen(false);
+
+      expect(result.error).toBeUndefined();
+      expect(core.selectAnnotation).not.toHaveBeenCalled();
     });
 
     it('should select the comment on the active cell so the popup can open for it', () => {

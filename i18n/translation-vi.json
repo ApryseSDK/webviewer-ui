@@ -358,7 +358,7 @@
     "errorPageNumberPart1": "Số trang không hợp lệ.",
     "errorPageNumberPart2": "Giới hạn là",
     "errorBlankPageNumber": "Vui lòng chỉ định số trang",
-    "errorLoadingDocument": "Đã xảy ra sự cố khi đọc tài liệu này và một số trang có thể không được hiển thị. Điều này cho thấy tài liệu có thể bị hỏng. Tổng số trang là {{totalPageCount}} và số trang đang được hiển thị là {{displayPageCount}}.",
+    "errorLoadingDocument": "Đã xảy ra sự cố khi đọc tài liệu này và một số trang có thể không được hiển thị. Điều này cho thấy tài liệu có thể bị hỏng. Tổng số trang là {{totalPageCount}} và số trang đang được hiển thị là {{displayedPageCount}}.",
     "noRevisions": "Tài liệu này không có sửa đổi.",
     "listEmptyValue": "Một hoặc nhiều trường có giá trị trống.",
     "listDuplicateValue": "Nhiều trường có các giá trị sau:",
@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Thay đổi kích thước bảng điều khiển",
+    "resizeNamedPanel": "Thay đổi kích thước bảng điều khiển {{panelName}}",
+    "resizeNamedPanelValue": "Bảng điều khiển {{panelName}}, {{width}} pixel",
+    "resizePanelValue": "{{width}} pixel",
     "type": {
       "caret": "Dấu sót",
       "custom": "Tùy chỉnh",
@@ -1574,6 +1578,11 @@
     "wrap": "Bọc",
     "overflow": "Tràn",
     "clip": "Kẹp",
+    "sort": "Sắp xếp",
+    "sortAscending": "Sắp xếp tăng dần",
+    "sortDescending": "Sắp xếp giảm dần",
+    "sortByColumnAscending": "Sắp xếp theo cột {{column}} (tăng dần)",
+    "sortByColumnDescending": "Sắp xếp theo cột {{column}} (giảm dần)",
     "fontSize": {
       "dropdownLabel": "Kích thước phông chữ"
     },

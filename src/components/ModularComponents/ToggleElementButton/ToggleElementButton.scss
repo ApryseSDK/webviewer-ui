@@ -30,7 +30,7 @@
       &:hover:not(:disabled) {
         border: none;
         box-shadow: none;
-        background-color: var(--blue-1);
+        background-color: var(--toggle-element-hover-background);
       }
     }
   }

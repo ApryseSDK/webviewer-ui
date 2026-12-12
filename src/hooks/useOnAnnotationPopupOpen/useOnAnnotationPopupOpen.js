@@ -16,12 +16,15 @@ import useFocusOnClose from 'hooks/useFocusOnClose';
 const { ToolNames } = window.Core.Tools;
 const { Annotations } = window.Core;
 
+export const SCROLL_REPOSITION_DEBOUNCE_MS = 100;
+
 export default function useOnAnnotationPopupOpen() {
   const core = useInstanceCore();
   const popupItems = useSelector((state) => selectors.getPopupItems(state, DataElements.ANNOTATION_POPUP), shallowEqual);
   const isRightClickAnnotationPopupEnabled = useSelector(selectors.isRightClickAnnotationPopupEnabled);
   const isNotesPanelOpen = useSelector((state) => selectors.isElementOpen(state, DataElements.NOTES_PANEL));
   const isScaleOverlayContainerOpen = useSelector((state) => selectors.isElementOpen(state, DataElements.SCALE_OVERLAY_CONTAINER));
+  const isAnnotationPopupOpen = useSelector((state) => selectors.isElementOpen(state, DataElements.ANNOTATION_POPUP));
   const isOfficeEditorMode = useSelector(selectors.getIsOfficeEditorMode);
   const activeDocumentViewerKey = useSelector(selectors.getActiveDocumentViewerKey);
 
@@ -39,6 +42,8 @@ export default function useOnAnnotationPopupOpen() {
   const [stylePopupRepositionFlag, setStylePopupRepositionFlag] = useState(false);
 
   const widgetThatOpenedPopupRef = useRef(null);
+  // Set when the Style button closes the popup so the popup stays closed on modify and scroll until it is opened again
+  const closedForStylePanelRef = useRef(false);
 
   // calling this function will always rerender this component because the position state always has a new object reference
   const openPopup = () => {
@@ -60,6 +65,11 @@ export default function useOnAnnotationPopupOpen() {
       widgetThatOpenedPopupRef.current = null;
     }
   });
+
+  const closePopupForStylePanel = () => {
+    closedForStylePanelRef.current = true;
+    dispatch(actions.closeElement(DataElements.ANNOTATION_POPUP));
+  };
 
   const groupedLinkAnnotations = (annotation) => getGroupedLinkAnnotations(annotation);
 
@@ -91,6 +101,12 @@ export default function useOnAnnotationPopupOpen() {
   useEffect(() => {
     isRightClickAnnotationPopupEnabledRef.current = isRightClickAnnotationPopupEnabled;
   }, [isRightClickAnnotationPopupEnabled]);
+
+  useEffect(() => {
+    if (isAnnotationPopupOpen) {
+      closedForStylePanelRef.current = false;
+    }
+  }, [isAnnotationPopupOpen]);
 
   const isSignatureWidget = (annotation) => {
     return annotation instanceof Annotations.SignatureWidgetAnnotation;
@@ -221,7 +237,7 @@ export default function useOnAnnotationPopupOpen() {
 
       if (action === 'modify') {
         setFocusedAnnotationStyle(getAnnotationStyles(annotations[0]));
-        if (!isScaleOverlayContainerOpen) {
+        if (!isScaleOverlayContainerOpen && !closedForStylePanelRef.current) {
           openPopup();
         }
       }
@@ -239,7 +255,12 @@ export default function useOnAnnotationPopupOpen() {
     };
 
     const onUpdateAnnotationPermission = () => {
-      if (focusedAnnotation) {
+      // Read the selection from core: this can fire before the render that sets focusedAnnotation
+      // (for example selectAnnotations() followed by enableReadOnlyMode() in the same task).
+      const selectedAnnotations = core.getSelectedAnnotations(activeDocumentViewerKey);
+      if (selectedAnnotations.length > 0) {
+        setCanModify(selectedAnnotations.every((annotation) => core.canModify(annotation)));
+      } else if (focusedAnnotation) {
         setCanModify(core.canModify(focusedAnnotation));
       }
     };
@@ -279,11 +300,18 @@ export default function useOnAnnotationPopupOpen() {
   useEffect(() => {
     const scrollViewElement = core.getScrollViewElement(activeDocumentViewerKey);
     const onScroll = debounce(() => {
+      // The Style button closed the popup on purpose, so there is nothing to reposition or reopen
+      if (closedForStylePanelRef.current) {
+        return;
+      }
       setStylePopupRepositionFlag((flag) => !flag);
-    }, 100);
+    }, SCROLL_REPOSITION_DEBOUNCE_MS);
 
     scrollViewElement?.addEventListener('scroll', onScroll);
-    return () => scrollViewElement?.removeEventListener('scroll', onScroll);
+    return () => {
+      scrollViewElement?.removeEventListener('scroll', onScroll);
+      onScroll.cancel();
+    };
   }, [activeDocumentViewerKey]);
 
   useOnRightClick(
@@ -329,5 +357,6 @@ export default function useOnAnnotationPopupOpen() {
     setStylePopupRepositionFlag,
     closePopup,
     widgetThatOpenedPopupRef,
+    closePopupForStylePanel,
   };
 }

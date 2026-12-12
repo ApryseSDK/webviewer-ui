@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Změnit velikost panelu",
+    "resizeNamedPanel": "Změnit velikost panelu {{panelName}}",
+    "resizeNamedPanelValue": "Panel {{panelName}}, {{width}} pixelů",
+    "resizePanelValue": "{{width}} pixelů",
     "type": {
       "caret": "Stříška",
       "custom": "Zvyk",
@@ -1574,6 +1578,11 @@
     "wrap": "Zabalit",
     "overflow": "Přetékat",
     "clip": "Klip",
+    "sort": "Seřadit",
+    "sortAscending": "Seřadit vzestupně",
+    "sortDescending": "Seřadit sestupně",
+    "sortByColumnAscending": "Seřadit podle sloupce {{column}} (vzestupně)",
+    "sortByColumnDescending": "Seřadit podle sloupce {{column}} (sestupně)",
     "fontSize": {
       "dropdownLabel": "Velikost písma"
     },

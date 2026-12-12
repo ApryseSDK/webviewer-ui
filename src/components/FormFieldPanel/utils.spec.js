@@ -76,4 +76,23 @@ describe('FormFieldPanel utils', () => {
     expect(panelFields).toContain(fields.DEFAULT_VALUE);
     expect(panelFields).not.toContain(fields.DATE_FORMAT);
   });
+
+  it('should not show default value input for a selected text widget', () => {
+    const handleFieldCreation = loadHandleFieldCreation();
+    const textWidget = new window.Core.Annotations.TextWidgetAnnotation();
+
+    const panelFields = handleFieldCreation(textWidget, fields, false, createCore(null));
+
+    expect(panelFields).not.toContain(fields.DEFAULT_VALUE);
+  });
+
+  it('should not show default value input for a selected text widget while the text tool is active', () => {
+    const handleFieldCreation = loadHandleFieldCreation();
+    const textTool = new window.Core.Tools.TextFormFieldCreateTool();
+    const textWidget = new window.Core.Annotations.TextWidgetAnnotation();
+
+    const panelFields = handleFieldCreation(textWidget, fields, false, createCore(textTool));
+
+    expect(panelFields).not.toContain(fields.DEFAULT_VALUE);
+  });
 });

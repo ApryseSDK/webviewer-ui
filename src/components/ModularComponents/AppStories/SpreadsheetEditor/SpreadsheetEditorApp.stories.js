@@ -1,12 +1,13 @@
 import App from 'components/App';
 import { createTemplate } from 'helpers/storybookHelper';
+import findFocusableElements from 'helpers/findFocusableElements';
 import { VIEWER_CONFIGURATIONS } from 'src/constants/customizationVariables';
 import {
   defaultSpreadsheetEditorComponents,
   defaultSpreadsheetEditorHeaders,
   defaultSpreadsheetFlyoutMap
 } from 'src/redux/spreadsheetEditorComponents';
-import { within, expect, userEvent } from 'storybook/test';
+import { within, expect, userEvent, waitFor } from 'storybook/test';
 import initialState from 'src/redux/initialState';
 import { getTranslatedText } from 'src/helpers/testTranslationHelper';
 import DataElements from 'constants/dataElement';
@@ -111,49 +112,48 @@ EditingModeHeaderKeyboardNavigationTest.play = async ({ canvasElement }) => {
     expect(headerItem).toHaveFocus();
   }
 
-  // List of all toolbar items in order (update as needed)
-  const toolbarItems = [
-    { role: 'button', name: getTranslatedText('action.cut') },
-    { role: 'button', name: getTranslatedText('action.copy') },
-    { role: 'button', name: getTranslatedText('action.paste') },
-    { role: 'combobox', name: getTranslatedText('spreadsheetEditor.fontFamily.dropdownLabel') },
-    { role: 'combobox', name: getTranslatedText('spreadsheetEditor.fontSize.dropdownLabel') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.bold') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.italic') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.underline') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.strikeout') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.textColor') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.cellBackgroundColor') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.textAlignment') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.cellAdjustment') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.cellBorderStyle') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.merge') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.textWrap') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.currencyFormat') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.percentFormat') },
-    { role: 'button', name: getTranslatedText('spreadsheetEditor.decreaseDecimalFormat') },
-    { role: 'button', name: getTranslatedText('action.more') },
-  ];
+  // Which toolbar items sit in the header depends on the width of the canvas: items that do not fit move into the overflow menu.
+  // So instead of a hard-coded list, walk the items the toolbar currently holds, found with the same helper the arrow key
+  // navigation uses.
+  const toolsHeader = await canvas.findByRole('toolbar', { name: DataElements.SPREADSHEET_EDITOR_TOOLS_HEADER });
+  const getToolbarItems = () => findFocusableElements(toolsHeader);
+
+  // The header first renders every item and then moves the ones that do not fit into the overflow menu, which takes a few
+  // hundred milliseconds. There is no signal for when it is done, so wait until the number of items has stopped changing.
+  // The time since the last change is used because waitFor also re-runs its callback on every DOM change.
+  const LAYOUT_SETTLED_MS = 500;
+  let lastItemCount = -1;
+  let lastChangeAt = Date.now();
+  await waitFor(() => {
+    const itemCount = getToolbarItems().length;
+    if (itemCount !== lastItemCount) {
+      lastItemCount = itemCount;
+      lastChangeAt = Date.now();
+    }
+    expect(Date.now() - lastChangeAt).toBeGreaterThanOrEqual(LAYOUT_SETTLED_MS);
+  }, { interval: 100, timeout: 10000 });
+  const toolbarItemCount = lastItemCount;
+  expect(toolbarItemCount).toBeGreaterThan(1);
 
   // Focus the first toolbar item
   await userEvent.tab();
-  let currentItem = canvas.getByRole(toolbarItems[0].role, { name: toolbarItems[0].name });
-  expect(currentItem).toHaveFocus();
+  expect(canvas.getByRole('button', { name: getTranslatedText('action.cut') })).toHaveFocus();
+  expect(getToolbarItems()[0]).toHaveFocus();
 
   // Arrow through the rest
-  for (let i = 1; i < toolbarItems.length; i++) {
+  for (let i = 1; i < toolbarItemCount; i++) {
     await userEvent.keyboard('{ArrowRight}');
-    currentItem = canvas.getByRole(toolbarItems[i].role, { name: toolbarItems[i].name });
-    expect(currentItem).toHaveFocus();
+    const items = getToolbarItems();
+    expect(items).toHaveLength(toolbarItemCount);
+    expect(items[i]).toHaveFocus();
   }
 
   await userEvent.keyboard('{Home}');
-  currentItem = canvas.getByRole(toolbarItems[0].role, { name: toolbarItems[0].name });
-  expect(currentItem).toHaveFocus();
+  expect(getToolbarItems()[0]).toHaveFocus();
 
   await userEvent.keyboard('{End}');
-  currentItem = canvas.getByRole(toolbarItems[toolbarItems.length - 1].role, { name: toolbarItems[toolbarItems.length - 1].name });
-  expect(currentItem).toHaveFocus();
+  const toolbarItems = getToolbarItems();
+  expect(toolbarItems[toolbarItems.length - 1]).toHaveFocus();
 
   // Shift+Tab should return focus to the file name button
   await userEvent.tab({ shift: true });

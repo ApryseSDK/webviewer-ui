@@ -1,5 +1,4 @@
 import React from 'react';
-import i18next from 'i18next';
 import { configureStore } from '@reduxjs/toolkit';
 import { Provider } from 'react-redux';
 import { render, fireEvent, screen } from '@testing-library/react';
@@ -62,6 +61,7 @@ const createOfficeEditorMock = (overrides = {}) => ({
   removeSelection: jest.fn(),
   getCommentManager: jest.fn(() => ({ addCommentThreadAtCurrentRange: jest.fn() })),
   getSpellCheckManager: jest.fn(() => ({ isSpellCheckEnabled: jest.fn(() => false) })),
+  focusContent: jest.fn(),
   getViewerElement: jest.fn(() => ({ focus: jest.fn() })),
   ...overrides,
 });
@@ -264,17 +264,25 @@ describe('OfficeContextMenu', () => {
   });
 
   describe('spell check suggestions', () => {
+    const SUGGESTION = 'correction';
     const createSpellingError = (id) => ({ spellingErrorId: id, misspelledWord: `misspelling${id}` });
+    let spellCheckManager;
 
     beforeEach(() => {
-      setOfficeEditor({ getSpellCheckManager: jest.fn(() => ({ isSpellCheckEnabled: jest.fn(() => true) })) });
+      spellCheckManager = {
+        isSpellCheckEnabled: jest.fn(() => true),
+        suggest: jest.fn(() => Promise.resolve([SUGGESTION])),
+        canApplySuggestion: jest.fn(() => true),
+      };
+      setOfficeEditor({ getSpellCheckManager: jest.fn(() => spellCheckManager) });
     });
 
     it('should render the suggestions section in the context menu for the misspelled word under the cursor', async () => {
       const { container } = renderWithState(createState(), createSpellingError(1));
 
-      expect(await screen.findByText(i18next.t('officeEditor.spellCheck.noSuggestions'))).toBeInTheDocument();
+      expect(await screen.findByText(SUGGESTION)).toBeInTheDocument();
       expect(getItem(container, DataElements.OFFICE_EDITOR_SPELL_CHECK_SUGGESTIONS)).not.toBeNull();
+      expect(spellCheckManager.suggest).toHaveBeenCalledWith('misspelling1');
     });
   });
 });

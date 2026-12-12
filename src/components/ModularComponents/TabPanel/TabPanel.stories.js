@@ -10,7 +10,7 @@ import { setItemToFlyoutStore } from 'helpers/itemToFlyoutHelper';
 import { expect, within, userEvent } from 'storybook/test';
 import viewOnlyWhitelist from 'src/redux/viewOnlyWhitelist';
 import { getTranslatedText } from 'src/helpers/testTranslationHelper';
-import { mobileStoryParameters, disableRtlModeParameters } from 'helpers/storybookParams';
+import { mobileStoryParameters, disableRtlModeParameters, tinyViewportStoryParameters, tinyViewportStoryGlobals } from 'helpers/storybookParams';
 
 export default {
   title: 'ModularComponents/TabPanel',
@@ -283,7 +283,7 @@ export const TabPanelWithThumbnailPanelMaxWidth = () => (
   </Provider>
 );
 
-const TabPanelInApp = (context, location, activePanel, panelWidth) => {
+const TabPanelInApp = (context, location, activePanel, panelWidth, { viewer: viewerOverrides, ...stateOverrides } = {}) => {
   const { addonRtl } = context.globals;
   const appMockState = {
     ...initialState,
@@ -356,10 +356,12 @@ const TabPanelInApp = (context, location, activePanel, panelWidth) => {
         tabPanel: panelWidth || 330,
       },
       activeTheme: context.globals.theme,
+      ...viewerOverrides,
     },
     featureFlags: {
       customizableUI: true,
     },
+    ...stateOverrides,
   };
   const store = configureStore({ reducer: () => appMockState });
   setItemToFlyoutStore(store);
@@ -387,6 +389,26 @@ TabPanelWithBookmarksInMobile.parameters = mobileStoryParameters;
 TabPanelWithLayersInMobile.parameters = mobileStoryParameters;
 TabPanelWithSignatureInMobile.parameters = mobileStoryParameters;
 TabPanelWithFileAttachmentInMobile.parameters = mobileStoryParameters;
+
+// In a tiny viewport (320×256) in desktop-only mode the TabPanel renders in a ModularPanel, which must scroll so the
+// thumbnails list keeps a usable height instead of being squeezed by the flex column
+export const TabPanelWithThumbnailsAtTinyViewport = (args, context) => (TabPanelInApp(context, 'left', 'thumbnailsPanel', undefined, {
+  viewer: {
+    isInDesktopOnlyMode: true,
+    pageLabels: { 1: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] },
+  },
+  document: { ...initialState.document, totalPages: { 1: 10 } },
+}));
+TabPanelWithThumbnailsAtTinyViewport.parameters = tinyViewportStoryParameters;
+TabPanelWithThumbnailsAtTinyViewport.globals = tinyViewportStoryGlobals;
+TabPanelWithThumbnailsAtTinyViewport.tags = ['vitest'];
+TabPanelWithThumbnailsAtTinyViewport.play = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  await canvas.findByRole('grid', { name: getTranslatedText('component.thumbnailsPanel') });
+  const container = canvasElement.querySelector('.ModularPanel-container.tabPanel');
+  expect(container.scrollHeight).toBeGreaterThan(container.clientHeight);
+  expect(canvasElement.querySelector('.ThumbnailsPanel').getBoundingClientRect().height).toBe(230);
+};
 
 const PANELS_META = [
   { key: 'component.thumbnailsPanel', className: 'ThumbnailsPanel', panelName: panelNames.THUMBNAIL },

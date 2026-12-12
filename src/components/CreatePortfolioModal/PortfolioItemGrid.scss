@@ -22,7 +22,7 @@
     .portfolio-item-preview {
       width: 100%;
       height: 104px;
-      border: 1px solid var(--gray-3);
+      border: 1px solid var(--portfolio-item-border);
 
       .preview-container {
         width: 100%;
@@ -32,7 +32,7 @@
         justify-content: center;
 
         .Icon {
-          color: var(--gray-6);
+          color: var(--portfolio-item-icon);
         }
       }
     }
@@ -45,7 +45,7 @@
       white-space: nowrap;
       text-overflow: ellipsis;
       overflow: hidden;
-      color: var(--gray-9);
+      color: var(--portfolio-item-text);
     }
 
     .Button {

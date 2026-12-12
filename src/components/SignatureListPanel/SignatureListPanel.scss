@@ -3,8 +3,8 @@
 .Button.SignatureAddButton {
   width: auto;
   padding: 8px;
-  color: var(--blue-5);
-  border: solid 1px var(--blue-5);
+  color: var(--signature-list-accent);
+  border: solid 1px var(--signature-list-accent);
   border-radius: 4px;
   margin: 16px 0;
 
@@ -14,12 +14,12 @@
   }
 
   &.disabled {
-    color: var(--blue-5);
+    color: var(--signature-list-accent);
     opacity: 0.5;
     cursor: not-allowed;
 
     span {
-      color: var(--blue-5);
+      color: var(--signature-list-accent);
     }
   }
 
@@ -27,8 +27,8 @@
     margin: 16px;
 
     &:not(.disabled):hover {
-      color: var(--blue-5);
-      border: solid 1px var(--blue-5);
+      color: var(--signature-list-accent);
+      border: solid 1px var(--signature-list-accent);
     }
   }
 }
@@ -39,10 +39,46 @@
   flex-direction: column;
 
   &.isFlyout {
+    box-sizing: border-box;
+    height: auto;
     padding: 8px;
     width: 264px;
     max-height: 296px;
-    overflow-y: scroll;
+    overflow: hidden;
+
+    .signature-list-panel-header,
+    .SignatureAddButton,
+    .Divider {
+      flex: 0 0 auto;
+    }
+
+    .signature-list {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .signature-list-header {
+      flex: 0 0 auto;
+    }
+
+    .saved-signatures-virtuoso-container {
+      flex: 0 1 auto;
+      min-height: 0;
+      overflow: hidden;
+
+      &.saved-signatures-virtuoso-container-flyout {
+        height: var(--saved-signatures-virtuoso-height, 0px);
+        max-height: 144px;
+      }
+    }
+
+    .saved-signatures-virtuoso {
+      &.saved-signatures-virtuoso-flyout {
+        height: 100%;
+        max-height: 100%;
+      }
+    }
   }
 
   .signature-list-panel-header {
@@ -77,6 +113,7 @@
         height: 100%;
       }
 
+
       &.saved-signatures-virtuoso-test-height {
         height: 560px;
       }
@@ -109,8 +146,8 @@
       cursor: pointer;
 
       &:hover {
-        border: 1px solid var(--blue-6);
-        background: var(--gray-2);
+        border: 1px solid var(--signature-list-hover-accent);
+        background: var(--signature-list-hover-active-background);
       }
     }
   }
@@ -166,12 +203,12 @@
 
       &.interactable {
         &:hover {
-          border-color: var(--blue-6);
+          border-color: var(--signature-list-hover-accent);
         }
 
         &.active {
-          background: var(--gray-2);
-          border-color: var(--blue-5);
+          background: var(--signature-list-hover-active-background);
+          border-color: var(--signature-list-accent);
         }
       }
 

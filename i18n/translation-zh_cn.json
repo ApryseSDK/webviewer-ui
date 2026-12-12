@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "调整面板大小",
+    "resizeNamedPanel": "调整{{panelName}}面板大小",
+    "resizeNamedPanelValue": "{{panelName}}面板，{{width}} 像素",
+    "resizePanelValue": "{{width}} 像素",
     "type": {
       "caret": "缺乏",
       "custom": "风俗",
@@ -1574,6 +1578,11 @@
     "wrap": "裹",
     "overflow": "溢出",
     "clip": "夹子",
+    "sort": "排序",
+    "sortAscending": "升序排序",
+    "sortDescending": "降序排序",
+    "sortByColumnAscending": "按列 {{column}} 排序（升序）",
+    "sortByColumnDescending": "按列 {{column}} 排序（降序）",
     "fontSize": {
       "dropdownLabel": "字体大小"
     },

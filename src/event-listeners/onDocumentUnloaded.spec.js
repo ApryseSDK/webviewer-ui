@@ -3,7 +3,8 @@ import actions from 'actions';
 import core from 'core';
 import selectors from 'selectors';
 import { isOfficeEditorMode } from 'helpers/officeEditor';
-import { PRIORITY_THREE } from 'constants/actionPriority';
+import DataElements from 'constants/dataElement';
+import { PRIORITY_TWO, PRIORITY_THREE } from 'constants/actionPriority';
 import { ELEMENTS_TO_ENABLE_IN_SPREADSHEET_EDITOR } from 'src/constants/spreadsheetEditor';
 
 jest.mock('core');
@@ -29,12 +30,26 @@ describe('onDocumentUnloaded', () => {
       selectors.isSpreadsheetEditorModeEnabled.mockReturnValue(true);
     });
 
+    it('disables the inline comment popup so it is not available for other document types', () => {
+      onDocumentUnloaded(store, 1)();
+
+      expect(actions.disableElement).toHaveBeenCalledWith(DataElements.INLINE_COMMENT_POPUP, PRIORITY_TWO);
+    });
+
     it('disables the spreadsheet-only elements and resets the undo/redo state', () => {
       onDocumentUnloaded(store, 1)();
 
       expect(actions.disableElements).toHaveBeenCalledWith(ELEMENTS_TO_ENABLE_IN_SPREADSHEET_EDITOR, PRIORITY_THREE);
       expect(actions.setSpreadsheetEditorCanUndo).toHaveBeenCalledWith(false);
       expect(actions.setSpreadsheetEditorCanRedo).toHaveBeenCalledWith(false);
+    });
+  });
+
+  describe('when a non-spreadsheet document is unloaded', () => {
+    it('does not touch the inline comment popup', () => {
+      onDocumentUnloaded(store, 1)();
+
+      expect(actions.disableElement).not.toHaveBeenCalledWith(DataElements.INLINE_COMMENT_POPUP, PRIORITY_TWO);
     });
   });
 

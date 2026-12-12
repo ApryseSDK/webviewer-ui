@@ -73,7 +73,7 @@
               margin-top: 12px;
 
               label {
-                color: var(--gray-7);
+                color: var(--filter-annot-text-secondary);
               }
             }
 
@@ -108,7 +108,7 @@
                 height: 22px;
                 border-radius: 10000000px;
                 margin-inline-start: 4px;
-                border: 1px solid var(--gray-6);
+                border: 1px solid var(--filter-annot-border);
               }
             }
 
@@ -171,13 +171,13 @@
           }
 
           &.disabled {
-            border-color: var(--gray-6);
+            border-color: var(--filter-annot-border);
             cursor: not-allowed;
           }
         }
 
         .filter-annot-clear {
-          color: var(--blue-5);
+          color: var(--filter-annot-accent);
           background: none;
 
           &:not(.disabled):hover {

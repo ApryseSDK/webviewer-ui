@@ -8,7 +8,9 @@ import { MAXIMUM_DISPLAYED_SUGGESTIONS } from 'constants/officeEditor';
 
 const SUGGESTIONS_LABEL_ID = 'office-editor-spellcheck-suggestions-label';
 
-const OfficeSuggestions = ({ suggestions, handleSuggestionClick }) => {
+// `disabled` shows the suggestions without letting them be applied, as for a misspelling outside the part of the
+// document being edited.
+const OfficeSuggestions = ({ suggestions, handleSuggestionClick, disabled = false }) => {
   const [t] = useTranslation();
 
   const displayedSuggestions = suggestions ? suggestions.slice(0, MAXIMUM_DISPLAYED_SUGGESTIONS) : [];
@@ -28,7 +30,8 @@ const OfficeSuggestions = ({ suggestions, handleSuggestionClick }) => {
           <button
             key={`${suggestion}-${index}`}
             type="button"
-            className={classNames('office-action-item', 'spellcheck-suggestion')}
+            className={classNames('office-action-item', 'spellcheck-suggestion', { disabled })}
+            disabled={disabled}
             onClick={(e) => {
               handleSuggestionClick(suggestion);
               // prevent bubbling up click event so the popup's own click handler does not also close the context menu
@@ -53,6 +56,7 @@ const OfficeSuggestions = ({ suggestions, handleSuggestionClick }) => {
 OfficeSuggestions.propTypes = {
   suggestions: PropTypes.arrayOf(PropTypes.string),
   handleSuggestionClick: PropTypes.func,
+  disabled: PropTypes.bool,
 };
 
 export default React.memo(OfficeSuggestions);

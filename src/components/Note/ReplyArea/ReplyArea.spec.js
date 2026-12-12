@@ -7,6 +7,9 @@ import { setAnnotationAttachments } from 'helpers/ReplyAttachmentManager';
 import Events from 'constants/events';
 
 const mockSpreadsheetAddReply = jest.fn();
+const mockAnnotationChangedTrigger = jest.fn();
+const mockAddAnnotations = jest.fn();
+const mockCreateMentionReply = jest.fn();
 const mockTextareaFocus = jest.fn();
 
 jest.mock('hooks/useCore', () => () => ({
@@ -21,15 +24,16 @@ jest.mock('hooks/useCore', () => () => ({
         getCommentManager: jest.fn(() => ({ addReply: mockSpreadsheetAddReply })),
       })),
     })),
-    createAnnotationReply: jest.fn(() => ({})),
-    getAnnotationManager: jest.fn(() => ({ trigger: jest.fn() })),
-    addAnnotations: jest.fn(),
+    getAnnotationManager: jest.fn(() => ({ trigger: mockAnnotationChangedTrigger })),
+    createAnnotationReply: jest.fn(() => ({ Id: 'reply-1' })),
+    addAnnotations: mockAddAnnotations,
   },
 }));
 
 jest.mock('hooks/useReplyAutosave/useReplyAutosave');
 jest.mock('helpers/MentionsManager', () => ({
   getFormattedTextFromDeltas: jest.fn(() => 'reply text'),
+  createMentionReply: (...args) => mockCreateMentionReply(...args),
 }));
 jest.mock('helpers/setAnnotationRichTextStyle', () => jest.fn());
 jest.mock('helpers/ReplyAttachmentManager', () => ({
@@ -120,14 +124,18 @@ const renderComponent = (autosaveValue, contextValue, props = {}, stateOverrides
     viewer: {
       autosaveEnabled: true,
       autosaveInterval: 100,
+      isOfficeEditorMode: !!contextValue.isOfficeEditorCommentAnnotation,
+      isSpreadsheetEditorModeEnabled: !!contextValue.isSpreadsheetEditorCommentAnnotation,
+      ...stateOverrides.viewer,
     },
     officeEditor: {
       editMode: 'editing',
+      ...stateOverrides.officeEditor,
     },
     spreadsheetEditor: {
       editMode: 'editing',
+      ...stateOverrides.spreadsheetEditor,
     },
-    ...stateOverrides,
   });
 
   return render(
@@ -184,7 +192,79 @@ describe('ReplyArea autosave integration', () => {
     expect(mockTextareaFocus).toHaveBeenCalled();
   });
 
-  it('submits spreadsheet replies through CommentManager.addReply', async () => {
+  it('should submit ordinary replies through the annotation manager', async () => {
+    const contextValue = createContextValue({
+      pendingReplyMap: { a1: 'reply text' },
+      setPendingReply: jest.fn(),
+      clearAttachments: jest.fn(),
+    });
+    const clearDraft = jest.fn();
+    const autosaveValue = createAutosaveValue({ localReplyValue: 'reply text', clearDraft });
+    const annotation = createAnnotation();
+    const TestReplyArea = withProviders(ReplyArea, {
+      viewer: { autosaveEnabled: true },
+    });
+    useReplyAutosave.mockReturnValue(autosaveValue);
+
+    render(
+      <NoteContext.Provider value={contextValue}>
+        <TestReplyArea annotation={annotation} />
+      </NoteContext.Provider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'action.submit' }));
+
+    await waitFor(() => {
+      expect(mockAnnotationChangedTrigger).toHaveBeenCalledWith(
+        'annotationChanged',
+        [[expect.objectContaining({ Id: 'reply-1' })], 'modify', {}]
+      );
+    });
+    expect(clearDraft).toHaveBeenCalledTimes(1);
+    expect(useReplyAutosave).toHaveBeenLastCalledWith(expect.objectContaining({ isReplyAllowed: true }));
+    expect(contextValue.setPendingReply).toHaveBeenCalledWith('', 'a1');
+    expect(contextValue.clearAttachments).toHaveBeenCalledWith('a1');
+  });
+
+  it('should hide the reply input when the annotation is not selected', () => {
+    renderComponent(createAutosaveValue(), createContextValue({ isSelected: false }));
+    expect(screen.queryByTestId('note-textarea')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['document read-only', { isReadOnly: true }],
+    ['global reply-disabled', { disabledElements: { noteReply: { disabled: true } } }],
+    ['annotation reply-disabled', { isReplyDisabledFunc: () => true }],
+  ])('should hide the reply input when %s', (_reason, viewerState) => {
+    renderComponent(createAutosaveValue(), createContextValue(), {}, { viewer: viewerState });
+    expect(useReplyAutosave).toHaveBeenLastCalledWith(expect.objectContaining({ isReplyAllowed: false }));
+    expect(screen.queryByTestId('note-textarea')).not.toBeInTheDocument();
+  });
+
+  it('should use mention reply creation when mention support is enabled', async () => {
+    const replyAnnotation = { Id: 'mention-reply' };
+    mockCreateMentionReply.mockReturnValue(replyAnnotation);
+    const contextValue = createContextValue({
+      pendingReplyMap: { a1: 'reply text' },
+      setPendingReply: jest.fn(),
+    });
+    const TestReplyArea = withProviders(ReplyArea, {
+      viewer: { userData: { userId: 'user-1' } },
+    });
+    useReplyAutosave.mockReturnValue(createAutosaveValue({ localReplyValue: 'reply text' }));
+
+    render(
+      <NoteContext.Provider value={contextValue}>
+        <TestReplyArea annotation={createAnnotation()} />
+      </NoteContext.Provider>
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'action.submit' }));
+
+    await waitFor(() => expect(mockAddAnnotations).toHaveBeenCalledWith([replyAnnotation], 1));
+  });
+
+  it('should submit Spreadsheet replies through CommentManager.addReply', async () => {
     mockSpreadsheetAddReply.mockReturnValue({});
     const setPendingReply = jest.fn();
     const clearAttachments = jest.fn();
@@ -213,7 +293,32 @@ describe('ReplyArea autosave integration', () => {
     expect(clearAttachments).toHaveBeenCalledWith('a1');
   });
 
-  it('hides reply input for spreadsheet comments in view mode', () => {
+  it('should preserve the Spreadsheet reply draft when posting fails', async () => {
+    const warnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    mockSpreadsheetAddReply.mockRejectedValueOnce(new Error('Posting failed'));
+    const setPendingReply = jest.fn();
+    const clearAttachments = jest.fn();
+    const clearDraft = jest.fn();
+    const contextValue = createContextValue({
+      isSpreadsheetEditorCommentAnnotation: true,
+      pendingReplyMap: { a1: 'draft reply' },
+      setPendingReply,
+      clearAttachments,
+    });
+    const isSubmitClickRef = { current: false };
+
+    renderComponent(createAutosaveValue({ localReplyValue: 'draft reply', clearDraft, isSubmitClickRef }), contextValue);
+    fireEvent.click(screen.getByRole('button', { name: 'action.submit' }));
+
+    await waitFor(() => expect(warnSpy).toHaveBeenCalledWith('Failed to post reply', expect.any(Error)));
+    expect(clearDraft).not.toHaveBeenCalled();
+    expect(setPendingReply).not.toHaveBeenCalled();
+    expect(clearAttachments).not.toHaveBeenCalled();
+    expect(isSubmitClickRef.current).toBe(false);
+    warnSpy.mockRestore();
+  });
+
+  it('should hide the reply input for Spreadsheet comments in view mode', () => {
     const contextValue = createContextValue({
       isSpreadsheetEditorCommentAnnotation: true,
       isOfficeEditorCommentAnnotation: false,
@@ -230,7 +335,7 @@ describe('ReplyArea autosave integration', () => {
     expect(screen.queryByRole('button', { name: 'action.submit' })).not.toBeInTheDocument();
   });
 
-  it('dispatches autosaved event when autosave is enabled and hook marks saved state', async () => {
+  it('should dispatch the autosaved event when autosave is enabled and the hook marks saved state', async () => {
     const dispatchEventSpy = jest.spyOn(window, 'dispatchEvent');
     const contextValue = createContextValue();
     renderComponent(createAutosaveValue({ showAutosaved: true }), contextValue);
@@ -247,14 +352,14 @@ describe('ReplyArea autosave integration', () => {
     dispatchEventSpy.mockRestore();
   });
 
-  it('disables submit button when local reply value is empty', () => {
+  it('should disable the submit button when the local reply value is empty', () => {
     const contextValue = createContextValue();
     renderComponent(createAutosaveValue({ localReplyValue: '' }), contextValue);
 
     expect(screen.getByRole('button', { name: 'action.submit' })).toBeDisabled();
   });
 
-  it('routes textarea changes through autosave local state and pending reply callbacks', () => {
+  it('should route textarea changes through autosave local state and pending reply callbacks', () => {
     const setLocalReplyValue = jest.fn();
     const setPendingReply = jest.fn();
     const onPendingReplyChange = jest.fn();
@@ -278,7 +383,39 @@ describe('ReplyArea autosave integration', () => {
     expect(onPendingReplyChange).toHaveBeenCalledTimes(1);
   });
 
-  it('normalizes empty editor content to empty pending reply value', () => {
+  it('should reset submit state when an empty reply is submitted', () => {
+    const mentionsManager = require('helpers/MentionsManager');
+    mentionsManager.getFormattedTextFromDeltas.mockReturnValueOnce('   ');
+    const isSubmitClickRef = { current: true };
+
+    renderComponent(createAutosaveValue({ localReplyValue: 'draft', isSubmitClickRef }), createContextValue());
+    fireEvent.submit(screen.getByTestId('note-textarea').closest('form'));
+
+    expect(isSubmitClickRef.current).toBe(false);
+    expect(mockAnnotationChangedTrigger).not.toHaveBeenCalled();
+  });
+
+  it('should keep textarea changes out of the pending reply while submission is in progress', () => {
+    const setLocalReplyValue = jest.fn();
+    const setPendingReply = jest.fn();
+    const contextValue = createContextValue({ setPendingReply });
+
+    renderComponent(
+      createAutosaveValue({
+        localReplyValue: 'draft',
+        isSubmitClickRef: { current: true },
+        setLocalReplyValue,
+      }),
+      contextValue
+    );
+
+    fireEvent.change(screen.getByTestId('note-textarea'), { target: { value: 'edited' } });
+
+    expect(setLocalReplyValue).not.toHaveBeenCalled();
+    expect(setPendingReply).not.toHaveBeenCalled();
+  });
+
+  it('should normalize empty editor content to an empty pending reply value', () => {
     const mentionsManager = require('helpers/MentionsManager');
     mentionsManager.getFormattedTextFromDeltas.mockReturnValueOnce('   ');
 
@@ -299,7 +436,7 @@ describe('ReplyArea autosave integration', () => {
     expect(setPendingReply).toHaveBeenCalledWith('', 'a1');
   });
 
-  it('uses pendingReplyMap value for office editor reply input', () => {
+  it('should use the pendingReplyMap value for the Office Editor reply input', () => {
     const contextValue = createContextValue({
       isOfficeEditorCommentAnnotation: true,
       pendingReplyMap: { a1: 'pending office draft' },
@@ -310,7 +447,7 @@ describe('ReplyArea autosave integration', () => {
     expect(screen.getByTestId('note-textarea')).toHaveValue('pending office draft');
   });
 
-  it('routes office editor textarea changes directly to pending reply map', () => {
+  it('should route Office Editor textarea changes directly to the pending reply map', () => {
     const setLocalReplyValue = jest.fn();
     const setPendingReply = jest.fn();
     const onPendingReplyChange = jest.fn();
@@ -338,7 +475,7 @@ describe('ReplyArea autosave integration', () => {
     expect(onPendingReplyChange).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps draft state intact when non-office reply submission fails', async () => {
+  it('should keep draft state intact when non-Office reply submission fails', async () => {
     const noteTextareaModule = require('components/NoteTextarea');
     const consoleWarnSpy = jest.spyOn(console, 'warn').mockImplementation(() => {});
     const clearDraft = jest.fn();

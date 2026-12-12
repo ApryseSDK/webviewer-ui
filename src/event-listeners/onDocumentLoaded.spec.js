@@ -1,5 +1,5 @@
 import React from 'react';
-import { shouldDisableLayersPanel, updatePortfolio, syncDisplayModeMultiviewer, addPageLabelsToRedux, configureEditorMode, checkDocumentForTools } from './onDocumentLoaded';
+import { shouldDisableLayersPanel, updatePortfolio, syncDisplayModeMultiviewer, addPageLabelsToRedux, configureEditorMode, checkDocumentForTools, showProgressModal, clearProgressModalTimeout } from './onDocumentLoaded';
 import { workerTypes } from '../constants/types';
 import * as useCore from '../hooks/useCore/useCore';
 import * as portfolioHelpers from '../helpers/portfolio';
@@ -320,7 +320,7 @@ describe('configureEditorMode', () => {
     ]));
   });
 
-  it('should not enable the inline comment popup for spreadsheet documents', () => {
+  it('enables the inline comment popup for spreadsheet documents', () => {
     const dispatched = [];
     const mockStore = {
       dispatch: (action) => dispatched.push(action),
@@ -343,15 +343,10 @@ describe('configureEditorMode', () => {
     jest.spyOn(selectors, 'getUIConfiguration').mockReturnValue(VIEWER_CONFIGURATIONS.DEFAULT);
     jest.spyOn(selectors, 'getSpreadsheetEditorEditMode').mockReturnValue('viewOnly');
     const enableElementSpy = jest.spyOn(actions, 'enableElement');
-    const enableElementsSpy = jest.spyOn(actions, 'enableElements');
 
     configureEditorMode(mockStore, 1)();
 
-    const enabledElements = [
-      ...enableElementSpy.mock.calls.map(([element]) => element),
-      ...enableElementsSpy.mock.calls.flatMap(([elements]) => elements),
-    ];
-    expect(enabledElements).not.toContain(DataElements.INLINE_COMMENT_POPUP);
+    expect(enableElementSpy).toHaveBeenCalledWith(DataElements.INLINE_COMMENT_POPUP, PRIORITY_TWO);
   });
 
   it('falls back to editing mode when spreadsheet initialEditMode is invalid', () => {
@@ -650,5 +645,65 @@ describe('checkDocumentForTools', () => {
       });
       expect(isRendered(CROP_AND_REMOVE_RADIO_BUTTON)).toBe(true);
     });
+  });
+});
+
+describe('showProgressModal', function() {
+  beforeEach(() => {
+    jest.useFakeTimers();
+  });
+
+  afterEach(() => {
+    jest.runOnlyPendingTimers();
+    jest.useRealTimers();
+    jest.restoreAllMocks();
+  });
+
+  it('should close the progress modal and reset loading progress after 300ms', () => {
+    const dispatch = jest.fn();
+    const closeElementSpy = jest.spyOn(actions, 'closeElement');
+    showProgressModal(dispatch, 'viewer-1')();
+
+    expect(dispatch).toHaveBeenCalledWith(actions.setLoadingProgress(1));
+
+    jest.advanceTimersByTime(300);
+
+    expect(closeElementSpy).toHaveBeenCalledWith(DataElements.PROGRESS_MODAL);
+    expect(dispatch).toHaveBeenCalledWith(actions.resetLoadingProgress());
+  });
+
+  it('should not dispatch once clearProgressModalTimeout is called for the instance', () => {
+    const dispatch = jest.fn();
+    showProgressModal(dispatch, 'viewer-1')();
+    dispatch.mockClear();
+
+    clearProgressModalTimeout('viewer-1');
+    jest.advanceTimersByTime(300);
+
+    expect(dispatch).not.toHaveBeenCalled();
+  });
+
+  it('should not clear a pending timeout belonging to a different instance', () => {
+    const dispatch = jest.fn();
+    const closeElementSpy = jest.spyOn(actions, 'closeElement');
+    showProgressModal(dispatch, 'viewer-1')();
+    dispatch.mockClear();
+
+    clearProgressModalTimeout('viewer-2');
+    jest.advanceTimersByTime(300);
+
+    expect(closeElementSpy).toHaveBeenCalledWith(DataElements.PROGRESS_MODAL);
+  });
+
+  it('should clear a previous pending timeout when called again before it fires', () => {
+    const dispatch = jest.fn();
+    const closeElementSpy = jest.spyOn(actions, 'closeElement');
+    showProgressModal(dispatch, 'viewer-1')();
+
+    jest.advanceTimersByTime(100);
+    showProgressModal(dispatch, 'viewer-1')();
+    jest.advanceTimersByTime(300);
+
+    expect(closeElementSpy).toHaveBeenCalledTimes(1);
   });
 });

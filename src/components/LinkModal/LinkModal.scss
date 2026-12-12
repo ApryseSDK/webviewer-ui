@@ -149,7 +149,7 @@
         align-items: center;
         background-color: var(--primary-button);
         border: none;
-        color: var(--gray-0);
+        color: var(--link-modal-text-on-accent);
         padding: 6px 18px;
         width: auto;
         width: fit-content;
@@ -166,7 +166,7 @@
           cursor: not-allowed;
 
           span {
-            color: var(--gray-0);
+            color: var(--link-modal-text-on-accent);
           }
         }
       }

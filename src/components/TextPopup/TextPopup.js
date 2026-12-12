@@ -190,7 +190,7 @@ const TextPopup = ({ t, selectedTextQuads }) => {
   return isIE || isMobile() ? (
     textPopup
   ) : (
-    <Draggable cancel=".Button, .cell, .sliders-container svg, select, button, input">{textPopup}</Draggable>
+    <Draggable nodeRef={popupRef} cancel=".Button, .cell, .sliders-container svg, select, button, input">{textPopup}</Draggable>
   );
 };
 

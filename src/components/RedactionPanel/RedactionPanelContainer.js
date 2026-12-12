@@ -25,7 +25,7 @@ export const RedactionPanelContainer = (props) => {
 
   const isMobile = isMobileSize();
 
-  const { redactionAnnotationsList, isCustomPanel, dataElement } = props;
+  const { redactionAnnotationsList, isCustomPanel = false, dataElement = '' } = props;
 
   const redactionTypesDictionary = useMemo(() => {
     const storedRedactionTypes = Object.keys(redactionSearchPatterns).reduce((map, key) => {
@@ -119,10 +119,6 @@ RedactionPanelContainer.propTypes = {
   dataElement: PropTypes.string,
 };
 
-RedactionPanelContainer.defaultProps = {
-  isCustomPanel: false,
-  dataElement: '',
-};
 
 const RedactionPanelContainerWithProvider = (props) => {
   return (

@@ -19,7 +19,7 @@
   box-sizing: border-box;
 
   .Icon {
-    color: var(--gray-7);
+    color: var(--drop-area-text);
     height: 65px;
     width: 65px;
   }
@@ -32,9 +32,9 @@
     height: 32px;
     border-radius: 4px;
     inset: 1px;
-    color: var(--blue-5);
+    color: var(--multi-viewer-accent);
     background-color: var(--document-background-color);
-    border: 1px solid var(--blue-5);
+    border: 1px solid var(--multi-viewer-accent);
     pointer-events: auto;
 
     &:hover {

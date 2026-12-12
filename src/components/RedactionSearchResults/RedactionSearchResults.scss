@@ -11,7 +11,7 @@
   font-size: var(--font-size-default);
   padding: 16px;
   border: 1px solid var(--lighter-border);
-  background-color: var(--gray-0);
+  background-color: var(--redaction-results-background);
   border-radius: 4px 4px 0px 0px;
   max-height: 50px;
   min-height: 50px;
@@ -60,7 +60,7 @@
 
 .redaction-search-results-container {
   flex: 1 1 auto;
-  background-color: var(--gray-2);
+  background-color: var(--redaction-results-section-background);
   color: var(--faded-text);
   font-size: 13px;
   border-inline-start: 1px solid var(--lighter-border);

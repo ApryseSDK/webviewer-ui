@@ -378,6 +378,10 @@
     }
   },
   "option": {
+    "resizePanel": "Paneli yeniden boyutlandır",
+    "resizeNamedPanel": "{{panelName}} panelini yeniden boyutlandır",
+    "resizeNamedPanelValue": "{{panelName}} paneli, {{width}} piksel",
+    "resizePanelValue": "{{width}} piksel",
     "type": {
       "caret": "yoksun",
       "custom": "Gelenek",
@@ -1163,9 +1167,9 @@
     },
     "documentPermission": {
       "noChangesAllowed": "{{editor}}, bu belge için hiçbir değişikliğe izin verilmediğini belirtti",
-      "formfillingSigningAllowed": "{{editör}}, bu belge için Form Doldurma ve İmzalamaya izin verildiğini belirtti. Başka hiçbir değişikliğe izin verilmez.",
-      "annotatingFormfillingSigningAllowed": "{{editör}}, bu belge için Form Doldurma, İmzalama ve Yorum Yapmaya izin verildiğini belirtti. Başka hiçbir değişikliğe izin verilmez.",
-      "unrestricted": "{{editör}}, bu belge için herhangi bir kısıtlama olmadığını belirtti."
+      "formfillingSigningAllowed": "{{editor}}, bu belge için Form Doldurma ve İmzalamaya izin verildiğini belirtti. Başka hiçbir değişikliğe izin verilmez.",
+      "annotatingFormfillingSigningAllowed": "{{editor}}, bu belge için Form Doldurma, İmzalama ve Yorum Yapmaya izin verildiğini belirtti. Başka hiçbir değişikliğe izin verilmez.",
+      "unrestricted": "{{editor}}, bu belge için herhangi bir kısıtlama olmadığını belirtti."
     },
     "digestAlgorithm": {
       "preamble": "İmzayı imzalamak için kullanılan özet algoritması:",
@@ -1574,6 +1578,11 @@
     "wrap": "Dürüm",
     "overflow": "Taşma",
     "clip": "Klip",
+    "sort": "Sırala",
+    "sortAscending": "Artan sırala",
+    "sortDescending": "Azalan sırala",
+    "sortByColumnAscending": "{{column}} sütununa göre sırala (artan)",
+    "sortByColumnDescending": "{{column}} sütununa göre sırala (azalan)",
     "fontSize": {
       "dropdownLabel": "Yazı Tipi Boyutu"
     },
