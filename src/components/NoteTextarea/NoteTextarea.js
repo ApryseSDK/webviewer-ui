@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef, useContext } from 'react';
 import PropTypes from 'prop-types';
 import { useSelector, shallowEqual } from 'react-redux';
 import throttle from 'lodash/throttle';
+import { flushSync } from 'react-dom';
 import NoteContext from 'components/Note/Context';
 import selectors from 'selectors';
 import CommentTextarea from './CommentTextarea/CommentTextarea';
@@ -81,7 +82,12 @@ const NoteTextarea = React.forwardRef((props, forwardedRef) => {
       if (!isEmpty) {
         value = content.target ? content.target.value : content;
       }
-      props.onChange(value);
+
+      if (source === 'user') {
+        flushSync(() => props.onChange(value));
+      } else {
+        props.onChange(value);
+      }
 
       // If the delta contains a mention, then move the cursor to the end of the editor.
       // This is necessary instead of using debounce when mentioning a user because

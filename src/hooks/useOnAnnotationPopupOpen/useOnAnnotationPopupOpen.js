@@ -32,7 +32,7 @@ export default function useOnAnnotationPopupOpen() {
 
   // focusedAnnotation is selectedAnnotation by default and right-clicked annotation (even when there're multiple annotations selected) when API is on
   const [focusedAnnotation, setFocusedAnnotation] = useState(null);
-  const [selectedMultipleAnnotations, setSelectedMultipleAnnotations] = useState(false);
+  const [selectedAnnotations, setSelectedAnnotations] = useState([]);
   const [canModify, setCanModify] = useState(false);
   const [focusedAnnotationStyle, setFocusedAnnotationStyle] = useState(null);
   const [isDatePickerOpen, setDatePickerOpen] = useState(false);
@@ -55,7 +55,7 @@ export default function useOnAnnotationPopupOpen() {
   const closePopup = useFocusOnClose(() => {
     dispatch(actions.closeElement(DataElements.ANNOTATION_POPUP));
     setFocusedAnnotation(null);
-    setSelectedMultipleAnnotations(false);
+    setSelectedAnnotations([]);
     setCanModify(false);
     setDatePickerOpen(false);
     setDatePickerMount(false);
@@ -119,33 +119,6 @@ export default function useOnAnnotationPopupOpen() {
       annotation.Subject === 'Signature';
   };
 
-  const handleSignatureWidget = async (annotation) => {
-    const signatureWidget = isSignatureWidget(annotation);
-    const annotationSignature = isAssociatedSignatureAnnotation(annotation);
-
-    if (signatureWidget && (annotation.getAssociatedSignatureAnnotation() || annotation.isSignedByAppearance())) {
-      widgetThatOpenedPopupRef.current = annotation;
-      const innerElement = annotation.getInnerElement().dataset.element;
-      if (innerElement) {
-        FocusStackManager.push(innerElement);
-      }
-      await autoFocusFirstButton();
-    } else if (annotationSignature) {
-      const allAnnotations = core.getAnnotationsList();
-      const associatedWidget = allAnnotations.find(
-        (a) => a instanceof Annotations.SignatureWidgetAnnotation && a.getAssociatedSignatureAnnotation() === annotation
-      );
-      if (associatedWidget) {
-        widgetThatOpenedPopupRef.current = associatedWidget;
-        const innerElement = associatedWidget.getInnerElement().dataset.element;
-        if (innerElement) {
-          FocusStackManager.push(innerElement);
-        }
-      }
-      await autoFocusFirstButton();
-    }
-  };
-
   const focusFirstPopupButton = () => {
     const popup = getRootNode().querySelector(`[data-element=${DataElements.ANNOTATION_POPUP}]`);
     if (popup) {
@@ -176,6 +149,32 @@ export default function useOnAnnotationPopupOpen() {
     setTimeout(() => observer.disconnect(), 2000);
   };
 
+  const focusSignaturePopup = (signatureWidget) => {
+    if (signatureWidget) {
+      widgetThatOpenedPopupRef.current = signatureWidget;
+      const innerElement = signatureWidget.getInnerElement().dataset.element;
+      if (innerElement) {
+        FocusStackManager.push(innerElement);
+      }
+    }
+    autoFocusFirstButton();
+  };
+
+  const handleSignatureWidget = (annotation) => {
+    const signatureWidget = isSignatureWidget(annotation);
+    const annotationSignature = isAssociatedSignatureAnnotation(annotation);
+
+    if (signatureWidget && (annotation.getAssociatedSignatureAnnotation() || annotation.isSignedByAppearance())) {
+      focusSignaturePopup(annotation);
+    } else if (annotationSignature) {
+      const allAnnotations = core.getAnnotationsList();
+      const associatedWidget = allAnnotations.find(
+        (a) => a instanceof Annotations.SignatureWidgetAnnotation && a.getAssociatedSignatureAnnotation() === annotation
+      );
+      focusSignaturePopup(associatedWidget);
+    }
+  };
+
   useEffect(() => {
     const onAnnotationSelected = (annotations, action) => {
       if (annotations.length === 0 || annotations[0].ToolName === ToolNames.CROP || annotations[0].ToolName === ToolNames.SNIPPING) {
@@ -191,10 +190,10 @@ export default function useOnAnnotationPopupOpen() {
           setFocusedAnnotation(annotations[0]);
         }
 
-        const selectedAnnotations = core.getSelectedAnnotations();
-        setSelectedMultipleAnnotations(selectedAnnotations.length > 1);
+        const selectedAnnotations = core.getSelectedAnnotations(activeDocumentViewerKey);
+        setSelectedAnnotations(selectedAnnotations);
 
-        const canModifyAll = selectedAnnotations.every((annotation) => core.canModify(annotation));
+        const canModifyAll = selectedAnnotations.every((annotation) => core.canModify(annotation, activeDocumentViewerKey));
         setCanModify(canModifyAll);
 
         const hasFormFieldAnnotation = selectedAnnotations.some((annotation) => annotation instanceof Annotations.WidgetAnnotation);
@@ -231,7 +230,7 @@ export default function useOnAnnotationPopupOpen() {
 
   useEffect(() => {
     const onAnnotationChanged = (annotations, action) => {
-      if (!core.isAnnotationSelected(focusedAnnotation) || annotations.length === 0) {
+      if (!core.isAnnotationSelected(focusedAnnotation, activeDocumentViewerKey) || annotations.length === 0) {
         return;
       }
 
@@ -259,9 +258,9 @@ export default function useOnAnnotationPopupOpen() {
       // (for example selectAnnotations() followed by enableReadOnlyMode() in the same task).
       const selectedAnnotations = core.getSelectedAnnotations(activeDocumentViewerKey);
       if (selectedAnnotations.length > 0) {
-        setCanModify(selectedAnnotations.every((annotation) => core.canModify(annotation)));
+        setCanModify(selectedAnnotations.every((annotation) => core.canModify(annotation, activeDocumentViewerKey)));
       } else if (focusedAnnotation) {
-        setCanModify(core.canModify(focusedAnnotation));
+        setCanModify(core.canModify(focusedAnnotation, activeDocumentViewerKey));
       }
     };
 
@@ -344,7 +343,7 @@ export default function useOnAnnotationPopupOpen() {
 
   return {
     focusedAnnotation,
-    selectedMultipleAnnotations,
+    selectedAnnotations,
     canModify,
     focusedAnnotationStyle,
     isDatePickerOpen,

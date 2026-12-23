@@ -21,11 +21,13 @@ jest.mock('helpers/getPopupPosition', () => ({
 }));
 
 jest.mock('./AnnotationPopup', () => {
-  function MockAnnotationPopup({ onClearAppearanceSignature, showEditStyleButton, toggleStylePanel, popupRef, position, isVisible }) {
+  function MockAnnotationPopup({ buttons, popupRef, position, isVisible }) {
+    const clearSignatureButton = buttons.find(({ dataElement }) => dataElement === 'annotationClearSignatureButton');
+    const styleButton = buttons.find(({ dataElement }) => dataElement === 'annotationStyleEditButton');
     return (
       <div ref={popupRef} data-testid="popup" data-left={position.left} data-top={position.top} data-visible={String(isVisible)}>
-        <button onClick={onClearAppearanceSignature}>Clear signature</button>
-        {showEditStyleButton && <button onClick={toggleStylePanel}>Style</button>}
+        <button onClick={clearSignatureButton?.onClick}>Clear signature</button>
+        {styleButton && <button onClick={styleButton.onClick}>Style</button>}
       </div>
     );
   }
@@ -74,6 +76,10 @@ describe('AnnotationPopupContainer', () => {
     signatureWidget.PageNumber = 1;
     signatureWidget.ToolName = '';
     signatureWidget.Measure = false;
+    Object.defineProperty(signatureWidget, 'fieldFlags', {
+      configurable: true,
+      value: { get: () => false },
+    });
     signatureWidget.isContentEditPlaceholder = () => false;
     signatureWidget.isSignedByAppearance = () => true;
     signatureWidget.clearSignature = jest.fn();
@@ -99,7 +105,6 @@ describe('AnnotationPopupContainer', () => {
     const renderComponent = render(
       <AnnotationPopupContainer
         focusedAnnotation={focusedAnnotation}
-        selectedMultipleAnnotations={false}
         canModify
         focusedAnnotationStyle={null}
         isDatePickerOpen={false}
@@ -186,7 +191,6 @@ describe('AnnotationPopupContainer with redux state', () => {
 
   const getProps = (overrides = {}) => ({
     focusedAnnotation: createAnnotation(),
-    selectedMultipleAnnotations: false,
     canModify: true,
     focusedAnnotationStyle: null,
     isDatePickerOpen: false,

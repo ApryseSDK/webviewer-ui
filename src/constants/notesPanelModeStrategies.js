@@ -1,8 +1,10 @@
 import { OfficeEditorEditMode } from 'constants/officeEditor';
 import { SpreadsheetEditorEditMode } from 'constants/spreadsheetEditor';
 import DataElements from 'constants/dataElement';
+import { mapAnnotationToKey, annotationMapKeys } from 'constants/map';
 import {
   BASE_SORT_STRATEGIES,
+  getCustomSortStrategyKeys,
   NotesPanelSortStrategy,
   OFFICE_EDITOR_SORT_STRATEGIES,
   SPREADSHEET_EDITOR_SORT_STRATEGIES,
@@ -22,6 +24,28 @@ export const NotesPanelMode = {
 
 // Precomputed so the returned array identity is stable across renders.
 const BASE_SORT_STRATEGIES_WITH_NUMBER = [...BASE_SORT_STRATEGIES, NotesPanelSortStrategy.NUMBER];
+
+const areKeyListsEqual = (a, b) => a.length === b.length && a.every((key, i) => key === b[i]);
+
+// Maps a mode's built-in keys array to the last merged result:
+//   { customKeysUsed: the custom keys that were appended, mergedKeys: [...builtInKeys, ...customKeysUsed] }
+// This lets withCustomKeys return the same array identity across renders while the custom keys are unchanged.
+const mergedSortStrategyKeysCache = new WeakMap();
+const withCustomKeys = (builtInKeys) => {
+  const currentCustomKeys = getCustomSortStrategyKeys();
+  if (!currentCustomKeys || currentCustomKeys.length === 0) {
+    return builtInKeys;
+  }
+
+  const cachedMerge = mergedSortStrategyKeysCache.get(builtInKeys);
+  if (cachedMerge && areKeyListsEqual(cachedMerge.customKeysUsed, currentCustomKeys)) {
+    return cachedMerge.mergedKeys;
+  }
+
+  const mergedKeys = [...builtInKeys, ...currentCustomKeys];
+  mergedSortStrategyKeysCache.set(builtInKeys, { customKeysUsed: [...currentCustomKeys], mergedKeys });
+  return mergedKeys;
+};
 
 // Neutral defaults so every mode satisfies the full contract. Call sites invoke
 // these methods unconditionally, so keeping the contract total guarantees they
@@ -44,7 +68,10 @@ const baseModeStrategy = {
   showMultiSelectButton: () => true,
   // Sort strategy keys offered by the header sort dropdown.
   getSortStrategyKeys: ({ isAnnotationNumberingEnabled } = {}) =>
-    isAnnotationNumberingEnabled ? BASE_SORT_STRATEGIES_WITH_NUMBER : BASE_SORT_STRATEGIES,
+    withCustomKeys(isAnnotationNumberingEnabled ? BASE_SORT_STRATEGIES_WITH_NUMBER : BASE_SORT_STRATEGIES),
+  // Whether the annotation's annotationMapKeys key (see mapAnnotationToKey) may be listed as a note in the given panel.
+  // Generic eligibility rules live in notesPanelAnnotationEligibility.
+  isAnnotationKeyEligible: () => true,
   // Whether an editor's current mode prevents replying to this annotation.
   isReplyViewOnly: () => false,
   // Whether the local autosave workflow applies to this reply.
@@ -66,6 +93,18 @@ const defaultModeStrategy = {
 // "officeEditor" mode overrides only the methods it actually cares about.
 const officeEditorModeStrategy = {
   ...baseModeStrategy,
+  // The comment panel lists only Office comments and the review panel only tracked changes.
+  isAnnotationKeyEligible: ({ annotation, dataElement } = {}) => {
+    const isCommentPanel = dataElement === DataElements.OFFICE_EDITOR_COMMENT_PANEL;
+    const isReviewPanel = dataElement === DataElements.OFFICE_EDITOR_REVIEW_PANEL;
+    if (!isCommentPanel && !isReviewPanel) {
+      return false;
+    }
+    const annotationKey = mapAnnotationToKey(annotation);
+    return isCommentPanel
+      ? annotationKey === annotationMapKeys.OFFICE_EDITOR_COMMENT
+      : annotationKey === annotationMapKeys.TRACKED_CHANGE;
+  },
   isReplyViewOnly: ({ isOfficeEditorCommentAnnotation, officeEditorEditMode } = {}) =>
     isOfficeEditorCommentAnnotation && (
       officeEditorEditMode === OfficeEditorEditMode.VIEW_ONLY || officeEditorEditMode === OfficeEditorEditMode.PREVIEW
@@ -103,7 +142,7 @@ const officeEditorModeStrategy = {
   isSortDisabled: ({ officeEditorEditMode } = {}) =>
     officeEditorModeStrategy.isReviewPreviewOn({ officeEditorEditMode }),
   showMultiSelectButton: () => false,
-  getSortStrategyKeys: () => OFFICE_EDITOR_SORT_STRATEGIES,
+  getSortStrategyKeys: () => withCustomKeys(OFFICE_EDITOR_SORT_STRATEGIES),
 };
 
 // "spreadsheet" mode overrides its own footer and view-only behavior.
@@ -132,7 +171,7 @@ const spreadsheetEditorModeStrategy = {
     !isMultiSelectMode
     && spreadsheetEditorEditMode !== SpreadsheetEditorEditMode.VIEW_ONLY
     && dataElement === DataElements.SPREADSHEET_EDITOR_COMMENT_PANEL,
-  getSortStrategyKeys: () => SPREADSHEET_EDITOR_SORT_STRATEGIES,
+  getSortStrategyKeys: () => withCustomKeys(SPREADSHEET_EDITOR_SORT_STRATEGIES),
 };
 
 const notesPanelModeStrategies = {

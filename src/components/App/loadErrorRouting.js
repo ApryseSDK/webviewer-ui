@@ -22,3 +22,18 @@ export const shouldHandleLoadError = (documentViewerId, core, documentViewerKey)
   const currentDocumentViewer = core.getDocumentViewer?.();
   return hasDocumentViewerId([currentDocumentViewer], documentViewerId);
 };
+
+export const getLoadErrorMessage = (errorPayload) => {
+  const normalizedError = errorPayload?.error ?? errorPayload;
+  const resolvedMessage = normalizedError?.message ?? normalizedError;
+
+  if (normalizedError?.type === 'SpreadsheetEditorLoadError') {
+    return 'message.loadError';
+  }
+  if (typeof resolvedMessage === 'string') {
+    return resolvedMessage.includes('File does not exist') ? 'message.notSupported' : resolvedMessage;
+  }
+  if (normalizedError?.type === 'InvalidPDF') {
+    return 'message.badDocument';
+  }
+};

@@ -126,6 +126,13 @@ export const getTextPopupPositionBasedOn = (allQuads, popup, documentViewerKey =
   return { left, top };
 };
 
+const isStickyNoteAnnotation = (annotation) => annotation instanceof window.Core.Annotations.StickyAnnotation;
+
+// A plain NoRotate annotation (not a sticky note, which has its own handling below) cancels the page
+// rotation when drawn (see AnnotationManager#setupNoZoomContext's standalone NoRotate branch), so its
+// box stays screen-aligned instead of rotating with the page.
+const isPlainNoRotateAnnotation = (annotation) => !!annotation['NoRotate'] && !isStickyNoteAnnotation(annotation);
+
 export const getAnnotationPosition = (annotation, documentViewerKey = 1) => {
   if (!annotation || typeof annotation.getPageNumber !== 'function') {
     return { topLeft: null, bottomRight: null };
@@ -143,18 +150,35 @@ export const getAnnotationPosition = (annotation, documentViewerKey = 1) => {
   }
 
   const { left, top, right, bottom } = getAnnotationPageCoordinates(annotation, documentViewerKey);
-  const topLeft = convertPageCoordinatesToWindowCoordinates(left, top, pageNumber, documentViewerKey);
-  const bottomRight = convertPageCoordinatesToWindowCoordinates(right, bottom, pageNumber, documentViewerKey);
+
+  // The anchor corner still follows the page's full rotation (that's how the annotation's draw origin
+  // is placed), but a plain NoRotate annotation's box extent is measured directly from its page-space
+  // size scaled by zoom, since the box itself never rotates with the page or viewer.
+  const isNote = isStickyNoteAnnotation(annotation);
+  let topLeft;
+  let bottomRight;
+  if (isPlainNoRotateAnnotation(annotation)) {
+    topLeft = convertPageCoordinatesToWindowCoordinates(left, top, pageNumber, documentViewerKey);
+    const zoom = core.getZoom(documentViewerKey);
+    bottomRight = (topLeft && Number.isFinite(zoom)) ? {
+      x: topLeft.x + (right - left) * zoom,
+      y: topLeft.y + (bottom - top) * zoom,
+    } : null;
+  } else {
+    topLeft = convertPageCoordinatesToWindowCoordinates(left, top, pageNumber, documentViewerKey);
+    bottomRight = convertPageCoordinatesToWindowCoordinates(right, bottom, pageNumber, documentViewerKey);
+  }
+
   if (!hasValidBounds({ topLeft, bottomRight })) {
     return { topLeft: null, bottomRight: null };
   }
 
   if (annotation['NoZoom']) {
-    const isNote = annotation instanceof window.Core.Annotations.StickyAnnotation;
     const rect = annotation.getRect();
     const width = isNote ? window.Core.Annotations.StickyAnnotation['SIZE'] : rect.getWidth();
     const height = isNote ? window.Core.Annotations.StickyAnnotation['SIZE'] : rect.getHeight();
-    const rotation = core.getCompleteRotation(annotation.PageNumber, documentViewerKey);
+    // A plain NoRotate annotation's box stays screen-aligned, so always take the rotation === 0 path below.
+    const rotation = isPlainNoRotateAnnotation(annotation) ? 0 : core.getCompleteRotation(annotation.PageNumber, documentViewerKey);
     if (rotation === 0) {
       bottomRight.x = topLeft.x + width;
       bottomRight.y = topLeft.y + height;
@@ -204,10 +228,13 @@ const getAnnotationPageCoordinates = (annotation, documentViewerKey = 1) => {
   const rect = getWidgetNormalizedRect(annotation);
   let { x1: left, y1: top, x2: right, y2: bottom } = rect;
 
-  const isNote = annotation instanceof window.Core.Annotations.StickyAnnotation;
+  const isNote = isStickyNoteAnnotation(annotation);
   const noteAdjustment = window.Core.Annotations.StickyAnnotation['SIZE'];
 
-  const rotation = core.getCompleteRotation(annotation.PageNumber, documentViewerKey);
+  // A plain NoRotate annotation's box stays axis-aligned and should not be swapped as if it rotated with
+  // the page. Sticky notes are always NoRotate but keep their existing rotation-aware adjustment below,
+  // which getAnnotationPosition's anchor/extent handling does not touch.
+  const rotation = isPlainNoRotateAnnotation(annotation) ? 0 : core.getCompleteRotation(annotation.PageNumber, documentViewerKey);
   if (rotation === 1) {
     [top, bottom] = [bottom, top];
     if (isNote) {

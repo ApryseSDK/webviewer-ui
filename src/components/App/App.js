@@ -78,7 +78,7 @@ import useWidgetHighlightingSync from 'hooks/useWidgetHighlightingSync';
 import useViewportRelativeAnnotationPositioningSync from 'hooks/useViewportRelativeAnnotationPositioningSync';
 import { useTranslation } from 'react-i18next';
 import { onOfficeEditorCommentAdded } from 'src/event-listeners';
-import { shouldHandleLoadError } from './loadErrorRouting';
+import { getLoadErrorMessage, shouldHandleLoadError } from './loadErrorRouting';
 import StreamingErrorToast from './StreamingErrorToast';
 import useStreamingErrorToast from 'hooks/useStreamingErrorToast';
 import ToastContainerContext from './ToastContainerContext';
@@ -408,27 +408,10 @@ const App = ({ removeEventHandlers, initialDirection, instanceRootNode }) => {
         return;
       }
 
-      // The LOAD_ERROR event always represents a load error.
-      let errorTitle = 'message.loadError';
-      const normalizedError = errorPayload?.error ?? errorPayload;
-      const resolvedMessage = normalizedError?.message ?? normalizedError;
-
-      let errorMessage;
-
-      if (typeof resolvedMessage === 'string') {
-        errorMessage = resolvedMessage;
-
-        // provide a more specific error message
-        if (errorMessage.includes('File does not exist')) {
-          errorMessage = 'message.notSupported';
-        }
-      } else if (normalizedError?.type === 'InvalidPDF') {
-        errorMessage = 'message.badDocument';
-      }
-
+      const errorMessage = getLoadErrorMessage(errorPayload);
       dispatch(actions.closeLoadingScreen());
       if (errorMessage) {
-        dispatch(actions.showErrorMessage(errorMessage, errorTitle));
+        dispatch(actions.showErrorMessage(errorMessage, 'message.loadError'));
       }
     };
 

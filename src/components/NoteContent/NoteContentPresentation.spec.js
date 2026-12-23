@@ -88,6 +88,11 @@ describe('NoteContent presentation', () => {
     expect(container).toHaveTextContent('Before https://example.com after');
   });
 
+  it.each(['see foo@bar.com.', 'see foo@bar.com', 'see foo@bar.com x'])('should render the text after a trailing link unchanged: %s', (contents) => {
+    const { container } = renderNote({ contents });
+    expect(container.textContent).toBe(contents);
+  });
+
   it('honors skipAutoLink and collapse settings, including tracked-change label', () => {
     const annotation = { TrackedChangeType: 1, FillColor: { toString: () => TRACKED_CHANGE_HEX } };
     const { rerender, container } = renderNote({

@@ -1,21 +1,17 @@
 import React, { useState, useEffect, useRef, useCallback, useLayoutEffect } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import PropTypes from 'prop-types';
-import { saveAs } from 'file-saver';
 
 import useCore from 'hooks/useCore';
 import useInstanceDebouncedCallback from 'hooks/useInstanceDebouncedCallback';
 import useAnnotationPopupPosition from 'hooks/useAnnotationPopupPosition';
-import applyRedactions from 'helpers/applyRedactions';
-import { isMobile, isIE } from 'helpers/device';
 import { getOpenedWarningModal, getOpenedColorPicker, getDatePicker } from 'helpers/getElements';
-import getGroupedLinkAnnotations from 'helpers/getGroupedLinkAnnotations';
-import getHashParameters from 'helpers/getHashParameters';
+import getAnnotationPopupButtons from 'helpers/getAnnotationPopupButtons';
 import useOnClickOutside from 'hooks/useOnClickOutside';
 import actions from 'actions';
 import selectors from 'selectors';
 import DataElements from 'constants/dataElement';
-import getRootNode from 'helpers/getRootNode';
+import getRootNode, { getShadowRootFromNode } from 'helpers/getRootNode';
 import FocusStackManager from 'helpers/focusStackManager';
 import { ITEM_RENDER_PREFIXES } from 'constants/customizationVariables';
 import AnnotationPopup from './AnnotationPopup';
@@ -35,7 +31,7 @@ const resetFocusStackToAnnotation = (annotation) => {
 
 const propTypes = {
   focusedAnnotation: PropTypes.object,
-  selectedMultipleAnnotations: PropTypes.bool,
+  selectedAnnotations: PropTypes.array,
   canModify: PropTypes.bool,
   focusedAnnotationStyle: PropTypes.object,
   isDatePickerOpen: PropTypes.bool,
@@ -51,7 +47,7 @@ const propTypes = {
 
 const AnnotationPopupContainer = ({
   focusedAnnotation,
-  selectedMultipleAnnotations,
+  selectedAnnotations = [],
   canModify,
   focusedAnnotationStyle,
   isDatePickerOpen,
@@ -105,22 +101,6 @@ const AnnotationPopupContainer = ({
   const sixtyFramesPerSecondIncrement = 16;
   // on tablet, the behaviour will be like on desktop, including being draggable
 
-  const toggleStylePanel = () => {
-    if (!isStylePanelOpen && !isStylePanelDisabled && !stylePanelInFlyout) {
-      dispatch(actions.openElement(DataElements.STYLE_PANEL));
-    }
-    if (stylePanelInFlyout) {
-      if (isStylePanelFlyoutOpen) {
-        dispatch(actions.closeElement(stylePanelInFlyout.dataElement));
-      } else {
-        dispatch(actions.openFlyout(stylePanelInFlyout.dataElement, 'annotationStyleEditButton'));
-      }
-    }
-    if (!stylePanelInFlyout) {
-      closePopupForStylePanel();
-    }
-  };
-
   useOnClickOutside(
     popupRef,
     useCallback((e) => {
@@ -173,30 +153,6 @@ const AnnotationPopupContainer = ({
     }
   }, [isOpen, isRichTextPopupOpen]);
 
-  /* VIEW FILE */
-  const wvServer = !!getHashParameters('webviewerServerURL', null);
-  const acceptFormats = wvServer ? window.Core.SupportedFileFormats.SERVER : window.Core.SupportedFileFormats.CLIENT;
-  const showViewFileButton = focusedAnnotation instanceof Annotations.FileAttachmentAnnotation && isMultiTab
-    && acceptFormats.includes(window.Core.mimeTypeToExtension[focusedAnnotation.getFileMetadata().mimeType]);
-
-  const onViewFile = useCallback(async () => {
-    if (!tabManager || !isMultiTab) {
-      return console.warn('Can\'t open file in non-multi-tab mode');
-    }
-    const metaData = focusedAnnotation.getFileMetadata();
-    const fileAttachmentTab = tabs.find((tab) => tab.options.filename === metaData.filename);
-    if (fileAttachmentTab) { // If already opened once
-      await tabManager.setActiveTab(fileAttachmentTab.id, true);
-      return;
-    }
-    await tabManager.addTab(await focusedAnnotation.getFileData(), {
-      extension: window.Core.mimeTypeToExtension[metaData.mimeType],
-      filename: metaData.filename,
-      saveCurrentActiveTabState: true,
-      setActive: true,
-    });
-  }, [tabManager, focusedAnnotation, tabs, isMultiTab]);
-
   useEffect(() => {
     const popup = popupRef.current;
     if (!popup) {
@@ -244,65 +200,6 @@ const AnnotationPopupContainer = ({
     return null;
   }
 
-  /* COMMENT / DATE */
-  const selectedAnnotations = core.getSelectedAnnotations(activeDocumentViewerKey);
-  const numberOfSelectedAnnotations = selectedAnnotations.length;
-  const multipleAnnotationsSelected = numberOfSelectedAnnotations > 1;
-  const isFreeTextAnnot = focusedAnnotation instanceof Annotations.FreeTextAnnotation;
-  const isDateFreeTextCanEdit = isFreeTextAnnot && !!focusedAnnotation.getDateFormat() && core.canModifyContents(focusedAnnotation, activeDocumentViewerKey);
-  const numberOfGroups = core.getNumberOfGroups(selectedAnnotations, activeDocumentViewerKey);
-  const canGroup = numberOfGroups > 1;
-  const canUngroup = numberOfGroups === 1 && numberOfSelectedAnnotations > 1 && isFocusedAnnotationSelected;
-  const isAppearanceSignature =
-    focusedAnnotation instanceof Annotations.SignatureWidgetAnnotation
-    && focusedAnnotation.isSignedByAppearance();
-
-  const showCommentButton = (
-    (!isNotesPanelDisabled || !isInlineCommentingDisabled)
-    && (!multipleAnnotationsSelected || (multipleAnnotationsSelected && !isFocusedAnnotationSelected))
-    && focusedAnnotation.ToolName !== ToolNames.CROP
-    && !includesFormFieldAnnotation
-    && !focusedAnnotation.isContentEditPlaceholder()
-    && !isAppearanceSignature
-  );
-
-  const onCommentAnnotation = () => {
-    if (isDateFreeTextCanEdit) {
-      setDatePickerOpen(true);
-      return;
-    }
-
-    dispatch(actions.closeElement('searchPanel'));
-    dispatch(actions.closeElement('redactionPanel'));
-    const contentEditManager = core.getContentEditManager(activeDocumentViewerKey);
-    if (contentEditManager.isInContentEditMode()) {
-      dispatch(actions.closeElement('textEditingPanel'));
-      contentEditManager.endContentEditMode();
-    }
-
-    dispatch(actions.triggerNoteEditing());
-    if (isInlineCommentingDisabled) {
-      dispatch(actions.openElement(DataElements.NOTES_PANEL));
-      dispatch(actions.closeElement(DataElements.ANNOTATION_POPUP));
-    } else {
-      if (!isNotesPanelOpen) {
-        dispatch(actions.openElement(DataElements.INLINE_COMMENT_POPUP));
-      }
-      closePopup();
-    }
-  };
-
-  /* ALIGN */
-  const showAlignButton = (
-    canModify
-    && multipleAnnotationsSelected
-  );
-
-  const onOpenAlignmentModal = () => {
-    dispatch(actions.openElement(DataElements.ANNOTATION_ALIGNMENT_POPUP));
-    closePopup();
-  };
-
   const handleDateChange = (text) => {
     annotManager.setNoteContents(focusedAnnotation, text);
     annotManager.updateAnnotation(focusedAnnotation);
@@ -312,248 +209,74 @@ const AnnotationPopupContainer = ({
     setDatePickerMount(isDatePickerShowed);
   };
 
-  /* EDIT STYLE */
-  const hasStyle = !!focusedAnnotationStyle && Object.keys(focusedAnnotationStyle).length > 0;
-
-  const toolsWithNoStyling = [
-    ToolNames.CROP,
-    ToolNames.VIDEO_REDACTION,
-    ToolNames.VIDEO_AND_AUDIO_REDACTION,
-    ToolNames.AUDIO_REDACTION,
-  ];
-
-  const showEditStyleButton = (
-    canModify
-    && hasStyle
-    && (stylePanelInFlyout || !isStylePanelDisabled)
-    && (!multipleAnnotationsSelected || canUngroup || (multipleAnnotationsSelected && !isFocusedAnnotationSelected))
-    && !toolsWithNoStyling.includes(focusedAnnotation.ToolName)
-    && !focusedAnnotation.isContentEditPlaceholder()
-    && !isAppearanceSignature
-    && !(focusedAnnotation instanceof Annotations.PushButtonWidgetAnnotation)
-  );
-
-  /* EDIT CONTENT */
-  const showContentEditButton =
-    focusedAnnotation.isContentEditPlaceholder()
-    && focusedAnnotation.getContentEditType() === window.Core.ContentEdit.Types.TEXT;
-
-  const onEditContent = async () => {
-    annotManager.trigger('annotationDoubleClicked', focusedAnnotation);
-
-    dispatch(actions.closeElement(DataElements.ANNOTATION_POPUP));
-  };
-
-  const onClearAppearanceSignature = () => {
-    focusedAnnotation.clearSignature(annotManager);
-    resetFocusStackToAnnotation(focusedAnnotation);
-    closePopup();
-  };
-
-  /* REDACTION */
-  const redactionEnabled = core.isAnnotationRedactable(focusedAnnotation, activeDocumentViewerKey);
-  const showRedactionButton = redactionEnabled && !multipleAnnotationsSelected && !includesFormFieldAnnotation;
-
-  const onApplyRedaction = () => {
-    dispatch(applyRedactions(focusedAnnotation, undefined, activeDocumentViewerKey));
-    dispatch(actions.closeElement(DataElements.ANNOTATION_POPUP));
-  };
-
-  /* GROUP / UNGROUP */
-  const primaryAnnotation = selectedAnnotations.find((selectedAnnotation) => !selectedAnnotation.InReplyTo);
-
-  const showGroupButton =
-    canModify
-    && isFocusedAnnotationSelected
-    && canGroup
-    && !includesFormFieldAnnotation;
-
-  const onGroupAnnotations = () => {
-    core.groupAnnotations(primaryAnnotation, selectedAnnotations, activeDocumentViewerKey);
-  };
-
-  const showUngroupButton = canUngroup;
-
-  const onUngroupAnnotations = () => {
-    core.ungroupAnnotations(selectedAnnotations, activeDocumentViewerKey);
-  };
-
-  /* FORM FIELD */
   const formFieldCreationManager = core.getFormFieldCreationManager(activeDocumentViewerKey);
   const isInFormFieldCreationMode = formFieldCreationManager.isInFormFieldCreationMode();
-  const showFormFieldButton = includesFormFieldAnnotation
-    && isInFormFieldCreationMode
-    && !(focusedAnnotation instanceof Annotations.PushButtonWidgetAnnotation);
-
-  const onOpenFormField = () => {
-    closePopup();
-    dispatch(actions.openElement(DataElements.FORM_FIELD_PANEL));
-  };
-
-  /* CLEAR APPEARANCE SIGNATURE */
-  const showClearSignatureButton = canModify && isAppearanceSignature && !showFormFieldButton;
-  /* DELETE ANNOTATION */
-  const showDeleteButton = canModify && !showClearSignatureButton;
-
-  const onDeleteAnnotation = () => {
-    if (isFocusedAnnotationSelected) {
-      core.deleteAnnotations(core.getSelectedAnnotations(activeDocumentViewerKey), undefined, activeDocumentViewerKey);
-    } else {
-      core.deleteAnnotations([focusedAnnotation], undefined, activeDocumentViewerKey);
-    }
-    closePopup();
-  };
-
-  /* LINK ANNOTATION */
-  const toolsThatCantHaveLinks = [
-    ToolNames.CROP,
-    ToolNames.SIGNATURE,
-    ToolNames.REDACTION,
-    ToolNames.REDACTION2,
-    ToolNames.REDACTION3,
-    ToolNames.REDACTION4,
-    ToolNames.STICKY,
-    ToolNames.STICKY2,
-    ToolNames.STICKY3,
-    ToolNames.STICKY4,
-  ];
-
-  const showLinkButton = (
-    canModify
-    && !toolsThatCantHaveLinks.includes(focusedAnnotation.ToolName)
-    && !includesFormFieldAnnotation
-    && !focusedAnnotation.isContentEditPlaceholder()
-    // TODO(Adam): Update this once SoundAnnotation tool is created.
-    && !(focusedAnnotation instanceof Annotations.SoundAnnotation)
-    && !isAppearanceSignature
-  );
-
-  const showCalibrateButton =
-    canModify
-    && focusedAnnotation.Measure
-    && focusedAnnotation instanceof Annotations.LineAnnotation;
-
-  const onOpenCalibration = () => {
-    dispatch(actions.closeElement(DataElements.ANNOTATION_POPUP));
-    dispatch(actions.openElement(DataElements.CALIBRATION_MODAL));
-  };
-
-  const linkAnnotationToURL = () => {
-    if (hasAssociatedLink) {
-      const annotationsToUnlink = isFocusedAnnotationSelected ? selectedAnnotations : [focusedAnnotation];
-      annotationsToUnlink.forEach((annot) => {
-        const linkAnnotations = getGroupedLinkAnnotations(annot);
-        linkAnnotations.forEach((linkAnnot, index) => {
-          annotManager.ungroupAnnotations([linkAnnot]);
-          if (annot instanceof Annotations.TextHighlightAnnotation && annot.Opacity === 0 && index === 0) {
-            annotManager.deleteAnnotations([annot, linkAnnot], null, true);
-          } else {
-            annotManager.deleteAnnotation(linkAnnot, null, true);
-          }
-        });
-      });
-      closePopup();
-    } else {
-      dispatch(actions.openElement(DataElements.LINK_MODAL));
-    }
-  };
-
-  /* DOWNLOAD FILE ATTACHMENT */
-  const showFileDownloadButton = focusedAnnotation instanceof Annotations.FileAttachmentAnnotation;
-
-  const downloadFileAttachment = async (annot) => {
-    // no need to check that annot is of type file annot as the check is done in the JSX
-    const { fileData, fileName } = await annot.getFullFileMetadata();
-    saveAs(fileData, fileName);
-  };
-
-  /* AUDIO ANNOTATION */
-  const showAudioPlayButton = (
-    !isIE &&
-    !selectedMultipleAnnotations &&
-    focusedAnnotation instanceof Annotations.SoundAnnotation &&
-    focusedAnnotation.hasAudioData()
-  );
 
   const isNotesPanelOpenOrActive = isNotesPanelOpen
     || (notesInLeftPanel && leftPanelOpen && activeLeftPanel === 'notesPanel')
     || isAnyCustomPanelOpen
     || isInFormFieldCreationMode;
 
-  const handlePlaySound = (annotation) => {
-    dispatch(actions.setActiveSoundAnnotation(annotation));
-    dispatch(actions.triggerResetAudioPlaybackPosition(true));
-    dispatch(actions.openElement('audioPlaybackPopup'));
-  };
+  const isFreeText =
+      focusedAnnotation instanceof window.Core.Annotations.FreeTextAnnotation &&
+      (focusedAnnotation.getIntent() === window.Core.Annotations.FreeTextAnnotation.Intent.FreeText ||
+        focusedAnnotation.getIntent() === window.Core.Annotations.FreeTextAnnotation.Intent.FreeTextCallout);
+  const activeRoot = getShadowRootFromNode(document.activeElement);
+  const popupRoot = getShadowRootFromNode(popupRef.current);
+  const isInstanceActive = !window.isApryseWebViewerWebComponent || Boolean(popupRoot && activeRoot === popupRoot);
+  const isFocusTrapLocked = isOpen && isInstanceActive && !isRichTextPopupOpen && !isNotesPanelOpenOrActive && !isLinkModalOpen && !isWarningModalOpen && !isFreeText && !isContextMenuPopupOpen;
+  const datePickerOverlay = isDatePickerOpen ? {
+    type: DataElements.DATE_PICKER_CONTAINER,
+    annotation: focusedAnnotation,
+    onChange: handleDateChange,
+    onShow: onDatePickerShow,
+  } : null;
+  const calibrationPopupOverlay = isCalibrationPopupOpen ? {
+    type: DataElements.CALIBRATION_POPUP,
+    annotation: focusedAnnotation,
+  } : null;
+  const activeOverlay = datePickerOverlay || calibrationPopupOverlay;
+  const buttons = getAnnotationPopupButtons({
+    focusedAnnotation,
+    selectedAnnotations,
+    focusedAnnotationStyle,
+    canModify,
+    isFocusedAnnotationSelected,
+    isRightClickMenu: isRightClickAnnotationPopupEnabled,
+    hasAssociatedLink,
+    includesFormFieldAnnotation,
+    isNotesPanelDisabled,
+    isInlineCommentingDisabled,
+    isNotesPanelOpen,
+    isMultiTab,
+    tabManager,
+    tabs,
+    isStylePanelOpen,
+    isStylePanelDisabled,
+    stylePanelInFlyout,
+    isStylePanelFlyoutOpen,
+    isInFormFieldCreationMode,
+    core,
+    dispatch,
+    closePopup,
+    closePopupForStylePanel,
+    setDatePickerOpen,
+    resetFocusStackToAnnotation,
+    activeDocumentViewerKey,
+  });
 
   return (
     <AnnotationPopup
-      isMobile={isMobile()}
-      isIE={isIE}
       isOpen={isOpen}
       isRightClickMenu={isRightClickAnnotationPopupEnabled}
-      isNotesPanelOpenOrActive={isNotesPanelOpenOrActive}
-      isRichTextPopupOpen={isRichTextPopupOpen}
-      isLinkModalOpen={isLinkModalOpen}
-      isWarningModalOpen={isWarningModalOpen}
-      isContextMenuPopupOpen={isContextMenuPopupOpen}
+      isFocusTrapLocked={isFocusTrapLocked}
       isVisible={isVisible}
 
       popupRef={popupRef}
       position={position}
-      focusedAnnotation={focusedAnnotation}
-      multipleAnnotationsSelected={multipleAnnotationsSelected}
 
-      showViewFileButton={showViewFileButton}
-      onViewFile={onViewFile}
-
-      showCommentButton={showCommentButton}
-      onCommentAnnotation={onCommentAnnotation}
-      isDateFreeTextCanEdit={isDateFreeTextCanEdit}
-      isDatePickerOpen={isDatePickerOpen}
-      handleDateChange={handleDateChange}
-      onDatePickerShow={onDatePickerShow}
-      isCalibrationPopupOpen={isCalibrationPopupOpen}
-
-      showEditStyleButton={showEditStyleButton}
-      showContentEditButton={showContentEditButton}
-      onEditContent={onEditContent}
-
-      showClearSignatureButton={showClearSignatureButton}
-      onClearAppearanceSignature={onClearAppearanceSignature}
-
-      showRedactionButton={showRedactionButton}
-      onApplyRedaction={onApplyRedaction}
-
-      showGroupButton={showGroupButton}
-      onGroupAnnotations={onGroupAnnotations}
-      showUngroupButton={showUngroupButton}
-      onUngroupAnnotations={onUngroupAnnotations}
-
-      showFormFieldButton={showFormFieldButton}
-      onOpenFormField={onOpenFormField}
-
-      showDeleteButton={showDeleteButton}
-      onDeleteAnnotation={onDeleteAnnotation}
-
-      showLinkButton={showLinkButton}
-      hasAssociatedLink={hasAssociatedLink}
-      linkAnnotationToURL={linkAnnotationToURL}
-
-      showFileDownloadButton={showFileDownloadButton}
-      downloadFileAttachment={downloadFileAttachment}
-
-      showAudioPlayButton={showAudioPlayButton}
-      handlePlaySound={handlePlaySound}
-
-      showCalibrateButton={showCalibrateButton}
-      onOpenCalibration={onOpenCalibration}
-
-      toggleStylePanel={toggleStylePanel}
-      isStylePanelOpen={isStylePanelOpen}
-
-      showAlignButton={showAlignButton}
-      onOpenAlignmentModal={onOpenAlignmentModal}
+      buttons={buttons}
+      activeOverlay={activeOverlay}
     />
   );
 };
