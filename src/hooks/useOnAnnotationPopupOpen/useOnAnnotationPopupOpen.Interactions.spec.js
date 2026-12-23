@@ -4,6 +4,7 @@ import { act, renderHook } from '@testing-library/react-hooks';
 import { fireEvent } from '@testing-library/react';
 import initialState from 'src/redux/initialState';
 import DataElements from 'constants/dataElement';
+import FocusStackManager from 'helpers/focusStackManager';
 import useOnAnnotationPopupOpen, { SCROLL_REPOSITION_DEBOUNCE_MS } from './useOnAnnotationPopupOpen';
 
 const mockDispatch = jest.fn();
@@ -25,6 +26,7 @@ const CORE_OVERRIDES = [
   'deselectAllAnnotations',
   'selectAnnotation',
   'getContentEditManager',
+  'getAnnotationsList',
 ];
 
 describe('useOnAnnotationPopupOpen interactions', () => {
@@ -128,6 +130,7 @@ describe('useOnAnnotationPopupOpen interactions', () => {
       core[name] = originalCore[name];
     });
     document.body.innerHTML = '';
+    jest.clearAllTimers();
     jest.useRealTimers();
     jest.clearAllMocks();
   });
@@ -422,6 +425,133 @@ describe('useOnAnnotationPopupOpen interactions', () => {
 
         expect(errorSpy).not.toHaveBeenCalled();
       });
+    });
+  });
+
+  describe('signature focus handling', () => {
+    const { Annotations } = window.Core;
+    let pushSpy;
+
+    const createSignatureWidget = ({ associated = null, signedByAppearance = false, element = 'signature-widget' } = {}) => {
+      const widget = Object.create(Annotations.SignatureWidgetAnnotation.prototype);
+      widget.getAssociatedSignatureAnnotation = () => associated;
+      widget.isSignedByAppearance = () => signedByAppearance;
+      widget.getInnerElement = () => ({ dataset: { element } });
+      return widget;
+    };
+
+    const createAssociatedSignature = () => {
+      const signature = Object.create(Annotations.FreeHandAnnotation.prototype);
+      signature.Subject = 'Signature';
+      return signature;
+    };
+
+    // Create popup with one disabled button and one enabled button
+    // Return the enabled button so we can check if it was focused
+    const createAnnotationPopup = () => {
+      const popup = document.createElement('div');
+      popup.setAttribute('data-element', DataElements.ANNOTATION_POPUP);
+
+      const enabledButton = document.createElement('button');
+      const disabledButton = document.createElement('button');
+      disabledButton.disabled = true;
+
+      popup.append(disabledButton, enabledButton); // Disabled button first to ensure that the enabled button is focused, not the first button in the DOM
+      document.body.appendChild(popup);
+      return { enabledButton };
+    };
+
+    beforeEach(() => {
+      pushSpy = jest.spyOn(FocusStackManager, 'push').mockImplementation(() => {});
+      core.getAnnotationsList = () => [];
+    });
+
+    afterEach(() => {
+      pushSpy.mockRestore();
+      const popup = document.querySelector(`[data-element="${DataElements.ANNOTATION_POPUP}"]`);
+      if (popup) {
+        popup.remove();
+      }
+    });
+
+    it('should push the widget element on the focus stack and focus the first enabled popup button for a signed widget', () => {
+      const { enabledButton } = createAnnotationPopup();
+      const widget = createSignatureWidget({ associated: createAssociatedSignature(), element: 'signed-widget' });
+      renderPopupHook();
+
+      selectAnnotation(widget);
+
+      expect(pushSpy).toHaveBeenCalledWith('signed-widget');
+      expect(document.activeElement).toBe(enabledButton);
+    });
+
+    it('should treat a widget signed by appearance as signed', () => {
+      createAnnotationPopup();
+      const widget = createSignatureWidget({ signedByAppearance: true, element: 'appearance-widget' });
+      renderPopupHook();
+
+      selectAnnotation(widget);
+
+      expect(pushSpy).toHaveBeenCalledWith('appearance-widget');
+    });
+
+    it('should not move focus for an unsigned signature widget', () => {
+      const { enabledButton } = createAnnotationPopup();
+      const widget = createSignatureWidget();
+      renderPopupHook();
+
+      selectAnnotation(widget);
+
+      expect(pushSpy).not.toHaveBeenCalled();
+      expect(document.activeElement).not.toBe(enabledButton);
+    });
+
+    it('should focus the widget associated with a selected signature annotation', () => {
+      const { enabledButton } = createAnnotationPopup();
+      const signature = createAssociatedSignature();
+      const otherWidget = createSignatureWidget({ element: 'other-widget' });
+      const widget = createSignatureWidget({ associated: signature, element: 'associated-widget' });
+      core.getAnnotationsList = () => [otherWidget, widget];
+      renderPopupHook();
+
+      selectAnnotation(signature);
+
+      expect(pushSpy).toHaveBeenCalledTimes(1);
+      expect(pushSpy).toHaveBeenCalledWith('associated-widget');
+      expect(document.activeElement).toBe(enabledButton);
+    });
+
+    it('should still focus the popup button without pushing when a signature annotation has no associated widget', () => {
+      const { enabledButton } = createAnnotationPopup();
+      renderPopupHook();
+
+      selectAnnotation(createAssociatedSignature());
+
+      expect(pushSpy).not.toHaveBeenCalled();
+      expect(document.activeElement).toBe(enabledButton);
+    });
+
+    it('should not push for a Subject-less free hand annotation', () => {
+      const { enabledButton } = createAnnotationPopup();
+      renderPopupHook();
+
+      selectAnnotation(new Annotations.FreeHandAnnotation());
+
+      expect(pushSpy).not.toHaveBeenCalled();
+      expect(document.activeElement).not.toBe(enabledButton);
+    });
+
+    it('should focus the popup button once the popup renders after selection', async () => {
+      const widget = createSignatureWidget({ signedByAppearance: true });
+      renderPopupHook();
+
+      selectAnnotation(widget);
+      const { enabledButton } = createAnnotationPopup();
+
+      // Flush the MutationObserver microtask (fake timers are active, so waitFor polling would not advance)
+      await act(async () => {});
+
+      expect(document.activeElement).toBe(enabledButton);
     });
   });
 });

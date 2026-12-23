@@ -4,7 +4,9 @@ import NotesPanel from './NotesPanel';
 import { useSelector, shallowEqual } from 'react-redux';
 import selectors from 'selectors';
 import DataElements from 'constants/dataElement';
-import { mapAnnotationToKey, annotationMapKeys } from 'constants/map';
+import getNotesPanelModeStrategy from 'helpers/getNotesPanelModeStrategy';
+import getNotesPanelMode from 'helpers/getNotesPanelMode';
+import { isNoteEligibleAnnotation } from 'helpers/notesPanelAnnotationEligibility';
 import MultiViewerWrapper from 'components/MultiViewer/MultiViewerWrapper';
 
 const getPanelDataElement = ({ parentDataElement, dataElement }) => parentDataElement || dataElement || DataElements.NOTES_PANEL;
@@ -20,6 +22,7 @@ function NotesPanelContainer(props) {
     isMultiViewerMode,
     activeDocumentViewerKey,
     isOfficeEditorMode,
+    isSpreadsheetEditorMode,
   ] = useSelector(
     (state) => [
       selectors.isElementOpen(state, panelDataElement),
@@ -28,6 +31,7 @@ function NotesPanelContainer(props) {
       selectors.isMultiViewerMode(state),
       selectors.getActiveDocumentViewerKey(state),
       selectors.getIsOfficeEditorMode(state),
+      selectors.isSpreadsheetEditorModeEnabled(state),
     ],
     shallowEqual,
   );
@@ -67,28 +71,11 @@ function NotesPanelContainer(props) {
   }, [activeDocumentViewerKey, multiSelectedViewerMap[1], multiSelectedViewerMap[2], setMultiSelectedViewerMap]);
   const multiSelectedMap = multiSelectedViewerMap[activeDocumentViewerKey] || multiSelectedViewerMap[1];
 
-  const isValidAnnotation = (annot) => {
-    const annotationManager = core.getAnnotationManager();
-    const formFieldCreationManager = annotationManager.getFormFieldCreationManager();
-    const isWidgetAnnotation = annot instanceof window.Core.Annotations.WidgetAnnotation;
+  const modeStrategy = getNotesPanelModeStrategy(getNotesPanelMode({ isOfficeEditorMode, isSpreadsheetEditorMode }));
 
-    const isListableAnnotation = annot.Listable && !isWidgetAnnotation;
-    const isInFormCreationMode = isWidgetAnnotation && formFieldCreationManager.isInFormFieldCreationMode();
-    const annotationKey = mapAnnotationToKey(annot);
-    const isOfficeEditorComment = dataElement === DataElements.OFFICE_EDITOR_COMMENT_PANEL && annotationKey === annotationMapKeys.OFFICE_EDITOR_COMMENT;
-    const isTrackedChange = dataElement === DataElements.OFFICE_EDITOR_REVIEW_PANEL && annotationKey === annotationMapKeys.TRACKED_CHANGE;
-    const isValidForOfficeEditor = !isOfficeEditorMode || isOfficeEditorComment || isTrackedChange;
-
-    return (
-      (isListableAnnotation || isInFormCreationMode) &&
-      !annot.isReply() &&
-      !annot.Hidden &&
-      !annot.isGrouped() &&
-      annot.ToolName !== window.Core.Tools.ToolNames.CROP &&
-      !annot.isContentEditPlaceholder() &&
-      isValidForOfficeEditor
-    );
-  };
+  const isValidAnnotation = (annot, { isInFormFieldCreationMode }) =>
+    isNoteEligibleAnnotation(annot, { isInFormFieldCreationMode }) &&
+    modeStrategy.isAnnotationKeyEligible({ annotation: annot, dataElement });
 
   useEffect(() => {
     const onDocumentUnloaded = (documentViewerKey = activeDocumentViewerKey) => () => {
@@ -113,10 +100,11 @@ function NotesPanelContainer(props) {
         setMultiSelectMode(false);
       }
 
+      const isInFormFieldCreationMode = core.getFormFieldCreationManager(documentViewerKey).isInFormFieldCreationMode();
       setNotes(
         core
           .getAnnotationsList(documentViewerKey)
-          .filter(isValidAnnotation),
+          .filter((annot) => isValidAnnotation(annot, { isInFormFieldCreationMode })),
         documentViewerKey,
       );
     };
@@ -153,7 +141,7 @@ function NotesPanelContainer(props) {
       core.removeEventListener('annotationHidden', setNotes1, primaryKey);
       core.removeEventListener('updateAnnotationPermission', setNotes1, primaryKey);
     };
-  }, [isMultiViewerMode, isOfficeEditorMode, primaryKey]);
+  }, [isMultiViewerMode, isOfficeEditorMode, isSpreadsheetEditorMode, primaryKey]);
 
   useEffect(() => {
     const onAnnotationSelected = (documentViewerKey = activeDocumentViewerKey) => (annotations, action) => {

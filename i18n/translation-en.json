@@ -1,47 +1,110 @@
 {
   "action": {
     "addParagraph": "Add Paragraph",
-    "add": "Add",
-    "addSheet": "Add Sheet",
+    "add": {
+      "translation": "Add",
+      "context": "button: add another item to a list"
+    },
+    "addSheet": {
+      "translation": "Add Sheet",
+      "context": "button: add a new spreadsheet worksheet"
+    },
     "apply": "Apply",
     "applyAll": "Apply all",
     "calendar": "Calendar",
-    "calibrate": "Calibrate",
+    "calibrate": {
+      "translation": "Calibrate",
+      "context": "button: calibrate a measurement scale"
+    },
     "cancel": "Cancel",
     "confirm": "Confirm",
-    "currentPageIs": "Current page is",
-    "clear": "Clear",
-    "clearAll": "Clear all",
-    "close": "Close",
+    "currentPageIs": {
+      "translation": "Current page is",
+      "context": "screen reader; followed by the page number, e.g. \"Current page is 5\""
+    },
+    "clear": {
+      "translation": "Clear",
+      "context": "button: erase or reset the contents (not 'transparent' or 'obvious')"
+    },
+    "clearAll": {
+      "translation": "Clear all",
+      "context": "button: remove all filters"
+    },
+    "close": {
+      "translation": "Close",
+      "context": "button: close the panel or dialog (verb, not 'near')"
+    },
     "undo": "Undo",
     "redo": "Redo",
-    "reload": "Reload",
+    "reload": {
+      "translation": "Reload",
+      "context": "button: reload the document"
+    },
     "comment": "Comment",
     "reply": "Add reply",
-    "copy": "Copy",
-    "cut": "Cut",
-    "paste": "Paste",
+    "copy": {
+      "translation": "Copy",
+      "context": "button: copy to clipboard (verb)"
+    },
+    "cut": {
+      "translation": "Cut",
+      "context": "button: cut to clipboard (verb)"
+    },
+    "paste": {
+      "translation": "Paste",
+      "context": "button: paste from clipboard (verb)"
+    },
     "pasteWithoutFormatting": "Paste without formatting",
     "addComment": "Add Comment",
     "delete": "Delete",
     "deleted": "Deleted",
-    "group": "Group",
-    "ungroup": "Ungroup",
+    "group": {
+      "translation": "Group",
+      "context": "button: group selected annotations together (verb)"
+    },
+    "ungroup": {
+      "translation": "Ungroup",
+      "context": "button: ungroup annotations (verb)"
+    },
     "download": "Download",
-    "edit": "Edit",
-    "collapse": "Collapse",
-    "expand": "Expand",
-    "extract": "Extract",
+    "edit": {
+      "translation": "Edit",
+      "context": "button: edit (verb)"
+    },
+    "collapse": {
+      "translation": "Collapse",
+      "context": "button: fold a section closed (not 'fall down')"
+    },
+    "expand": {
+      "translation": "Expand",
+      "context": "button: unfold a section open"
+    },
+    "extract": {
+      "translation": "Extract",
+      "context": "button: extract pages into a new file (verb)"
+    },
     "extractPage": "Extract Page",
     "enterFullscreen": "Enter Full Screen",
     "exitFullscreen": "Exit Full Screen",
     "fit": "Fit",
-    "fitToPage": "Fit to page",
-    "fitToWidth": "Fit to width",
-    "more": "More",
+    "fitToPage": {
+      "translation": "Fit to page",
+      "context": "zoom option: zoom so the whole page fits the window"
+    },
+    "fitToWidth": {
+      "translation": "Fit to width",
+      "context": "zoom option: zoom so the page width fits the window"
+    },
+    "more": {
+      "translation": "More",
+      "context": "button: show more options"
+    },
     "openFile": "Open file",
     "showMoreFiles": "Show More Files",
-    "page": "Page",
+    "page": {
+      "translation": "Page",
+      "context": "a document page; often followed by a page number"
+    },
     "of": "of",
     "pagePrev": "Previous page",
     "pageNext": "Next page",
@@ -50,7 +113,10 @@
     "proceed": "Proceed",
     "name": "Name",
     "rename": "Rename",
-    "remove": "Remove",
+    "remove": {
+      "translation": "Remove",
+      "context": "screen reader; followed by an item name, e.g. \"Remove Phone numbers\""
+    },
     "ok": "OK",
     "rotate": "Page Orientation",
     "rotateClockwise": "Rotate Clockwise",
@@ -60,25 +126,43 @@
     "rotationIs": "current page rotation is ",
     "movedToBottomOfDocument": "moved to bottom of document",
     "movedToTopofDocument": "moved to top of document",
-    "extracted": "extracted",
+    "extracted": {
+      "translation": "extracted",
+      "context": "screen reader status after \"Page 3\": the page was extracted"
+    },
     "save": "Save",
     "post": "Post",
     "create": "Create",
     "update": "Update",
     "showMoreResults": "Show more results",
     "sign": "Sign",
-    "style": "Style",
+    "style": {
+      "translation": "Style",
+      "context": "button: open visual style options (color, line, etc.)"
+    },
     "submit": "Submit",
     "zoom": "Zoom",
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "zoomSet": "Set zoom",
-    "zoomChanged": "Current zoom is",
+    "zoomChanged": {
+      "translation": "Current zoom is",
+      "context": "screen reader; followed by a percentage, e.g. \"Current zoom is 150%\""
+    },
     "zoomControls": "Zoom Controls",
-    "draw": "Draw",
-    "type": "Type",
+    "draw": {
+      "translation": "Draw",
+      "context": "draw your signature by hand with mouse or pen"
+    },
+    "type": {
+      "translation": "Type",
+      "context": "type your signature with the keyboard (verb, not 'category')"
+    },
     "upload": "Upload",
-    "link": "Link",
+    "link": {
+      "translation": "Link",
+      "context": "button: add a hyperlink (verb)"
+    },
     "unlink": "Delete Link",
     "fileAttachmentDownload": "Download attached file",
     "prevResult": "Previous result",
@@ -95,16 +179,34 @@
     "markAllRead": "Mark all as read",
     "pageInsertion": "Page Insertion",
     "insertPage": "Insert Page",
-    "insert": "Insert",
+    "insert": {
+      "translation": "Insert",
+      "context": "button: insert pages"
+    },
     "pageManipulation": "Page Manipulation",
-    "replace": "Replace",
+    "replace": {
+      "translation": "Replace",
+      "context": "button: replace pages"
+    },
     "replacePage": "Replace Page",
     "goToResult": "Go to result",
-    "modal": "modal",
-    "isOpen": "is open",
-    "setDestination": "Set Destination",
+    "modal": {
+      "translation": "modal",
+      "context": "screen reader; a dialog window, used as \"<Name> modal is open\""
+    },
+    "isOpen": {
+      "translation": "is open",
+      "context": "screen reader; ends \"<Name> modal is open\""
+    },
+    "setDestination": {
+      "translation": "Set Destination",
+      "context": "button: set the target page of a bookmark/outline entry"
+    },
     "showLess": "show less",
-    "showMore": "...more",
+    "showMore": {
+      "translation": "...more",
+      "context": "link that expands a truncated comment"
+    },
     "chooseFile": "Choose a file",
     "changeDate": "Change Date",
     "browse": "Browse Files",
@@ -113,16 +215,31 @@
     "deselectAll": "Deselect All",
     "select": "Select",
     "buttonPressed": "{{buttonName}} button pressed",
-    "moveToTop": "Move to Top",
-    "moveToBottom": "Move to Bottom",
+    "moveToTop": {
+      "translation": "Move to Top",
+      "context": "button: move selected pages to the start of the document"
+    },
+    "moveToBottom": {
+      "translation": "Move to Bottom",
+      "context": "button: move selected pages to the end of the document"
+    },
     "movePageToTop": "Move Page to Top",
     "movePageToBottom": "Move Page to Bottom",
     "moveUp": "Move Up",
     "moveDown": "Move Down",
-    "moveLeft": "Move Left",
-    "moveRight": "Move Right",
+    "moveLeft": {
+      "translation": "Move Left",
+      "context": "button: outdent an outline entry one level"
+    },
+    "moveRight": {
+      "translation": "Move Right",
+      "context": "button: indent an outline entry one level"
+    },
     "backToMenu": "Back to Menu",
-    "redactPages": "Redact Pages",
+    "redactPages": {
+      "translation": "Redact Pages",
+      "context": "button: redact (permanently black out) whole pages"
+    },
     "playAudio": "Play audio",
     "pauseAudio": "Pause audio",
     "selectAll": "Select all",
@@ -134,9 +251,18 @@
     "startComparison": "Start Comparison",
     "showComparison": "Show Comparison",
     "highlightChanges": "Highlight Changes",
-    "back": "Back",
-    "clearSignature": "Clear signature",
-    "clearInitial": "Clear initial",
+    "back": {
+      "translation": "Back",
+      "context": "button: go back to the previous screen (not the body part)"
+    },
+    "clearSignature": {
+      "translation": "Clear signature",
+      "context": "button: erase the drawn signature"
+    },
+    "clearInitial": {
+      "translation": "Clear initial",
+      "context": "button: erase the drawn initials"
+    },
     "readOnlySignature": "Read-only signature cannot be deleted",
     "newDocument": "New Document",
     "sideBySideView": "Side By Side View",
@@ -156,73 +282,166 @@
     "bringForward": "Bring forward"
   },
   "annotation": {
-    "areaMeasurement": "Area",
-    "arc": "Arc",
+    "areaMeasurement": {
+      "translation": "Area",
+      "context": "annotation type: area measurement"
+    },
+    "arc": {
+      "translation": "Arc",
+      "context": "annotation type: curved arc line"
+    },
     "arcMeasurement": "Arc Measurement",
     "arrow": "Arrow",
-    "callout": "Callout",
-    "crop": "Crop Page",
-    "caret": "Caret",
-    "dateFreeText": "Calendar",
-    "formFillCheckmark": "Tick",
-    "formFillCross": "Cross",
-    "distanceMeasurement": "Distance",
+    "callout": {
+      "translation": "Callout",
+      "context": "annotation type: text box with a pointer line to a spot"
+    },
+    "crop": {
+      "translation": "Crop Page",
+      "context": "tool: crop the page"
+    },
+    "caret": {
+      "translation": "Caret",
+      "context": "annotation type: ^ caret mark that shows where to insert text"
+    },
+    "dateFreeText": {
+      "translation": "Calendar",
+      "context": "annotation type: date text box"
+    },
+    "formFillCheckmark": {
+      "translation": "Tick",
+      "context": "form-filling mark: ✓ checkmark"
+    },
+    "formFillCross": {
+      "translation": "Cross",
+      "context": "form-filling mark: ✗ X mark"
+    },
+    "distanceMeasurement": {
+      "translation": "Distance",
+      "context": "annotation type: distance (length) measurement"
+    },
     "rectangularAreaMeasurement": "Rectangular Area",
     "ellipseMeasurement": "Ellipse Area",
     "countMeasurement": "Count measurement",
     "ellipse": "Ellipse",
     "eraser": "Eraser",
     "fileattachment": "File Attachment",
-    "freehand": "Freehand",
+    "freehand": {
+      "translation": "Freehand",
+      "context": "annotation type: freehand ink drawing"
+    },
     "freeHandHighlight": "Freehand Highlight",
-    "freetext": "Free Text",
-    "markInsertText": "Insert Text",
+    "freetext": {
+      "translation": "Free Text",
+      "context": "annotation type: free text box"
+    },
+    "markInsertText": {
+      "translation": "Insert Text",
+      "context": "proofreading mark: insert text here"
+    },
     "markReplaceText": "Replace Text",
-    "highlight": "Highlight",
+    "highlight": {
+      "translation": "Highlight",
+      "context": "annotation type: text highlight (noun)"
+    },
     "image": "Image",
-    "line": "Line",
+    "line": {
+      "translation": "Line",
+      "context": "annotation type: straight line"
+    },
     "perimeterMeasurement": "Perimeter",
     "polygon": "Polygon",
-    "polygonCloud": "Cloud",
+    "polygonCloud": {
+      "translation": "Cloud",
+      "context": "annotation type: cloud-shaped outline (not weather)"
+    },
     "polyline": "Polyline",
     "rectangle": "Rectangle",
-    "redact": "Redact",
+    "redact": {
+      "translation": "Redact",
+      "context": "annotation type: redaction, content to be permanently blacked out"
+    },
     "formFillDot": "Dot",
     "signature": "Signature",
-    "snipping": "Snipping Tool",
+    "snipping": {
+      "translation": "Snipping Tool",
+      "context": "tool: capture part of the page as an image"
+    },
     "squiggly": "Squiggly",
-    "stamp": "Stamp",
-    "stickyNote": "Note",
-    "strikeout": "Strikeout",
-    "underline": "Underline",
-    "custom": "Custom",
+    "stamp": {
+      "translation": "Stamp",
+      "context": "annotation type: rubber stamp (not postage stamp)"
+    },
+    "stickyNote": {
+      "translation": "Note",
+      "context": "annotation type: sticky note comment"
+    },
+    "strikeout": {
+      "translation": "Strikeout",
+      "context": "annotation type: line through text (not baseball)"
+    },
+    "underline": {
+      "translation": "Underline",
+      "context": "annotation type: line under text"
+    },
+    "custom": {
+      "translation": "Custom",
+      "context": "user-defined (custom) colors"
+    },
     "rubberStamp": "Rubber Stamp",
-    "note": "Note",
+    "note": {
+      "translation": "Note",
+      "context": "annotation type: comment note"
+    },
     "textField": "Text Field",
     "signatureFormField": "Signature Field",
     "datePickerFormField": "Date Picker Field",
-    "checkBoxFormField": "Checkbox Field",
+    "checkBoxFormField": {
+      "translation": "Checkbox Field",
+      "context": "form field type: checkbox that can be ticked"
+    },
     "radioButtonFormField": "Radio Button Field",
     "listBoxFormField": "List Box Field",
     "comboBoxFormField": "Combo Box Field",
-    "link": "Link",
-    "other": "Other",
-    "sound": "Sound",
+    "link": {
+      "translation": "Link",
+      "context": "annotation type: hyperlink (noun)"
+    },
+    "other": {
+      "translation": "Other",
+      "context": "annotation type: anything not in the other categories"
+    },
+    "sound": {
+      "translation": "Sound",
+      "context": "annotation type: audio clip"
+    },
     "changeView": "Change View",
     "newImage": "New Image",
-    "defaultCustomStampTitle": "Custom Stamp"
+    "defaultCustomStampTitle": {
+      "translation": "Custom Stamp",
+      "context": "default name for a user-made rubber stamp"
+    }
   },
   "rubberStamp": {
     "Approved": "Approved",
-    "AsIs": "As Is",
+    "AsIs": {
+      "translation": "As Is",
+      "context": "rubber stamp text: accepted in its current state, no changes"
+    },
     "Completed": "Completed",
     "Confidential": "Confidential",
     "Departmental": "Departmental",
-    "Draft": "Draft",
+    "Draft": {
+      "translation": "Draft",
+      "context": "rubber stamp text: draft, not final version"
+    },
     "Experimental": "Experimental",
     "Expired": "Expired",
     "Final": "Final",
-    "ForComment": "For Comment",
+    "ForComment": {
+      "translation": "For Comment",
+      "context": "rubber stamp text: sent for review and comments"
+    },
     "ForPublicRelease": "For Public Release",
     "InformationOnly": "Information Only",
     "NotApproved": "Not Approved",
@@ -230,10 +449,19 @@
     "PreliminaryResults": "Preliminary Results",
     "Sold": "Sold",
     "TopSecret": "Top Secret",
-    "Void": "Void",
+    "Void": {
+      "translation": "Void",
+      "context": "rubber stamp text: no longer valid, cancelled"
+    },
     "SHSignHere": "Sign Here",
-    "SHWitness": "Witness",
-    "SHInitialHere": "Initial Here",
+    "SHWitness": {
+      "translation": "Witness",
+      "context": "sign-here stamp: where a witness signs"
+    },
+    "SHInitialHere": {
+      "translation": "Initial Here",
+      "context": "sign-here stamp: write your initials here"
+    },
     "SHAccepted": "Accepted",
     "SBRejected": "Rejected"
   },
@@ -245,40 +473,94 @@
     "searchPanel": "Search",
     "menuOverlay": "Menu",
     "notesPanel": "Comments",
-    "indexPanel": "Index Panel",
+    "indexPanel": {
+      "translation": "Index Panel",
+      "context": "panel title: list of form field indexes"
+    },
     "outlinePanel": "Outline",
     "outlinesPanel": "Outlines",
-    "newOutlineTitle": "New Outline Title",
-    "outlineTitle": "Outline Title",
-    "destination": "Destination",
-    "bookmarkPanel": "Bookmark",
+    "newOutlineTitle": {
+      "translation": "New Outline Title",
+      "context": "placeholder: name for a new outline (table of contents) entry"
+    },
+    "outlineTitle": {
+      "translation": "Outline Title",
+      "context": "field label: title of an outline (table of contents) entry"
+    },
+    "destination": {
+      "translation": "Destination",
+      "context": "label: the target page an outline entry links to"
+    },
+    "bookmarkPanel": {
+      "translation": "Bookmark",
+      "context": "panel title: user bookmarks (noun)"
+    },
     "bookmarksPanel": "Bookmarks",
     "bookmarkTitle": "Bookmark Title",
-    "bookmarkPage": "Page",
-    "signaturePanel": "Signatures",
-    "layersPanel": "Layers",
-    "thumbnailsPanel": "Thumbnails",
+    "bookmarkPage": {
+      "translation": "Page",
+      "context": "a document page; before the page number"
+    },
+    "signaturePanel": {
+      "translation": "Signatures",
+      "context": "panel title: digital signatures in the document"
+    },
+    "layersPanel": {
+      "translation": "Layers",
+      "context": "panel title: PDF layers"
+    },
+    "thumbnailsPanel": {
+      "translation": "Thumbnails",
+      "context": "panel title: page thumbnails"
+    },
     "toolsButton": "Tools",
-    "redaction": "Redaction",
-    "viewControls": "View Controls",
-    "pageControls": "Page Controls",
-    "calibration": "Calibration",
+    "redaction": {
+      "translation": "Redaction",
+      "context": "redaction: permanently blacking out content"
+    },
+    "viewControls": {
+      "translation": "View Controls",
+      "context": "button: page layout and view options"
+    },
+    "pageControls": {
+      "translation": "Page Controls",
+      "context": "toolbar: previous/next page navigation"
+    },
+    "calibration": {
+      "translation": "Calibration",
+      "context": "measurement scale calibration"
+    },
     "zoomOverlay": "Zoom Overlay",
-    "textPopup": "Text Popup",
-    "addStampButton": "Add Stamp",
-    "filter": "Filter",
+    "textPopup": {
+      "translation": "Text Popup",
+      "context": "popup menu shown for selected text"
+    },
+    "addStampButton": {
+      "translation": "Add Stamp",
+      "context": "button: add a rubber stamp"
+    },
+    "filter": {
+      "translation": "Filter",
+      "context": "button: filter the comments list (verb)"
+    },
     "multiSelectButton": "Multi Select",
     "pageReplaceModalTitle": "Replace Page",
     "files": "Files",
     "file": "File",
     "editText": "Edit Text",
-    "redactionPanel": "Redaction Panel",
+    "redactionPanel": {
+      "translation": "Redaction Panel",
+      "context": "panel title: redaction (black-out) tools"
+    },
     "tabLabel": "Tab",
     "noteGroupSection": {
       "open": "View All Annotations",
       "close": "Close All Annotations"
     },
-    "comparePanel": "Compare Panel"
+    "comparePanel": {
+      "translation": "Compare Panel",
+      "context": "panel title: compare two documents"
+    }
   },
   "message": {
     "showMore": "Show More",
@@ -299,7 +581,10 @@
     "noOutlines": "No outlines available",
     "noAttachments": "This document has no attachments.",
     "noResults": "No results found.",
-    "numResultsFound": "results found",
+    "numResultsFound": {
+      "translation": "results found",
+      "context": "after a number, e.g. \"5 results found\""
+    },
     "loadingDocument": "Loading document",
     "loadError": "Error Loading Document",
     "streamingErrorTitle": "Streaming Interrupted",
@@ -335,11 +620,20 @@
     "doNotShowAgain": "Do not show me this again",
     "doNotAskAgain": "Do not ask again",
     "enterReplacementText": "Enter the text you want to replace",
-    "sort": "Sort",
+    "sort": {
+      "translation": "Sort",
+      "context": "button: sort the comments (verb, not 'kind')"
+    },
     "sortBy": "Sort by",
-    "emptyCustomStampInput": "Stamp text cannot be empty",
+    "emptyCustomStampInput": {
+      "translation": "Stamp text cannot be empty",
+      "context": "error: rubber stamp text cannot be empty"
+    },
     "unpostedComment": "Unposted Comment",
-    "saved": "Saved",
+    "saved": {
+      "translation": "Saved",
+      "context": "status: the draft was saved (not 'rescued')"
+    },
     "lockedLayer": "Layer is locked",
     "layerVisibilityNoChange": "Layer visibility can't be changed",
     "noLayers": "This document has no layers.",
@@ -352,11 +646,20 @@
     "selectFile": "Select file",
     "selectPageToReplace": "Select the pages in the document you would like to replace with.",
     "embeddedFiles": "Embedded Files",
-    "pageNum": "Page",
+    "pageNum": {
+      "translation": "Page",
+      "context": "a document page; before the page number"
+    },
     "viewBookmark": "View Bookmark on Page",
     "error": "Error",
-    "errorPageNumberPart1": "Invalid page number. ",
-    "errorPageNumberPart2": "Limit is ",
+    "errorPageNumberPart1": {
+      "translation": "Invalid page number. ",
+      "context": "error, keep trailing space; followed by \"Limit is 9.\""
+    },
+    "errorPageNumberPart2": {
+      "translation": "Limit is ",
+      "context": "error, keep trailing space; followed by the max page count"
+    },
     "errorBlankPageNumber": "Please specify a page number",
     "errorLoadingDocument": "There was a problem reading this document and some pages may not be displayed. This indicates the document may be corrupted. The total page count is {{totalPageCount}} and the number pages being displayed is {{displayedPageCount}}.",
     "noRevisions": "This document has no revisions.",
@@ -368,12 +671,30 @@
       "error": "Something went wrong here.",
       "toFixIssue": "To fix the issue, please try reopening the {{componentType}}.",
       "componentType": {
-        "component": "component",
-        "panel": "panel",
-        "modal": "modal",
-        "flyout": "flyout",
-        "dropdown": "dropdown",
-        "popup": "popup"
+        "component": {
+          "translation": "component",
+          "context": "generic UI part, inserted into an error sentence"
+        },
+        "panel": {
+          "translation": "panel",
+          "context": "UI side panel, inserted into an error sentence"
+        },
+        "modal": {
+          "translation": "modal",
+          "context": "dialog window (not 'capital city'), inserted into an error sentence"
+        },
+        "flyout": {
+          "translation": "flyout",
+          "context": "pop-out menu (not 'flight'), inserted into an error sentence"
+        },
+        "dropdown": {
+          "translation": "dropdown",
+          "context": "dropdown list, inserted into an error sentence"
+        },
+        "popup": {
+          "translation": "popup",
+          "context": "small popup menu, inserted into an error sentence"
+        }
       }
     }
   },
@@ -383,63 +704,156 @@
     "resizeNamedPanelValue": "{{panelName}} panel, {{width}} pixels",
     "resizePanelValue": "{{width}} pixels",
     "type": {
-      "caret": "Caret",
-      "custom": "Custom",
+      "caret": {
+        "translation": "Caret",
+        "context": "annotation type: ^ caret mark for inserting text"
+      },
+      "custom": {
+        "translation": "Custom",
+        "context": "annotation type: user-defined"
+      },
       "ellipse": "Ellipse",
       "fileattachment": "File Attachment",
-      "freehand": "Freehand",
-      "callout": "Callout",
-      "freetext": "Free Text",
-      "line": "Line",
+      "freehand": {
+        "translation": "Freehand",
+        "context": "annotation type: freehand ink drawing"
+      },
+      "callout": {
+        "translation": "Callout",
+        "context": "annotation type: text box with a pointer line"
+      },
+      "freetext": {
+        "translation": "Free Text",
+        "context": "annotation type: free text box"
+      },
+      "line": {
+        "translation": "Line",
+        "context": "annotation type: straight line"
+      },
       "polygon": "Polygon",
       "polyline": "Polyline",
       "rectangle": "Rectangle",
-      "redact": "Redact",
-      "signature": "Signature",
-      "stamp": "Stamp",
+      "redact": {
+        "translation": "Redact",
+        "context": "annotation type: redaction (permanent black-out)"
+      },
+      "signature": {
+        "translation": "Signature",
+        "context": "annotation type: handwritten signature"
+      },
+      "stamp": {
+        "translation": "Stamp",
+        "context": "annotation type: rubber stamp (not postage)"
+      },
       "stickyNote": "Sticky Note",
-      "highlight": "Highlight",
-      "strikeout": "Strikeout",
-      "underline": "Underline",
-      "squiggly": "Squiggly",
-      "other": "Other",
+      "highlight": {
+        "translation": "Highlight",
+        "context": "annotation type: text highlight"
+      },
+      "strikeout": {
+        "translation": "Strikeout",
+        "context": "annotation type: line through text"
+      },
+      "underline": {
+        "translation": "Underline",
+        "context": "annotation type: line under text"
+      },
+      "squiggly": {
+        "translation": "Squiggly",
+        "context": "annotation type: wavy underline"
+      },
+      "other": {
+        "translation": "Other",
+        "context": "annotation type: anything else"
+      },
       "initials": "Initials",
-      "saved": "Saved"
+      "saved": {
+        "translation": "Saved",
+        "context": "tab: saved signatures (adjective)"
+      }
     },
     "notesOrder": {
       "dropdownLabel": "Sort Order List",
-      "position": "Position",
-      "linePosition": "Position",
-      "spreadsheetPosition": "Position",
-      "time": "Time",
-      "status": "Status",
+      "position": {
+        "translation": "Position",
+        "context": "sort comments by position on the page"
+      },
+      "linePosition": {
+        "translation": "Position",
+        "context": "sort comments by position in the document"
+      },
+      "spreadsheetPosition": {
+        "translation": "Position",
+        "context": "sort comments by cell position"
+      },
+      "time": {
+        "translation": "Time",
+        "context": "sort comments by time"
+      },
+      "status": {
+        "translation": "Status",
+        "context": "sort comments by review status"
+      },
       "author": "Author",
-      "type": "Type",
+      "type": {
+        "translation": "Type",
+        "context": "sort comments by annotation type"
+      },
       "color": "Color",
-      "number": "Number",
+      "number": {
+        "translation": "Number",
+        "context": "sort comments by sequence number"
+      },
       "createdDate": "Created Date",
       "modifiedDate": "Modified Date"
     },
     "toolbarGroup": {
-      "dropdownLabel": "Toolbar Groups",
-      "flyoutLabel": "Ribbon",
-      "toolbarGroup-View": "View",
-      "toolbarGroup-Annotate": "Annotate",
+      "dropdownLabel": {
+        "translation": "Toolbar Groups",
+        "context": "label: dropdown listing the toolbar tabs"
+      },
+      "flyoutLabel": {
+        "translation": "Ribbon",
+        "context": "the tabbed toolbar ribbon (not decorative ribbon)"
+      },
+      "toolbarGroup-View": {
+        "translation": "View",
+        "context": "toolbar tab: viewing tools"
+      },
+      "toolbarGroup-Annotate": {
+        "translation": "Annotate",
+        "context": "toolbar tab: annotation tools (comment, markup)"
+      },
       "toolbarGroup-Shapes": "Shapes",
-      "toolbarGroup-Insert": "Insert",
-      "toolbarGroup-Measure": "Measure",
-      "toolbarGroup-Edit": "Edit",
+      "toolbarGroup-Insert": {
+        "translation": "Insert",
+        "context": "toolbar tab: insert content"
+      },
+      "toolbarGroup-Measure": {
+        "translation": "Measure",
+        "context": "toolbar tab: measurement tools"
+      },
+      "toolbarGroup-Edit": {
+        "translation": "Edit",
+        "context": "toolbar tab: editing tools"
+      },
       "toolbarGroup-EditText": "Edit Text",
       "toolbarGroup-FillAndSign": "Fill and Sign",
       "toolbarGroup-Forms": "Forms",
-      "toolbarGroup-Redact": "Redact",
+      "toolbarGroup-Redact": {
+        "translation": "Redact",
+        "context": "toolbar tab: redaction tools to permanently black out content"
+      },
       "toolbarGroup-oe-Home": "Home",
       "toolbarGroup-oe-Insert": "Insert",
       "toolbarGroup-oe-Layout": "Layout",
       "toolbarGroup-oe-Review": "Review"
     },
     "annotationColor": {
-      "StrokeColor": "Stroke",
+      "StrokeColor": {
+        "translation": "Stroke",
+        "context": "color tab: line and border color (not medical stroke)"
+      },
       "FillColor": "Fill",
       "TextColor": "Text"
     },
@@ -464,8 +878,14 @@
       "reorder": "Reorder"
     },
     "layout": {
-      "cover": "Cover Facing Page",
-      "double": "Double Page",
+      "cover": {
+        "translation": "Cover Facing Page",
+        "context": "page layout: cover page alone, then two-page spreads"
+      },
+      "double": {
+        "translation": "Double Page",
+        "context": "page layout: two pages side by side"
+      },
       "single": "Single Page"
     },
     "mathSymbols": "Math symbols",
@@ -473,7 +893,10 @@
       "separator": {
         "today": "Today",
         "yesterday": "Yesterday",
-        "unknown": "Unknown"
+        "unknown": {
+          "translation": "Unknown",
+          "context": "date separator when the date is unknown"
+        }
       },
       "noteContent": {
         "noName": "(no name)",
@@ -482,19 +905,40 @@
       "toggleMultiSelect": "Toggle Multi Select for Annotation"
     },
     "pageTransition": {
-      "continuous": "Continuous Page",
-      "default": "Page by Page",
-      "reader": "Reader"
+      "continuous": {
+        "translation": "Continuous Page",
+        "context": "page layout: continuous scrolling"
+      },
+      "default": {
+        "translation": "Page by Page",
+        "context": "page layout: one page at a time"
+      },
+      "reader": {
+        "translation": "Reader",
+        "context": "view mode: simplified reading mode (not a person who reads)"
+      }
     },
     "print": {
-      "all": "All",
+      "all": {
+        "translation": "All",
+        "context": "print option: all pages"
+      },
       "current": "Current Page",
       "pages": "Pages to print",
       "specifyPages": "Specify Pages",
-      "view": "Current View",
+      "view": {
+        "translation": "Current View",
+        "context": "print option: what is currently visible on screen"
+      },
       "pageQuality": "Print Quality",
-      "qualityNormal": "Normal",
-      "qualityHigh": "High",
+      "qualityNormal": {
+        "translation": "Normal",
+        "context": "print quality: normal"
+      },
+      "qualityHigh": {
+        "translation": "High",
+        "context": "print quality: high"
+      },
       "includeAnnotations": "Include annotations",
       "includeComments": "Include comments",
       "printSettings": "Print Settings",
@@ -503,18 +947,33 @@
     },
     "printInfo": {
       "author": "Author",
-      "subject": "Subject",
+      "subject": {
+        "translation": "Subject",
+        "context": "label: annotation subject/title (not school subject)"
+      },
       "date": "Date"
     },
     "redaction": {
-      "markForRedaction": "Mark for redaction"
+      "markForRedaction": {
+        "translation": "Mark for redaction",
+        "context": "button: mark content to be redacted later"
+      }
     },
     "searchPanel": {
       "searchResults": "Search results",
       "caseSensitive": "Case sensitive",
-      "wholeWordOnly": "Whole word",
-      "wildcard": "Wildcard",
-      "replace": "Replace",
+      "wholeWordOnly": {
+        "translation": "Whole word",
+        "context": "search option: match whole words only"
+      },
+      "wildcard": {
+        "translation": "Wildcard",
+        "context": "search option: allow * wildcard characters"
+      },
+      "replace": {
+        "translation": "Replace",
+        "context": "button: replace found text (verb)"
+      },
       "replaceAll": "Replace All",
       "replaceText": "Replace Text",
       "replaceOptions": "Replace Options",
@@ -523,12 +982,18 @@
       "moreOptions": "More options",
       "lessOptions": "Less options",
       "confirm": "Confirm",
-      "filter": "Filter"
+      "filter": {
+        "translation": "Filter",
+        "context": "button: refine the search results (verb)"
+      }
     },
     "toolsOverlay": {
       "currentStamp": "Current Stamp",
       "currentSignature": "Current Signature",
-      "signatureAltText": "Signature"
+      "signatureAltText": {
+        "translation": "Signature",
+        "context": "alt text: handwritten signature image"
+      }
     },
     "stampOverlay": {
       "addStamp": "Add New Stamp"
@@ -559,8 +1024,14 @@
     "pageReplacementModal": {
       "yourFiles": "Your Files",
       "chooseFile": "Choose a file",
-      "localFile": "Upload",
-      "pageReplaceInputLabel": "Replace Page",
+      "localFile": {
+        "translation": "Upload",
+        "context": "tab: upload a file from your computer"
+      },
+      "pageReplaceInputLabel": {
+        "translation": "Replace Page",
+        "context": "label: which pages to replace"
+      },
       "pageReplaceInputFromSource": "With Page(s)",
       "warning": {
         "title": "Exit replace page?",
@@ -572,77 +1043,176 @@
       "includeReplies": "Include replies",
       "filters": "Filters",
       "user": "User",
-      "type": "Type",
-      "status": "Status",
+      "type": {
+        "translation": "Type",
+        "context": "filter by annotation type"
+      },
+      "status": {
+        "translation": "Status",
+        "context": "filter by review status"
+      },
       "filterSettings": "Filter Settings",
       "filterDocument": "Filter document and comments panel"
     },
     "state": {
-      "open": "Open",
-      "resolved": "Resolved",
-      "accepted": "Accepted",
-      "rejected": "Rejected",
-      "completed": "Completed",
-      "cancelled": "Cancelled",
-      "set": "Set status:",
+      "open": {
+        "translation": "Open",
+        "context": "comment review status: still open, unresolved"
+      },
+      "resolved": {
+        "translation": "Resolved",
+        "context": "comment review status: resolved"
+      },
+      "accepted": {
+        "translation": "Accepted",
+        "context": "comment review status: accepted"
+      },
+      "rejected": {
+        "translation": "Rejected",
+        "context": "comment review status: rejected"
+      },
+      "completed": {
+        "translation": "Completed",
+        "context": "comment review status: completed"
+      },
+      "cancelled": {
+        "translation": "Cancelled",
+        "context": "comment review status: cancelled"
+      },
+      "set": {
+        "translation": "Set status:",
+        "context": "label before a list of review statuses"
+      },
       "setBy": "set by",
-      "none": "None",
-      "marked": "Marked",
-      "unmarked": "Unmarked"
+      "none": {
+        "translation": "None",
+        "context": "comment review status: no status"
+      },
+      "marked": {
+        "translation": "Marked",
+        "context": "comment status: checked off"
+      },
+      "unmarked": {
+        "translation": "Unmarked",
+        "context": "comment status: not checked off"
+      }
     },
     "measurementOverlay": {
       "scale": "Scale Ratio",
       "angle": "Angle",
-      "distance": "Distance",
+      "distance": {
+        "translation": "Distance",
+        "context": "measurement result: distance"
+      },
       "perimeter": "Perimeter",
-      "area": "Area",
+      "area": {
+        "translation": "Area",
+        "context": "measurement result: surface area"
+      },
       "distanceMeasurement": "Distance Measurement",
       "perimeterMeasurement": "Perimeter Measurement",
-      "arcMeasurement": "Arc Measurement",
+      "arcMeasurement": {
+        "translation": "Arc Measurement",
+        "context": "measurement type: arc length"
+      },
       "areaMeasurement": "Area Measurement",
       "countMeasurement": "Count measurement",
       "radius": "Radius",
-      "count": "Count",
-      "length": "Length",
+      "count": {
+        "translation": "Count",
+        "context": "measurement result: number of items counted"
+      },
+      "length": {
+        "translation": "Length",
+        "context": "measurement result: length"
+      },
       "xAxis": "X-Axis",
-      "yAxis": "Y-Axis"
+      "yAxis": {
+        "translation": "Y-Axis",
+        "context": "vertical axis"
+      }
     },
     "freeTextOption": {
       "autoSizeFont": "Scale font size dynamically"
     },
     "measurementOption": {
-      "scale": "Scale",
+      "scale": {
+        "translation": "Scale",
+        "context": "drawing scale ratio, e.g. 1 in = 10 ft (not weighing scale)"
+      },
       "selectScale": "Select Scale",
       "selectScaleDropdown": "Select Scale Dropdown"
     },
     "measurement": {
       "scaleModal": {
-        "calibrate": "Calibrate",
-        "custom": "Custom",
-        "fractionalUnits": "Fractional Units",
+        "calibrate": {
+          "translation": "Calibrate",
+          "context": "button: set the scale from a known distance (verb)"
+        },
+        "custom": {
+          "translation": "Custom",
+          "context": "option: enter the scale manually"
+        },
+        "fractionalUnits": {
+          "translation": "Fractional Units",
+          "context": "units shown as fractions, e.g. 1/8 inch"
+        },
         "precision": "Precision",
-        "preset": "Preset",
-        "paperUnits": "Paper Units",
-        "displayUnits": "Display Units",
+        "preset": {
+          "translation": "Preset",
+          "context": "option: predefined scale"
+        },
+        "paperUnits": {
+          "translation": "Paper Units",
+          "context": "units measured on the paper"
+        },
+        "displayUnits": {
+          "translation": "Display Units",
+          "context": "real-world units shown in results"
+        },
         "fractionUnitsTooltip": "Fraction units only apply to in and ft-in",
         "incorrectSyntax": "Incorrect syntax",
-        "units": "Units"
+        "units": {
+          "translation": "Units",
+          "context": "measurement units"
+        }
       },
       "scaleOverlay": {
-        "addNewScale": "Add New Scale",
+        "addNewScale": {
+          "translation": "Add New Scale",
+          "context": "button: add a new drawing scale"
+        },
         "selectTwoPoints": "Select two points of a known dimension to calibrate",
         "inputKnowDimension": "Input known dimension and units to calibrate",
-        "multipleScales": "Multiple Scales"
+        "multipleScales": {
+          "translation": "Multiple Scales",
+          "context": "label: the selection uses different scales"
+        }
       },
       "deleteScaleModal": {
-        "deleteScale": "Delete Scale",
+        "deleteScale": {
+          "translation": "Delete Scale",
+          "context": "dialog title; followed by the scale name"
+        },
         "scaleIsOn-delete-info": "This scale is currently in use on",
         "page-delete-info": "page",
-        "appliedTo-delete-info": "and applied to",
+        "appliedTo-delete-info": {
+          "translation": "and applied to",
+          "context": "sentence fragment; followed by a measurement count"
+        },
         "measurement": "measurement",
-        "measurements": "measurements",
-        "deletionIs": "Deletion is",
-        "irreversible": "irreversible",
+        "measurements": {
+          "translation": "measurements",
+          "context": "plural noun after a number, e.g. \"3 measurements\""
+        },
+        "deletionIs": {
+          "translation": "Deletion is",
+          "context": "sentence start; followed by \"irreversible\""
+        },
+        "irreversible": {
+          "translation": "irreversible",
+          "context": "ends \"Deletion is irreversible\""
+        },
         "willDeleteMeasurement": "and will delete the associated measurements.",
         "confirmDelete": "Are you sure you want to delete this scale?",
         "thisCantBeUndone": " This can't be undone."
@@ -654,7 +1224,10 @@
         "message": "Are you sure you want to delete the selected content? This can't be undone."
       },
       "digitalSign": {
-        "title": "Warning Sealed Document",
+        "title": {
+          "translation": "Warning Sealed Document",
+          "context": "warning title: the document is digitally signed and sealed"
+        },
         "message": "This document has been signed and cannot be altered or changed."
       }
     },
@@ -666,36 +1239,72 @@
       "labelTextPlaceholder": "Add label text"
     },
     "styleOption": {
-      "style": "Style",
+      "style": {
+        "translation": "Style",
+        "context": "line style"
+      },
       "solid": "Solid",
       "cloudy": "Cloudy"
     },
     "slider": {
-      "opacity": "Opacity",
-      "thickness": "Stroke",
+      "opacity": {
+        "translation": "Opacity",
+        "context": "slider: opacity (transparency)"
+      },
+      "thickness": {
+        "translation": "Stroke",
+        "context": "slider: line thickness (not medical stroke)"
+      },
       "text": "Text Size"
     },
     "shared": {
-      "sheetIndex": "Sheet",
-      "page": "Page",
-      "precision": "Precision",
+      "sheetIndex": {
+        "translation": "Sheet",
+        "context": "spreadsheet worksheet; before the sheet number (not bed sheet)"
+      },
+      "page": {
+        "translation": "Page",
+        "context": "a document page; before the page number"
+      },
+      "precision": {
+        "translation": "Precision",
+        "context": "number of decimal places"
+      },
       "enableSnapping": "Enable snapping for measurement tools"
     },
     "watermark": {
       "title": "Watermark",
       "addWatermark": "Add Watermark",
-      "size": "Size",
+      "size": {
+        "translation": "Size",
+        "context": "watermark font size"
+      },
       "location": "Choose a location to edit watermarks",
       "text": "Text",
-      "style": "Style",
+      "style": {
+        "translation": "Style",
+        "context": "watermark text style: bold, italic, color"
+      },
       "resetAllSettings": "Reset All Settings",
-      "font": "Font",
+      "font": {
+        "translation": "Font",
+        "context": "typeface (not baptismal font)"
+      },
       "addNew": "Add New",
       "locations": {
-        "center": "Center",
-        "topLeft": "Top Left",
+        "center": {
+          "translation": "Center",
+          "context": "watermark position on the page: center"
+        },
+        "topLeft": {
+          "translation": "Top Left",
+          "context": "watermark position on the page"
+        },
         "topRight": "Top Right",
-        "topCenter": "Top Center",
+        "topCenter": {
+          "translation": "Top Center",
+          "context": "watermark position on the page"
+        },
         "bottomLeft": "Bottom Left",
         "bottomRight": "Bottom Right",
         "bottomCenter": "Bottom Center"
@@ -707,72 +1316,156 @@
       "rotateCounterClockwise": "Rotate Counterclockwise",
       "rotatePageClockwise": "Rotate Page Clockwise",
       "rotatePageCounterClockwise": "Rotate Page Counterclockwise",
-      "moreOptions": "More Options",
+      "moreOptions": {
+        "translation": "More Options",
+        "context": "button: more page actions"
+      },
       "moreOptionsMenu": "More Thumbnails Options Menu",
       "enterPageNumbers": "Enter page numbers to select",
       "multiSelectPages": "Multi-Select Pages",
       "multiSelectPagesExample": "e.g. 1, 3, 5-10"
     },
     "thumbnailsControlOverlay": {
-      "move": "Move pages"
+      "move": {
+        "translation": "Move pages",
+        "context": "button: reorder pages"
+      }
     },
     "richText": {
-      "bold": "Bold",
-      "italic": "Italic",
-      "underline": "Underline",
-      "strikeout": "Strikeout",
+      "bold": {
+        "translation": "Bold",
+        "context": "text formatting button"
+      },
+      "italic": {
+        "translation": "Italic",
+        "context": "text formatting button"
+      },
+      "underline": {
+        "translation": "Underline",
+        "context": "text formatting button"
+      },
+      "strikeout": {
+        "translation": "Strikeout",
+        "context": "text formatting button: line through text"
+      },
       "alignLeft": "Text align left",
       "alignRight": "Text align right",
       "alignCenter": "Text align center",
       "justifyCenter": "Text justify center",
-      "alignTop": "Align top",
-      "alignMiddle": "Align middle",
-      "alignBottom": "Align bottom"
+      "alignTop": {
+        "translation": "Align top",
+        "context": "vertical text alignment button"
+      },
+      "alignMiddle": {
+        "translation": "Align middle",
+        "context": "vertical text alignment button"
+      },
+      "alignBottom": {
+        "translation": "Align bottom",
+        "context": "vertical text alignment button"
+      }
     },
     "customStampModal": {
-      "modalName": "Create New Stamp",
-      "stampText": "Stamp text",
-      "timestampText": "Timestamp text",
+      "modalName": {
+        "translation": "Create New Stamp",
+        "context": "dialog title: create a new rubber stamp"
+      },
+      "stampText": {
+        "translation": "Stamp text",
+        "context": "field label: the text on the rubber stamp"
+      },
+      "timestampText": {
+        "translation": "Timestamp text",
+        "context": "field label: user, date and time printed on the stamp"
+      },
       "Username": "Username",
       "Date": "Date",
       "Time": "Time",
       "fontStyle": "Font style",
       "dateFormat": "Date format",
-      "month": "Month",
-      "day": "Day",
-      "year": "Year",
-      "hour": "Hour",
+      "month": {
+        "translation": "Month",
+        "context": "date-format legend, e.g. MM = Month"
+      },
+      "day": {
+        "translation": "Day",
+        "context": "date-format legend, e.g. DD = Day"
+      },
+      "year": {
+        "translation": "Year",
+        "context": "date-format legend, e.g. YYYY = Year"
+      },
+      "hour": {
+        "translation": "Hour",
+        "context": "date-format legend, e.g. hh = Hour"
+      },
       "minute": "Minute",
-      "second": "Second",
+      "second": {
+        "translation": "Second",
+        "context": "date-format legend: second, unit of time (not ordinal 2nd)"
+      },
       "textColor": "Text color",
       "backgroundColor": "Background color",
       "dateToolTipLabel": "More info about date format",
       "previewCustomStamp": "Preview of",
-      "category": "Category",
+      "category": {
+        "translation": "Category",
+        "context": "rubber stamp group name"
+      },
       "categoryInstructions": "Type to name a new category",
-      "customStamp": "Custom Stamp"
+      "customStamp": {
+        "translation": "Custom Stamp",
+        "context": "a user-made rubber stamp"
+      }
     },
     "pageRedactModal": {
-      "addMark": "Add Mark",
+      "addMark": {
+        "translation": "Add Mark",
+        "context": "button: mark these pages for redaction"
+      },
       "pageSelection": "Page Selection",
-      "current": "Current Page",
-      "specify": "Specify Pages",
+      "current": {
+        "translation": "Current Page",
+        "context": "option: only the current page"
+      },
+      "specify": {
+        "translation": "Specify Pages",
+        "context": "option: enter specific page numbers"
+      },
       "odd": "Odd Pages only",
-      "even": "Even Pages only"
+      "even": {
+        "translation": "Even Pages only",
+        "context": "option: only even-numbered pages"
+      }
     },
     "lineStyleOptions": {
-      "title": "Style"
+      "title": {
+        "translation": "Style",
+        "context": "line style"
+      }
     },
     "settings": {
       "settings": "Settings",
       "searchSettings": "Search Settings",
-      "general": "General",
+      "general": {
+        "translation": "General",
+        "context": "settings tab: general"
+      },
       "language": "Language",
-      "theme": "Theme",
+      "theme": {
+        "translation": "Theme",
+        "context": "setting: app color theme"
+      },
       "darkMode": "Dark mode",
-      "lightMode": "Light mode",
+      "lightMode": {
+        "translation": "Light mode",
+        "context": "app color theme: light"
+      },
       "advancedSetting": "Advanced Settings",
-      "viewing": "Viewing",
+      "viewing": {
+        "translation": "Viewing",
+        "context": "settings section: document viewing"
+      },
       "disableFadePageNavigationComponent": "Disable Fade Page Navigation Component",
       "disableFadePageNavigationComponentDesc": "Always keep the Page Navigation Component on screen. Default behaviour is to fade it after certain period of inactivity.",
       "enabledFormFieldHighlighting": "Enable Form Field Highlights",
@@ -784,7 +1477,10 @@
       "disableToolDefaultStyleUpdateFromAnnotationPopupDesc": "Disables syncing of annotation style updates to the associated tool that created the annotation. So if an annotation's style is changed the tool default styles will not be updated.",
       "enableViewportRelativePositioning": "Enable Viewport-Relative Annotation Positioning",
       "enableViewportRelativePositioningDesc": "When enabled, moving annotations across pages with different rotations preserves their visual position and orientation.",
-      "notesPanel": "Notes Panel",
+      "notesPanel": {
+        "translation": "Notes Panel",
+        "context": "settings section: comments panel"
+      },
       "disableNoteSubmissionWithEnter": "Disable Note Submission With Enter",
       "disableNoteSubmissionWithEnterDesc": "Disable the ability to submit notes by only pressing Enter if it had previously been enabled. This will revert note submission to the default which is Ctrl/Cmd + Enter.",
       "disableAutoExpandCommentThread": "Disable Auto Expand Comment Thread",
@@ -793,19 +1489,31 @@
       "disableReplyCollapseDesc": "Disables the collapsing of the replies in the Notes Panel.",
       "disableTextCollapse": "Disable Text Collapse",
       "disableTextCollapseDesc": "Disables the collapsing of the annotation's text in the Notes Panel.",
-      "search": "Search",
+      "search": {
+        "translation": "Search",
+        "context": "settings section: search"
+      },
       "disableClearSearchOnPanelClose": "Disable Clear Search On Panel Close",
       "disableClearSearchOnPanelCloseDesc": "Disable clearing search results when user closes search panel. When disabled, search results are kept even if user closes and reopens search panel. Note, mobile devices never clear search results even if this setting is enabled. This is because the panel needs to be closed to view the search results on the document.",
-      "pageManipulation": "Page Manipulation",
+      "pageManipulation": {
+        "translation": "Page Manipulation",
+        "context": "settings section: page editing"
+      },
       "disablePageDeletionConfirmationModal": "Disable Page Deletion Confirmation Modal",
       "disablePageDeletionConfirmationModalDesc": "Disable the confirmation modal when deleting a page from the thumbnail view",
       "disableMultiselect": "Disable Multiselect",
       "disableMultiselectDesc": "Disable multi select in the left thumbnail panel",
       "miscellaneous": "Miscellaneous",
       "keyboardShortcut": "Keyboard Shortcuts",
-      "command": "Command",
+      "command": {
+        "translation": "Command",
+        "context": "keyboard shortcut table column: key combination"
+      },
       "description": "Description",
-      "action": "Action",
+      "action": {
+        "translation": "Action",
+        "context": "keyboard shortcut table column: what the shortcut does"
+      },
       "rotateDocumentClockwise": "Rotate the document clockwise",
       "rotateDocumentCounterclockwise": "Rotate the document counterclockwise",
       "copyText": "Copy selected text or annotations",
@@ -819,7 +1527,10 @@
       "zoomOut": "Zoom out",
       "setHeaderFocus": "Sets the focus to the header",
       "fitScreenWidth": "Fit the document to the screen width in a small screen(< 640px), otherwise fit it to its original size",
-      "print": "Print",
+      "print": {
+        "translation": "Print",
+        "context": "shortcut action: print the document (verb)"
+      },
       "bookmarkOpenPanel": "Quickly bookmark a page and open the bookmark panel",
       "goToPreviousPage": "Go to the previous page",
       "goToNextPage": "Go to the next page",
@@ -845,8 +1556,14 @@
       "selectCreateTextStrikeoutTool": "Select the AnnotationCreateTextStrikeout tool",
       "selectCreateTextUnderlineTool": "Select the AnnotationCreateTextUnderline tool",
       "editKeyboardShortcut": "Edit Keyboard Shortcut",
-      "setShortcut": "Set Shortcut",
-      "editShortcut": "Edit Shortcut",
+      "setShortcut": {
+        "translation": "Set Shortcut",
+        "context": "button: save the keyboard shortcut"
+      },
+      "editShortcut": {
+        "translation": "Edit Shortcut",
+        "context": "dialog title: record a new keyboard shortcut"
+      },
       "shortcutAlreadyExists": "The keyboard shortcut above already exists.",
       "contentEdit": {
         "copyText": "Copy selected text or annotations",
@@ -854,12 +1571,27 @@
         "pasteText": "Paste text or annotations",
         "undoChange": "Undo an annotation change",
         "redoChange": "Redo an annotation change",
-        "bold": "Bold",
-        "italic": "Italic",
-        "underline": "Underline",
-        "strikeout": "Strikeout"
+        "bold": {
+          "translation": "Bold",
+          "context": "shortcut action: bold text"
+        },
+        "italic": {
+          "translation": "Italic",
+          "context": "shortcut action: italic text"
+        },
+        "underline": {
+          "translation": "Underline",
+          "context": "shortcut action: underline text"
+        },
+        "strikeout": {
+          "translation": "Strikeout",
+          "context": "shortcut action: line through text"
+        }
       },
-      "close": "Close tooltip",
+      "close": {
+        "translation": "Close tooltip",
+        "context": "shortcut action: close the tooltip"
+      },
       "spreadsheetEditor": {
         "copyText": "Copy selected text or cells",
         "pasteText": "Paste text or cells",
@@ -881,14 +1613,29 @@
         "right": "Move cell selection box right",
         "enter": "Edit selected cell",
         "tab": "Move cell selection box to the right",
-        "delete": "Clear cell data"
+        "delete": {
+          "translation": "Clear cell data",
+          "context": "shortcut action: erase cell contents but keep the cell"
+        }
       }
     },
     "cellBorderStyle": {
-      "none": "None",
-      "thin": "Solid",
-      "dashed": "Dashed",
-      "dotted": "Dotted"
+      "none": {
+        "translation": "None",
+        "context": "cell border style: no border"
+      },
+      "thin": {
+        "translation": "Solid",
+        "context": "cell border style: solid line"
+      },
+      "dashed": {
+        "translation": "Dashed",
+        "context": "cell border style: dashed line"
+      },
+      "dotted": {
+        "translation": "Dotted",
+        "context": "cell border style: dotted line"
+      }
     }
   },
   "warning": {
@@ -898,13 +1645,25 @@
       "deleteLastPageMessage": "You cannot delete all pages in the document."
     },
     "extractPage": {
-      "title": "Extract Page",
+      "title": {
+        "translation": "Extract Page",
+        "context": "dialog title: extract pages to a new file"
+      },
       "message": "Are you sure you want to extract the selected page(s)?",
-      "confirmBtn": "Extract",
-      "secondaryBtn": "Extract and Delete"
+      "confirmBtn": {
+        "translation": "Extract",
+        "context": "button: extract the pages (verb)"
+      },
+      "secondaryBtn": {
+        "translation": "Extract and Delete",
+        "context": "button: extract pages, then delete them from this document"
+      }
     },
     "redaction": {
-      "applyTile": "Apply Redaction",
+      "applyTile": {
+        "translation": "Apply Redaction",
+        "context": "dialog title: permanently apply the redactions"
+      },
       "applyMessage": "This action will permanently remove all items selected for redaction. It cannot be undone."
     },
     "deleteBookmark": {
@@ -912,7 +1671,10 @@
       "message": "Are you sure you want to delete these bookmarks? You cannot undo this action."
     },
     "deleteOutline": {
-      "title": "Delete Outline?",
+      "title": {
+        "translation": "Delete Outline?",
+        "context": "dialog title: delete outline (table of contents) entries?"
+      },
       "message": "Are you sure you want to delete these outlines?\n\nDeleting an outline that has nested outlines will result in the whole inner structure being deleted and, if needed, will have to be recreated."
     },
     "selectPage": {
@@ -931,9 +1693,15 @@
       "message": "Deleting will remove all comments, replies, and grouping and cannot be undone. \n\n Are you sure you want to delete these annotations?"
     },
     "closeFile": {
-      "title": "Close without downloading?",
+      "title": {
+        "translation": "Close without downloading?",
+        "context": "dialog title: close without downloading changes?"
+      },
       "message": "There are changes made to this document, are you sure you want to close it without downloading your work? You can't undo this action.",
-      "rejectDownloadButton": "Close without download"
+      "rejectDownloadButton": {
+        "translation": "Close without download",
+        "context": "button: close without downloading"
+      }
     },
     "connectToURL": {
       "title": "Security Warning",
@@ -944,15 +1712,24 @@
       "message": "This document is trying to submit a form to: \n\n{{- uri}}\n\n If you trust this document, click Confirm to submit the form."
     },
     "sheetTabRenameIssueOne": {
-      "title": "Edit Sheet Name",
+      "title": {
+        "translation": "Edit Sheet Name",
+        "context": "dialog title: rename the worksheet"
+      },
       "message": "This name already exists. Please enter another name."
     },
     "sheetTabRenameIssueTwo": {
-      "title": "Edit Sheet Name",
+      "title": {
+        "translation": "Edit Sheet Name",
+        "context": "dialog title: rename the worksheet"
+      },
       "message": "The sheet name cannot be empty. Please enter a name."
     },
     "sheetTabDeleteMessage": {
-      "title": "Delete Sheet",
+      "title": {
+        "translation": "Delete Sheet",
+        "context": "dialog title: delete the worksheet"
+      },
       "message": "Are you sure you want to delete this sheet?"
     },
     "officeEditorPageLayout": {
@@ -996,20 +1773,41 @@
     }
   },
   "tool": {
-    "pan": "Pan",
-    "select": "Select",
+    "pan": {
+      "translation": "Pan",
+      "context": "hand tool to drag the page around (not cookware)"
+    },
+    "select": {
+      "translation": "Select",
+      "context": "selection tool"
+    },
     "selectAnOption": "Select an option",
-    "Marquee": "Marquee Zoom",
+    "Marquee": {
+      "translation": "Marquee Zoom",
+      "context": "zoom tool: drag a rectangle to zoom into it"
+    },
     "Link": "Link URL or Page",
     "Standard": "Standard",
     "Custom": "Custom"
   },
   "link": {
-    "url": "URL",
-    "page": "Page",
+    "url": {
+      "translation": "URL",
+      "context": "web address (URL)"
+    },
+    "page": {
+      "translation": "Page",
+      "context": "link target: a page in the document"
+    },
     "enterurl": "Enter URL you would like to link to",
-    "enterUrlAlt": "Enter URL",
-    "insertLink": "Insert Link",
+    "enterUrlAlt": {
+      "translation": "Enter URL",
+      "context": "input label: enter a web address"
+    },
+    "insertLink": {
+      "translation": "Insert Link",
+      "context": "button: insert a hyperlink"
+    },
     "insertLinkOrPage": "Insert Link or Page",
     "enterpage": "Enter the page number you would like to link to",
     "urlLink": "URL link"
@@ -1019,12 +1817,24 @@
     "enterUrl": "Enter file URL",
     "extension": "File Extension",
     "existingFile": "File is already open",
-    "addTab": "Add Tab",
-    "newTab": "New Tab"
+    "addTab": {
+      "translation": "Add Tab",
+      "context": "button: open a document in a new tab"
+    },
+    "newTab": {
+      "translation": "New Tab",
+      "context": "a new document tab"
+    }
   },
   "datePicker": {
-    "previousMonth": "Previous Month",
-    "nextMonth": "Next Month",
+    "previousMonth": {
+      "translation": "Previous Month",
+      "context": "calendar button: previous month"
+    },
+    "nextMonth": {
+      "translation": "Next Month",
+      "context": "calendar button: next month"
+    },
     "months": [
       "January",
       "February",
@@ -1071,7 +1881,10 @@
       "Fri",
       "Sat"
     ],
-    "today": "Today",
+    "today": {
+      "translation": "Today",
+      "context": "calendar button: jump to today"
+    },
     "invalidDateTime": "Invalid Date/Time: Input should match format"
   },
   "formField": {
@@ -1082,36 +1895,87 @@
     "formFieldPopup": {
       "fieldName": "Field Name",
       "fieldValue": "Default Value",
-      "readOnly": "Read Only",
-      "multiSelect": "Multi Select",
-      "required": "Required",
-      "multiLine": "Multiline",
+      "readOnly": {
+        "translation": "Read Only",
+        "context": "form field setting: cannot be edited"
+      },
+      "multiSelect": {
+        "translation": "Multi Select",
+        "context": "form field setting: allow selecting multiple options"
+      },
+      "required": {
+        "translation": "Required",
+        "context": "form field setting: must be filled in"
+      },
+      "multiLine": {
+        "translation": "Multiline",
+        "context": "form field setting: allow multiple lines of text (not phone lines)"
+      },
       "apply": "Apply",
       "cancel": "Cancel",
       "flags": "Field Flags",
-      "fieldSize": "Field Size",
+      "fieldSize": {
+        "translation": "Field Size",
+        "context": "form field width and height"
+      },
       "options": "Options",
-      "properties": "Properties",
+      "properties": {
+        "translation": "Properties",
+        "context": "form field settings"
+      },
       "radioGroups": "Radio buttons with the same Field Name will belong in the same grouping.",
       "nameRequired": "Field name is required",
-      "fieldIndicator": "Field Indicators",
-      "documentFieldIndicator": "Document Field Indicators",
-      "includeFieldIndicator": "Include Field Indicator",
+      "fieldIndicator": {
+        "translation": "Field Indicators",
+        "context": "markers that point users to form fields"
+      },
+      "documentFieldIndicator": {
+        "translation": "Document Field Indicators",
+        "context": "markers that point users to form fields in the document"
+      },
+      "includeFieldIndicator": {
+        "translation": "Include Field Indicator",
+        "context": "checkbox: show a marker pointing to this field"
+      },
       "indicatorPlaceHolders": {
-        "TextFormField": "Insert Text Here",
+        "TextFormField": {
+          "translation": "Insert Text Here",
+          "context": "marker text on a text field: type here"
+        },
         "DatePickerFormField": "Select Date",
-        "CheckBoxFormField": "Check",
-        "RadioButtonFormField": "Fill",
-        "ListBoxFormField": "Select",
-        "ComboBoxFormField": "Select",
+        "CheckBoxFormField": {
+          "translation": "Check",
+          "context": "marker text on a checkbox: tick this box"
+        },
+        "RadioButtonFormField": {
+          "translation": "Fill",
+          "context": "marker text on a radio button: choose this option"
+        },
+        "ListBoxFormField": {
+          "translation": "Select",
+          "context": "marker text on a list: choose an option"
+        },
+        "ComboBoxFormField": {
+          "translation": "Select",
+          "context": "marker text on a dropdown: choose an option"
+        },
         "SignatureFormField": {
           "fullSignature": "Sign Here",
-          "initialsSignature": "Initial Here"
+          "initialsSignature": {
+            "translation": "Initial Here",
+            "context": "marker text on a signature field: write your initials here"
+          }
         }
       },
       "size": "Size",
-      "width": "Width",
-      "height": "Height",
+      "width": {
+        "translation": "Width",
+        "context": "form field dimension"
+      },
+      "height": {
+        "translation": "Height",
+        "context": "form field dimension"
+      },
       "invalidField": {
         "duplicate": "Field Name already exists",
         "empty": "Field Name cannot be empty"
@@ -1119,7 +1983,10 @@
     },
     "formFieldPanel": {
       "SignatureFormField": "Signature Field Annotation",
-      "CheckBoxFormField": "Checkbox Field Annotation",
+      "CheckBoxFormField": {
+        "translation": "Checkbox Field Annotation",
+        "context": "panel title: checkbox form field"
+      },
       "RadioButtonFormField": "Radio Button Field Annotation",
       "ListBoxFormField": "List Box Field Annotation",
       "ComboBoxFormField": "Combo Box Field Annotation",
@@ -1129,13 +1996,34 @@
     "apply": "Apply Fields",
     "type": "Field Type",
     "types": {
-      "text": "Text",
-      "signature": "Signature",
-      "checkbox": "Check box",
-      "radio": "Radio button",
-      "listbox": "List box",
-      "combobox": "Combo box",
-      "button": "Button"
+      "text": {
+        "translation": "Text",
+        "context": "form field type: text input"
+      },
+      "signature": {
+        "translation": "Signature",
+        "context": "form field type: signature"
+      },
+      "checkbox": {
+        "translation": "Check box",
+        "context": "form field type: checkbox"
+      },
+      "radio": {
+        "translation": "Radio button",
+        "context": "form field type: radio button"
+      },
+      "listbox": {
+        "translation": "List box",
+        "context": "form field type: list box"
+      },
+      "combobox": {
+        "translation": "Combo box",
+        "context": "form field type: combo box, a dropdown (keep distinct from List box)"
+      },
+      "button": {
+        "translation": "Button",
+        "context": "form field type: clickable button (not keyboard key)"
+      }
     }
   },
   "alignmentPopup": {
@@ -1146,24 +2034,60 @@
     "alignRight": "Align Right",
     "alignTop": "Align Top",
     "alignBottom": "Align Bottom",
-    "distribute": "Distribute",
-    "distributeHorizontal": "Distribute Horizontally",
-    "distributeVertical": "Distribute Vertically"
+    "distribute": {
+      "translation": "Distribute",
+      "context": "space annotations evenly (not 'hand out')"
+    },
+    "distributeHorizontal": {
+      "translation": "Distribute Horizontally",
+      "context": "space annotations evenly left to right"
+    },
+    "distributeVertical": {
+      "translation": "Distribute Vertically",
+      "context": "space annotations evenly top to bottom"
+    }
   },
   "digitalSignatureModal": {
     "certification": "certification",
     "Certification": "Certification",
-    "signature": "signature",
-    "Signature": "Signature",
-    "valid": "valid",
-    "invalid": "invalid",
-    "unknown": "unknown",
-    "title": "{{type}} Properties",
+    "signature": {
+      "translation": "signature",
+      "context": "noun, inserted as {{type}} mid-sentence (lowercase)"
+    },
+    "Signature": {
+      "translation": "Signature",
+      "context": "noun, inserted as {{type}} in a title"
+    },
+    "valid": {
+      "translation": "valid",
+      "context": "status adjective, inserted as {{status}}"
+    },
+    "invalid": {
+      "translation": "invalid",
+      "context": "status adjective, inserted as {{status}}"
+    },
+    "unknown": {
+      "translation": "unknown",
+      "context": "fallback when the status or signer name is unknown"
+    },
+    "title": {
+      "translation": "{{type}} Properties",
+      "context": "dialog title; {{type}} is \"Signature\" or \"Certification\""
+    },
     "header": {
-      "documentIntegrity": "Document Integrity",
-      "identitiesTrust": "Identities & Trust",
+      "documentIntegrity": {
+        "translation": "Document Integrity",
+        "context": "heading: whether the document was altered"
+      },
+      "identitiesTrust": {
+        "translation": "Identities & Trust",
+        "context": "heading: signer identity and certificate trust"
+      },
       "generalErrors": "General Errors",
-      "digestStatus": "Digest Status"
+      "digestStatus": {
+        "translation": "Digest Status",
+        "context": "heading: cryptographic hash (digest) check result"
+      }
     },
     "documentPermission": {
       "noChangesAllowed": "The {{editor}} has specified that no changes are allowed for this document",
@@ -1183,8 +2107,14 @@
     },
     "signerIdentity": {
       "preamble": "The signer's identity is ",
-      "valid": "valid.",
-      "unknown": "unknown."
+      "valid": {
+        "translation": "valid.",
+        "context": "ends \"The signer's identity is valid.\""
+      },
+      "unknown": {
+        "translation": "unknown.",
+        "context": "ends \"The signer's identity is unknown.\""
+      }
     },
     "summaryBox": {
       "summary": "Digital {{type}} is {{status}}",
@@ -1192,15 +2122,42 @@
     }
   },
   "digitalSignatureVerification": {
-    "certifier": "certifier",
-    "certified": "certified",
-    "Certified": "Certified",
-    "Certification": "Certification",
-    "signer": "signer",
-    "signed": "signed",
-    "Signed": "Signed",
-    "Signature": "Signature",
-    "by": "by",
+    "certifier": {
+      "translation": "certifier",
+      "context": "noun: the person who certified the document"
+    },
+    "certified": {
+      "translation": "certified",
+      "context": "past participle; ends \"has not been modified since it was certified\""
+    },
+    "Certified": {
+      "translation": "Certified",
+      "context": "starts \"Certified by NAME on DATE\""
+    },
+    "Certification": {
+      "translation": "Certification",
+      "context": "noun, inserted as {{verificationType}}"
+    },
+    "signer": {
+      "translation": "signer",
+      "context": "noun: the person who signed the document"
+    },
+    "signed": {
+      "translation": "signed",
+      "context": "past participle; ends \"has not been modified since it was signed\""
+    },
+    "Signed": {
+      "translation": "Signed",
+      "context": "starts \"Signed by NAME on DATE\""
+    },
+    "Signature": {
+      "translation": "Signature",
+      "context": "noun, inserted as {{verificationType}}"
+    },
+    "by": {
+      "translation": "by",
+      "context": "preposition in \"Signed by NAME\""
+    },
     "on": "on",
     "disallowedChange": "Disallowed Change: {{type}}, objnum: {{objnum}}",
     "unsignedSignatureField": "Unsigned signature field: {{fieldName}}",
@@ -1217,7 +2174,10 @@
       "permissionsVerificationDisabled": "Permissions verification has been disabled.",
       "hasAllowedChanges": "The document has changes that are allowed by the signature's permissions settings.",
       "invalidatedByDisallowedChanges": "The document has changes that are disallowed by the signature's permissions settings.",
-      "unmodified": "The document has not been modified since it was",
+      "unmodified": {
+        "translation": "The document has not been modified since it was",
+        "context": "sentence start; followed by \"signed.\" or \"certified.\", e.g. \"The document has not been modified since it was signed.\""
+      },
       "unsupportedPermissionsFeatures": "Encountered unsupported permissions features."
     },
     "trustStatus": {
@@ -1244,9 +2204,18 @@
     },
     "signatureDetails": {
       "signatureDetails": "Signature Details",
-      "contactInformation": "Contact Information",
-      "location": "Location",
-      "reason": "Reason",
+      "contactInformation": {
+        "translation": "Contact Information",
+        "context": "label: signer's contact details"
+      },
+      "location": {
+        "translation": "Location",
+        "context": "label: where the document was signed"
+      },
+      "reason": {
+        "translation": "Reason",
+        "context": "label: reason for signing"
+      },
       "signingTime": "Signing Time",
       "noContactInformation": "No contact information provided",
       "noLocation": "No location provided",
@@ -1260,19 +2229,40 @@
     },
     "verificationStatus": {
       "valid": "{{verificationType}} is valid.",
-      "failed": "{{verificationType}} failed."
+      "failed": {
+        "translation": "{{verificationType}} failed.",
+        "context": "{{verificationType}} is \"Signature\" or \"Certification\""
+      }
     }
   },
   "cropPopUp": {
     "title": "Pages to Crop",
-    "allPages": "All",
+    "allPages": {
+      "translation": "All",
+      "context": "option: crop all pages"
+    },
     "singlePage": "Current Page",
-    "multiPage": "Specify Page",
-    "cropDimensions": "Crop Dimensions",
+    "multiPage": {
+      "translation": "Specify Page",
+      "context": "option: enter which pages to crop"
+    },
+    "cropDimensions": {
+      "translation": "Crop Dimensions",
+      "context": "heading: size of the crop area (not farm crop)"
+    },
     "dimensionInput": {
-      "unitOfMeasurement": "Unit",
-      "autoTrim": "Presets",
-      "autoTrimCustom": "Custom"
+      "unitOfMeasurement": {
+        "translation": "Unit",
+        "context": "measurement unit"
+      },
+      "autoTrim": {
+        "translation": "Presets",
+        "context": "label: predefined crop sizes"
+      },
+      "autoTrimCustom": {
+        "translation": "Custom",
+        "context": "option: user-defined crop size"
+      }
     },
     "cropModal": {
       "applyTitle": "Apply crop?",
@@ -1282,10 +2272,19 @@
     }
   },
   "snippingPopUp": {
-    "title": "Snipping Tool",
+    "title": {
+      "translation": "Snipping Tool",
+      "context": "title: tool that captures part of a page"
+    },
     "clipboard": "Copy to Clipboard",
-    "download": "Download",
-    "cropAndRemove": "Crop and Remove",
+    "download": {
+      "translation": "Download",
+      "context": "option: download the capture as an image"
+    },
+    "cropAndRemove": {
+      "translation": "Crop and Remove",
+      "context": "option: crop the page and remove the other pages"
+    },
     "snippingModal": {
       "applyTitle": "Apply snipping?",
       "applyMessage": "This action will permanently cut out the specified area and remove other pages. It cannot be undone.",
@@ -1300,17 +2299,38 @@
   "redactionPanel": {
     "noMarkedRedactions": "Start redacting by marking text, regions, pages or making a search.",
     "redactionSearchPlaceholder": "Redact by keywords or patterns",
-    "redactionCounter": "Marked for Redaction",
-    "clearMarked": "Clear",
-    "redactAllMarked": "Redact All",
-    "redactionItems": "Redaction Items",
+    "redactionCounter": {
+      "translation": "Marked for Redaction",
+      "context": "label next to a count: content marked for redaction"
+    },
+    "clearMarked": {
+      "translation": "Clear",
+      "context": "button: remove all redaction marks (not 'transparent')"
+    },
+    "redactAllMarked": {
+      "translation": "Redact All",
+      "context": "button: permanently black out all marked content"
+    },
+    "redactionItems": {
+      "translation": "Redaction Items",
+      "context": "screen reader, after \"Page 2\": redaction items on that page"
+    },
     "redactionItem": {
-      "regionRedaction": "Region redaction",
-      "fullPageRedaction": "Full page redaction",
+      "regionRedaction": {
+        "translation": "Region redaction",
+        "context": "list item: redacted area of the page"
+      },
+      "fullPageRedaction": {
+        "translation": "Full page redaction",
+        "context": "list item: the whole page is redacted"
+      },
       "fullVideoFrameRedaction": "Video Redaction",
       "audioRedaction": "Audio Redaction",
       "fullVideoFrameAndAudioRedaction": "Video and Audio Redaction",
-      "image": "Image"
+      "image": {
+        "translation": "Image",
+        "context": "list item: a redacted image"
+      }
     },
     "expand": "Expand",
     "collapse": "Collapse",
@@ -1325,16 +2345,25 @@
     }
   },
   "portfolio": {
-    "createPDFPortfolio": "Create PDF Portfolio",
+    "createPDFPortfolio": {
+      "translation": "Create PDF Portfolio",
+      "context": "dialog title: create a PDF portfolio (one PDF bundling several files)"
+    },
     "uploadFiles": "Upload Files",
     "uploadFolder": "Upload Folder",
     "addFiles": "Add Files",
     "addFile": "Add File",
     "addFolder": "Add Folder",
     "createFolder": "Create Folder",
-    "portfolioPanelTitle": "PDF Portfolio",
+    "portfolioPanelTitle": {
+      "translation": "PDF Portfolio",
+      "context": "panel title: PDF portfolio (one PDF bundling several files)"
+    },
     "portfolioNewFolder": "New Folder",
-    "portfolioDocumentTitle": "Document Title",
+    "portfolioDocumentTitle": {
+      "translation": "Document Title",
+      "context": "label: file name in the portfolio"
+    },
     "portfolioFolderPlaceholder": "Folder Name",
     "portfolioFilePlaceholder": "File Name",
     "folderNameAlreadyExists": "Folder name already exists",
@@ -1343,7 +2372,10 @@
     "fileAlreadyExists": "File Already Exists",
     "fileAlreadyExistsMessage": "The file \"{{fileName}}\" already exists in the portfolio.",
     "deletePortfolio": "Are you sure you want to delete \"{{fileName}}\"?",
-    "reselect": "Reselect"
+    "reselect": {
+      "translation": "Reselect",
+      "context": "button: choose another file"
+    }
   },
   "languageModal": {
     "selectLanguage": "Select language"
@@ -1595,21 +2627,45 @@
   "insertPageModal": {
     "title": "Insert New Page",
     "tabs": {
-      "blank": "Blank",
-      "upload": "Upload"
+      "blank": {
+        "translation": "Blank",
+        "context": "tab: insert blank pages"
+      },
+      "upload": {
+        "translation": "Upload",
+        "context": "tab: insert pages from an uploaded file"
+      }
     },
     "pagePlacements": {
-      "header": "Page Placement",
-      "above": "Above Page",
-      "below": "Below Page"
+      "header": {
+        "translation": "Page Placement",
+        "context": "heading: insert before or after a page"
+      },
+      "above": {
+        "translation": "Above Page",
+        "context": "option: insert above the page"
+      },
+      "below": {
+        "translation": "Below Page",
+        "context": "option: insert below the page"
+      }
     },
     "pageLocations": {
       "header": "Page Location",
-      "specify": "Specify Page",
+      "specify": {
+        "translation": "Specify Page",
+        "context": "option: enter a page number"
+      },
       "specifyLocation": "Specify Page Location",
       "amount": "Number Of Pages",
-      "total": "Total",
-      "pages": "Pages"
+      "total": {
+        "translation": "Total",
+        "context": "as in \"Total: 12 Pages\""
+      },
+      "pages": {
+        "translation": "Pages",
+        "context": "as in \"Total: 12 Pages\""
+      }
     },
     "pageDimensions": {
       "header": "Page Dimensions",
@@ -1620,7 +2676,10 @@
         "juniorLegal": "Junior legal",
         "custom": "Custom"
       },
-      "units": "Units"
+      "units": {
+        "translation": "Units",
+        "context": "measurement unit"
+      }
     },
     "browse": "Browse Files",
     "fileSelected": {
@@ -1628,7 +2687,10 @@
     },
     "button": "Add Page(s)",
     "selectPages": "Select Pages to Add",
-    "page": "Page",
+    "page": {
+      "translation": "Page",
+      "context": "label before a colon: a document page"
+    },
     "warning": {
       "title": "Exit insert new page?",
       "message": "Exiting will cancel all of the selections you have made so far. Are you sure you still want to exit?"
@@ -1639,20 +2701,47 @@
     "or": "Or",
     "browse": "Browse Files",
     "startSync": "Start Sync",
-    "stopSync": "Stop Sync",
+    "stopSync": {
+      "translation": "Stop Sync",
+      "context": "button: stop syncing scroll between two documents"
+    },
     "closeDocument": "Close Document",
     "save": "Save Document",
     "comparePanel": {
       "Find": "Find in document",
-      "changesList": "Change List",
-      "change": "Change",
-      "old": "Old",
-      "new": "New",
-      "page": "Page",
+      "changesList": {
+        "translation": "Change List",
+        "context": "heading: list of differences between documents"
+      },
+      "change": {
+        "translation": "Change",
+        "context": "one difference between the documents (noun)"
+      },
+      "old": {
+        "translation": "Old",
+        "context": "label: previous version of the text"
+      },
+      "new": {
+        "translation": "New",
+        "context": "label: updated version of the text"
+      },
+      "page": {
+        "translation": "Page",
+        "context": "a document page; before the page number"
+      },
       "textContent": "Text Content",
-      "delete": "delete",
-      "insert": "insert",
-      "edit": "edit"
+      "delete": {
+        "translation": "delete",
+        "context": "type of text change, lowercase, after \"Text Content -\""
+      },
+      "insert": {
+        "translation": "insert",
+        "context": "type of text change, lowercase, after \"Text Content -\""
+      },
+      "edit": {
+        "translation": "edit",
+        "context": "type of text change, lowercase, after \"Text Content -\""
+      }
     }
   },
   "saveModal": {
@@ -1660,15 +2749,27 @@
     "saveAs": "Save As",
     "general": "General",
     "fileName": "File Name",
-    "fileType": "File Type",
+    "fileType": {
+      "translation": "File Type",
+      "context": "label: file format"
+    },
     "fileLocation": "File Location",
     "browse": "Browse",
-    "pageRange": "Page Range",
-    "all": "All",
+    "pageRange": {
+      "translation": "Page Range",
+      "context": "heading: which pages to save"
+    },
+    "all": {
+      "translation": "All",
+      "context": "option: all pages"
+    },
     "currentView": "Current View",
     "currentPage": "Current Page",
     "specifyPage": "Specify Page",
-    "properties": "Properties",
+    "properties": {
+      "translation": "Properties",
+      "context": "heading: what content to include"
+    },
     "includeAnnotation": "Include Annotations",
     "includeComments": "Include Comments",
     "watermark": "Watermark",
@@ -1683,19 +2784,40 @@
   },
   "stylePanel": {
     "headings": {
-      "styles": "Styles",
-      "annotation": "Annotation",
+      "styles": {
+        "translation": "Styles",
+        "context": "heading: annotation styles"
+      },
+      "annotation": {
+        "translation": "Annotation",
+        "context": "after a tool name, as in \"Rectangle Annotation\""
+      },
       "annotations": "Annotations",
-      "tool": "Tool",
+      "tool": {
+        "translation": "Tool",
+        "context": "after a tool name, as in \"Rectangle Tool\""
+      },
       "textStyles": "Text Styles",
       "currentColor": "Current Color",
-      "customColors": "Custom Colors",
+      "customColors": {
+        "translation": "Custom Colors",
+        "context": "heading: user-defined colors"
+      },
       "redactionTextLabel": "Add Text Label",
-      "redactionMarkOutline": "Mark Outline",
-      "redactionFill": "Redaction Color",
+      "redactionMarkOutline": {
+        "translation": "Mark Outline",
+        "context": "label: border color of the redaction mark"
+      },
+      "redactionFill": {
+        "translation": "Redaction Color",
+        "context": "label: fill color of the redacted area"
+      },
       "redactionTextPlaceholder": "Insert text label",
       "contentEdit": "Content Edit",
-      "zOrder": "Order"
+      "zOrder": {
+        "translation": "Order",
+        "context": "heading: stacking order of annotations (not purchase order)"
+      }
     },
     "lineStyles": {
       "startLineStyleLabel": "Start Line Style",
@@ -1708,24 +2830,39 @@
     "noSharedToolStyle": "Selected annotations do not share any styling properties.",
     "lineEnding": {
       "start": {
-        "dropdownLabel": "Line Start"
+        "dropdownLabel": {
+          "translation": "Line Start",
+          "context": "label: shape at the start of a line"
+        }
       },
       "end": {
-        "dropdownLabel": "Line End"
+        "dropdownLabel": {
+          "translation": "Line End",
+          "context": "label: shape at the end of a line"
+        }
       },
       "middle": {
-        "dropdownLabel": "Line Middle"
+        "dropdownLabel": {
+          "translation": "Line Middle",
+          "context": "label: dash pattern of the line"
+        }
       }
     },
     "borderStyle": {
-      "dropdownLabel": "Border"
+      "dropdownLabel": {
+        "translation": "Border",
+        "context": "label: border line pattern"
+      }
     },
     "fillStyle": {
       "dropdownLabel": "Fill Style"
     }
   },
   "signatureListPanel": {
-    "header": "Signature List",
+    "header": {
+      "translation": "Signature List",
+      "context": "panel title: saved signatures"
+    },
     "newSignature": "New Signature",
     "newSignatureAndInitial": "Create New Signature & Initials",
     "signatureList": {
@@ -1734,30 +2871,72 @@
     }
   },
   "rubberStampPanel": {
-    "header": "Stamps",
-    "standard": "Standard Stamps",
-    "preset": "Preset",
-    "custom": "Custom",
+    "header": {
+      "translation": "Stamps",
+      "context": "panel title: rubber stamps (not postage stamps)"
+    },
+    "standard": {
+      "translation": "Standard Stamps",
+      "context": "built-in rubber stamps"
+    },
+    "preset": {
+      "translation": "Preset",
+      "context": "tab: predefined stamps"
+    },
+    "custom": {
+      "translation": "Custom",
+      "context": "tab: user-created stamps"
+    },
     "categories": "Categories",
-    "filter": "Filter",
-    "searchStamps": "Search Stamps"
+    "filter": {
+      "translation": "Filter",
+      "context": "button: filter the stamp list (verb)"
+    },
+    "searchStamps": {
+      "translation": "Search Stamps",
+      "context": "search box: search rubber stamps"
+    }
   },
   "colorPickerModal": {
     "modalTitle": "Color Picker"
   },
   "accessibility": {
     "landmarks": {
-      "topHeader": "Top Header",
-      "leftHeader": "Left Header",
-      "rightHeader": "Right Header",
-      "bottomHeader": "Bottom Header",
-      "documentContent": "Document Content"
+      "topHeader": {
+        "translation": "Top Header",
+        "context": "screen reader landmark: top toolbar"
+      },
+      "leftHeader": {
+        "translation": "Left Header",
+        "context": "screen reader landmark: left toolbar"
+      },
+      "rightHeader": {
+        "translation": "Right Header",
+        "context": "screen reader landmark: right toolbar"
+      },
+      "bottomHeader": {
+        "translation": "Bottom Header",
+        "context": "screen reader landmark: bottom toolbar"
+      },
+      "documentContent": {
+        "translation": "Document Content",
+        "context": "screen reader landmark: document area"
+      }
     },
     "label": "Accessibility",
     "accessibilityMode": "Accessibility Mode",
-    "skipTo": "Skip to",
-    "document": "Document",
-    "notes": "Notes"
+    "skipTo": {
+      "translation": "Skip to",
+      "context": "heading of skip links: skip to"
+    },
+    "document": {
+      "translation": "Document",
+      "context": "skip link: go to the document"
+    },
+    "notes": {
+      "translation": "Notes",
+      "context": "skip link: go to the comments"
+    }
   },
   "formulaBar": {
     "label": "Formula Bar",

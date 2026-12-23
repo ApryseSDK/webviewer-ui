@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
+import DataElements from 'constants/dataElement';
 
 const DatePicker = ({ onClick, annotation, onDatePickerShow }) => {
   const dateContainerRef = useRef(null);
@@ -22,7 +23,7 @@ const DatePicker = ({ onClick, annotation, onDatePickerShow }) => {
     };
   }, []);
   return (
-    <div data-element="datePickerContainer">
+    <div data-element={DataElements.DATE_PICKER_CONTAINER}>
       <div ref={dateContainerRef}/>
     </div>
   );

@@ -39,7 +39,9 @@ export default function useTabFocus(enabled = true) {
     };
 
     const keydownListener = (e) => {
-      if (e.key === 'Tab') {
+      // This redirect only corrects forward Tab landing on the wrong reading-order node. Shift+Tab must
+      // always be able to leave the viewer, so it skips this redirect entirely, before computing anything.
+      if (e.key === 'Tab' && !e.shiftKey) {
         const documentViewer = core.getDocumentViewer();
         const viewerElement = documentViewer.getViewerElement();
         if (!viewerElement || !viewerElement.isConnected) {
@@ -47,16 +49,16 @@ export default function useTabFocus(enabled = true) {
         }
 
         const activeElement = getRootNode().activeElement;
-        let nextElement;
-        if (e.shiftKey) {
-          nextElement = getNextFocusableElement(activeElement, -1);
-        } else {
-          nextElement = getNextFocusableElement(activeElement, 1);
+        const nextElement = getNextFocusableElement(activeElement, 1);
+        const isNextElementInViewer = nextElement && viewerElement.contains(nextElement);
+        if (!isNextElementInViewer) {
+          return;
         }
+
         const displayMode = documentViewer.getDisplayModeManager().getDisplayMode();
         const visiblePages = displayMode.getVisiblePages();
         const currentPageContainers = visiblePages.map((page) => getRootNode().querySelector(`#pageContainer${page}`));
-        const isActiveElementInContainers = currentPageContainers.some((container) => container.contains(activeElement));
+        const isActiveElementInContainers = currentPageContainers.some((container) => container?.contains(activeElement));
         // get the correct page if the last selected element was outside of the visible page containers or if the active element is the document
         if ((nextElement.id.includes('pageText') && !isActiveElementInContainers) || activeElement?.className === 'document') {
           e.preventDefault();

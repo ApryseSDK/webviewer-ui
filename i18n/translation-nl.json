@@ -6,42 +6,42 @@
     "apply": "Toepassen",
     "applyAll": "Alles toepassen",
     "calendar": "Kalender",
-    "calibrate": "Ijken",
+    "calibrate": "Kalibreren",
     "cancel": "Annuleren",
     "confirm": "Bevestigen",
-    "currentPageIs": "De huidige pagina is",
-    "clear": "Legen",
-    "clearAll": "Wis alles",
+    "currentPageIs": "Huidige pagina is",
+    "clear": "Wissen",
+    "clearAll": "Alles wissen",
     "close": "Sluiten",
     "undo": "Ongedaan maken",
     "redo": "Klaar",
-    "reload": "Herladen",
+    "reload": "Opnieuw laden",
     "comment": "Opmerking",
     "reply": "Antwoorden",
-    "copy": "Kopieer",
-    "cut": "Snee",
+    "copy": "Kopiëren",
+    "cut": "Knippen",
     "paste": "Plakken",
     "pasteWithoutFormatting": "Plakken zonder opmaak",
     "addComment": "Reactie toevoegen",
     "delete": "Verwijder",
     "deleted": "Verwijderd",
-    "group": "Groep",
-    "ungroup": "Ungroup",
+    "group": "Groeperen",
+    "ungroup": "Groepering opheffen",
     "download": "Download bestand",
-    "edit": "Titel aanpassen",
-    "collapse": "Instorten",
-    "expand": "Uitbreiden",
-    "extract": "Extract",
+    "edit": "Bewerken",
+    "collapse": "Samenvouwen",
+    "expand": "Uitvouwen",
+    "extract": "Extraheren",
     "extractPage": "Pagina uitpakken",
     "enterFullscreen": "Document in volledig scherm",
     "exitFullscreen": "Document normaal weergeven",
     "fit": "Zoomen",
-    "fitToPage": "Vensterhoogte",
-    "fitToWidth": "Vensterbreedte",
+    "fitToPage": "Aanpassen aan pagina",
+    "fitToWidth": "Aanpassen aan breedte",
     "more": "Meer",
     "openFile": "Open bestand",
     "showMoreFiles": "Meer bestanden weergeven",
-    "page": "Bladzijde",
+    "page": "Pagina",
     "of": "van",
     "pagePrev": "Vorige pagina",
     "pageNext": "Volgende bladzijde",
@@ -67,7 +67,7 @@
     "update": "Bijwerken",
     "showMoreResults": "Toon meer resultaten",
     "sign": "Ondertekenen",
-    "style": "Opmaak",
+    "style": "Stijl",
     "submit": "Verzenden",
     "zoom": "Zoom",
     "zoomIn": "Zoom in",
@@ -75,10 +75,10 @@
     "zoomSet": "Zoom instellen",
     "zoomChanged": "Huidige zoom is",
     "zoomControls": "Zoomregelaars",
-    "draw": "Teken",
-    "type": "Type",
+    "draw": "Tekenen",
+    "type": "Typen",
     "upload": "Uploaden",
-    "link": "Koppeling",
+    "link": "Koppelen",
     "unlink": "Koppeling verwijderen",
     "fileAttachmentDownload": "Download bijgevoegd bestand",
     "prevResult": "Vorig resultaat",
@@ -100,7 +100,7 @@
     "replace": "Vervangen",
     "replacePage": "Pagina vervangen",
     "goToResult": "Ga naar resultaat",
-    "modal": "modaal",
+    "modal": "dialoogvenster",
     "isOpen": "is geopend",
     "setDestination": "Bestemming instellen",
     "showLess": "laat minder zien",
@@ -113,16 +113,16 @@
     "deselectAll": "Deselecteer alles",
     "select": "Selecteer",
     "buttonPressed": "{{buttonName}} knop ingedrukt",
-    "moveToTop": "Ga naar boven",
-    "moveToBottom": "Naar beneden verplaatsen",
+    "moveToTop": "Naar begin verplaatsen",
+    "moveToBottom": "Naar einde verplaatsen",
     "movePageToTop": "Pagina naar boven verplaatsen",
     "movePageToBottom": "Pagina naar beneden verplaatsen",
     "moveUp": "Naar boven verplaatsen",
     "moveDown": "Naar beneden verplaatsen",
-    "moveLeft": "Naar links bewegen",
-    "moveRight": "Ga naar rechts",
+    "moveLeft": "Naar links verplaatsen",
+    "moveRight": "Naar rechts verplaatsen",
     "backToMenu": "Terug naar menu",
-    "redactPages": "Pagina's redigeren",
+    "redactPages": "Pagina's redacteren",
     "playAudio": "Audio afspelen",
     "pauseAudio": "audio pauze",
     "selectAll": "Selecteer alles",
@@ -134,9 +134,9 @@
     "startComparison": "Vergelijking starten",
     "showComparison": "Toon vergelijking",
     "highlightChanges": "Wijzigingen markeren",
-    "back": "Rug",
-    "clearSignature": "Duidelijke handtekening",
-    "clearInitial": "Duidelijke beginletter",
+    "back": "Terug",
+    "clearSignature": "Handtekening wissen",
+    "clearInitial": "Initialen wissen",
     "readOnlySignature": "Alleen-lezen handtekening kan niet worden verwijderd",
     "newDocument": "Nieuw document",
     "sideBySideView": "Zij aan zij weergave",
@@ -156,17 +156,17 @@
     "bringForward": "Naar voren brengen"
   },
   "annotation": {
-    "areaMeasurement": "Oppervlaktemeting",
+    "areaMeasurement": "Oppervlakte",
     "arc": "Boog",
     "arcMeasurement": "Boog meting",
     "arrow": "Pijl",
-    "callout": "Opmerking met pijl",
+    "callout": "Toelichting",
     "crop": "Pagina bijsnijden",
-    "caret": "Dakje",
+    "caret": "Invoegteken",
     "dateFreeText": "Kalender",
-    "formFillCheckmark": "Kruis aan",
+    "formFillCheckmark": "Vinkje",
     "formFillCross": "Kruis",
-    "distanceMeasurement": "Afstandsmeting",
+    "distanceMeasurement": "Afstand",
     "rectangularAreaMeasurement": "rechthoekig gebied",
     "ellipseMeasurement": "Ellips gebied",
     "countMeasurement": "Tel meting",
@@ -175,38 +175,38 @@
     "fileattachment": "Bestandsbijlage",
     "freehand": "Vrije hand",
     "freeHandHighlight": "Markering uit de vrije hand",
-    "freetext": "Tekst plaatsen",
+    "freetext": "Vrije tekst",
     "markInsertText": "Tekst invoegen",
     "markReplaceText": "Tekst vervangen",
-    "highlight": "Arceren",
+    "highlight": "Markeren",
     "image": "Afbeelding",
     "line": "Lijn",
     "perimeterMeasurement": "Perimeter meting",
     "polygon": "Veelhoek",
-    "polygonCloud": "Cloud",
+    "polygonCloud": "Wolk",
     "polyline": "Polyline",
     "rectangle": "Rechthoek",
-    "redact": "Redigeren",
+    "redact": "Redacteren",
     "formFillDot": "Punt",
     "signature": "Handtekening",
-    "snipping": "Uitsnijden gereedschap",
+    "snipping": "Knipprogramma",
     "squiggly": "Squiggly",
     "stamp": "Stempel",
-    "stickyNote": "Commentaar",
-    "strikeout": "Doorstrepen",
+    "stickyNote": "Notitie",
+    "strikeout": "Doorhalen",
     "underline": "Onderstrepen",
-    "custom": "maatwerk",
+    "custom": "Aangepast",
     "rubberStamp": "Rubberen stempel",
     "note": "Notitie",
     "textField": "Tekstveld",
     "signatureFormField": "Handtekeningveld",
     "datePickerFormField": "Datumkiezerveld",
-    "checkBoxFormField": "Selectievakje veld",
+    "checkBoxFormField": "Selectievakjeveld",
     "radioButtonFormField": "Veld voor keuzerondjes",
     "listBoxFormField": "Keuzelijstveld",
     "comboBoxFormField": "Veld met invoervak",
-    "link": "Koppeling",
-    "other": "Andere",
+    "link": "Link",
+    "other": "Overig",
     "sound": "Geluid",
     "changeView": "Verander perspectief",
     "newImage": "Nieuw beeld",
@@ -214,7 +214,7 @@
   },
   "rubberStamp": {
     "Approved": "Goedgekeurd",
-    "AsIs": "Zoals het is",
+    "AsIs": "Ongewijzigd",
     "Completed": "Voltooid",
     "Confidential": "Vertrouwelijk",
     "Departmental": "departementale",
@@ -230,10 +230,10 @@
     "PreliminaryResults": "Voorlopige resultaten",
     "Sold": "Verkocht",
     "TopSecret": "Zeer geheim",
-    "Void": "leegte",
+    "Void": "Ongeldig",
     "SHSignHere": "Teken hier",
     "SHWitness": "Getuige",
-    "SHInitialHere": "Eerste hier",
+    "SHInitialHere": "Hier paraferen",
     "SHAccepted": "Geaccepteerd",
     "SBRejected": "Afgekeurd"
   },
@@ -257,16 +257,16 @@
     "bookmarkPage": "Pagina",
     "signaturePanel": "Handtekeningen",
     "layersPanel": "Lagen",
-    "thumbnailsPanel": "Miniatuurweergave",
+    "thumbnailsPanel": "Miniaturen",
     "toolsButton": "Tools",
-    "redaction": "Redacteren",
-    "viewControls": "Scherm opties",
+    "redaction": "Redactie",
+    "viewControls": "Weergaveopties",
     "pageControls": "Paginabesturingen",
-    "calibration": "ijking",
+    "calibration": "Kalibratie",
     "zoomOverlay": "Zoom-overlay",
     "textPopup": "Tekstpop-up",
     "addStampButton": "Stempel toevoegen",
-    "filter": "Filter",
+    "filter": "Filteren",
     "multiSelectButton": "Multi-Select",
     "pageReplaceModalTitle": "Pagina vervangen",
     "files": "Bestanden",
@@ -278,7 +278,7 @@
       "open": "Bekijk alle annotaties",
       "close": "Sluit alle annotaties"
     },
-    "comparePanel": "Vergelijk Paneel"
+    "comparePanel": "Vergelijkingspaneel"
   },
   "message": {
     "showMore": "Laat meer zien",
@@ -299,7 +299,7 @@
     "noOutlines": "Dit document heeft geen hoofdlijnen.",
     "noAttachments": "Dit document heeft geen bijlagen.",
     "noResults": "Geen resultaten.",
-    "numResultsFound": "gevonden resultaten",
+    "numResultsFound": "resultaten gevonden",
     "loadingDocument": "Document laden",
     "loadError": "Fout bij het laden van document",
     "streamingErrorTitle": "Streaming onderbroken",
@@ -335,9 +335,9 @@
     "doNotShowAgain": "laat mij dit niet meer zien",
     "doNotAskAgain": "Niet nogmaals vragen",
     "enterReplacementText": "Voer de tekst in die u wilt vervangen",
-    "sort": "Soort",
+    "sort": "Sorteren",
     "sortBy": "Sorteer op",
-    "emptyCustomStampInput": "Stempel tekst mag niet leeg zijn",
+    "emptyCustomStampInput": "Stempeltekst mag niet leeg zijn",
     "unpostedComment": "Niet-geplaatste reactie",
     "saved": "Opgeslagen",
     "lockedLayer": "Laag is vergrendeld",
@@ -352,11 +352,11 @@
     "selectFile": "Selecteer bestand",
     "selectPageToReplace": "Selecteer de pagina's in het document die u wilt vervangen.",
     "embeddedFiles": "Ingesloten bestanden",
-    "pageNum": "Bladzijde",
+    "pageNum": "Pagina",
     "viewBookmark": "Bekijk bladwijzer op pagina",
     "error": "Fout",
-    "errorPageNumberPart1": "Ongeldig paginanummer.",
-    "errorPageNumberPart2": "Limiet is",
+    "errorPageNumberPart1": "Ongeldig paginanummer. ",
+    "errorPageNumberPart2": "Limiet is ",
     "errorBlankPageNumber": "Geef een paginanummer op",
     "errorLoadingDocument": "Er is een probleem opgetreden bij het lezen van dit document en sommige pagina's worden mogelijk niet weergegeven. Dit geeft aan dat het document mogelijk beschadigd is. Het totale aantal pagina's is {{totalPageCount}} en het aantal weergegeven pagina's is {{displayedPageCount}}.",
     "noRevisions": "Dit document heeft geen herzieningen.",
@@ -370,9 +370,9 @@
       "componentType": {
         "component": "component",
         "panel": "paneel",
-        "modal": "hoofdstad",
-        "flyout": "uitvliegen",
-        "dropdown": "dropdown",
+        "modal": "dialoogvenster",
+        "flyout": "flyout",
+        "dropdown": "vervolgkeuzelijst",
         "popup": "pop-up"
       }
     }
@@ -383,12 +383,12 @@
     "resizeNamedPanelValue": "Paneel {{panelName}}, {{width}} pixels",
     "resizePanelValue": "{{width}} pixels",
     "type": {
-      "caret": "caret",
+      "caret": "Invoegteken",
       "custom": "Aangepast",
       "ellipse": "Ovaal",
       "fileattachment": "Bestandsbijlage",
-      "freehand": "Vrije Hand",
-      "callout": "Uitroepen",
+      "freehand": "Vrije hand",
+      "callout": "Toelichting",
       "freetext": "Vrije tekst",
       "line": "Lijn",
       "polygon": "Veelhoek",
@@ -398,11 +398,11 @@
       "signature": "Handtekening",
       "stamp": "Stempel",
       "stickyNote": "Notitie",
-      "highlight": "Markeer",
+      "highlight": "Markeren",
       "strikeout": "Doorhalen",
       "underline": "Onderstrepen",
-      "squiggly": "kronkelig",
-      "other": "Ander",
+      "squiggly": "Golvend onderstrepen",
+      "other": "Overig",
       "initials": "initialen",
       "saved": "Opgeslagen"
     },
@@ -412,7 +412,7 @@
       "linePosition": "Positie",
       "spreadsheetPosition": "Positie",
       "time": "Tijd",
-      "status": "Toestand",
+      "status": "Status",
       "author": "Auteur",
       "type": "Type",
       "color": "Kleur",
@@ -422,24 +422,24 @@
     },
     "toolbarGroup": {
       "dropdownLabel": "Werkbalkgroepen",
-      "flyoutLabel": "Lintje",
-      "toolbarGroup-View": "Bekijken",
+      "flyoutLabel": "Lint",
+      "toolbarGroup-View": "Weergave",
       "toolbarGroup-Annotate": "Annoteren",
       "toolbarGroup-Shapes": "Vormen",
       "toolbarGroup-Insert": "Invoegen",
       "toolbarGroup-Measure": "Meten",
-      "toolbarGroup-Edit": "Bewerk",
+      "toolbarGroup-Edit": "Bewerken",
       "toolbarGroup-EditText": "Tekst bewerken",
       "toolbarGroup-FillAndSign": "Invullen en ondertekenen",
       "toolbarGroup-Forms": "Formulieren",
-      "toolbarGroup-Redact": "Redigeren",
+      "toolbarGroup-Redact": "Redacteren",
       "toolbarGroup-oe-Home": "Thuis",
       "toolbarGroup-oe-Insert": "Invoegen",
       "toolbarGroup-oe-Layout": "Indeling",
       "toolbarGroup-oe-Review": "Beoordeling"
     },
     "annotationColor": {
-      "StrokeColor": "Rand kleur",
+      "StrokeColor": "Lijnkleur",
       "FillColor": "Vulling kleur",
       "TextColor": "Tekst kleur"
     },
@@ -464,8 +464,8 @@
       "reorder": "Opnieuw ordenen"
     },
     "layout": {
-      "cover": "Blad",
-      "double": "Dubbel",
+      "cover": "Voorblad apart",
+      "double": "Dubbele pagina",
       "single": "Enkel"
     },
     "mathSymbols": "Wiskundige symbolen",
@@ -484,10 +484,10 @@
     "pageTransition": {
       "continuous": "Doorlopend",
       "default": "Pagina voor pagina",
-      "reader": "Lezer"
+      "reader": "Leesmodus"
     },
     "print": {
-      "all": "Alles",
+      "all": "Alle",
       "current": "Huidige pagina",
       "pages": "Pagina's",
       "specifyPages": "Specificeer pagina's",
@@ -503,7 +503,7 @@
     },
     "printInfo": {
       "author": "Schrijver",
-      "subject": "Onderwerpen",
+      "subject": "Onderwerp",
       "date": "Datum"
     },
     "redaction": {
@@ -512,8 +512,8 @@
     "searchPanel": {
       "searchResults": "Zoekresultaten",
       "caseSensitive": "Hoofdlettergevoelig",
-      "wholeWordOnly": "Hele woorden",
-      "wildcard": "wildcard",
+      "wholeWordOnly": "Heel woord",
+      "wildcard": "Jokerteken",
       "replace": "Vervangen",
       "replaceAll": "Vervang alles",
       "replaceText": "Tekst vervangen",
@@ -523,7 +523,7 @@
       "moreOptions": "Meer opties",
       "lessOptions": "Minder opties",
       "confirm": "Bevestigen",
-      "filter": "Filter"
+      "filter": "Filteren"
     },
     "toolsOverlay": {
       "currentStamp": "Huidige Stempel",
@@ -559,8 +559,8 @@
     "pageReplacementModal": {
       "yourFiles": "Uw bestanden",
       "chooseFile": "Kies een bestand",
-      "localFile": "Lokaal bestand",
-      "pageReplaceInputLabel": "Pagina('s) vervangen",
+      "localFile": "Uploaden",
+      "pageReplaceInputLabel": "Pagina vervangen",
       "pageReplaceInputFromSource": "met pagina('s)",
       "warning": {
         "title": "Vervang pagina verlaten?",
@@ -573,7 +573,7 @@
       "filters": "Filters",
       "user": "Gebruiker",
       "type": "Type",
-      "status": "Toestand",
+      "status": "Status",
       "filterSettings": "Filterinstellingen",
       "filterDocument": "Filter document en opmerkingenpaneel"
     },
@@ -581,28 +581,28 @@
       "open": "Open",
       "resolved": "Opgelost",
       "accepted": "Geaccepteerd",
-      "rejected": "Afgekeurd",
+      "rejected": "Afgewezen",
       "completed": "Voltooid",
       "cancelled": "Geannuleerd",
-      "set": "Stel status in:",
+      "set": "Status instellen:",
       "setBy": "ingesteld door",
       "none": "Geen",
       "marked": "Gemarkeerd",
-      "unmarked": "Ongemarkeerd"
+      "unmarked": "Niet gemarkeerd"
     },
     "measurementOverlay": {
       "scale": "Schaalverhouding",
       "angle": "Hoek",
       "distance": "Afstand",
       "perimeter": "Omtrek",
-      "area": "Gebied",
+      "area": "Oppervlakte",
       "distanceMeasurement": "Afstands meting",
       "perimeterMeasurement": "Perimeter meting",
-      "arcMeasurement": "Boog meting",
+      "arcMeasurement": "Boogmeting",
       "areaMeasurement": "Gebieds meting",
       "countMeasurement": "Tel meting",
       "radius": "Straal",
-      "count": "Tel",
+      "count": "Aantal",
       "length": "Lengte",
       "xAxis": "X-as",
       "yAxis": "Y-as"
@@ -617,12 +617,12 @@
     },
     "measurement": {
       "scaleModal": {
-        "calibrate": "Ijken",
+        "calibrate": "Kalibreren",
         "custom": "Aangepast",
         "fractionalUnits": "Fractionele eenheden",
         "precision": "Precisie",
-        "preset": "Vooraf ingesteld",
-        "paperUnits": "Papieren eenheden",
+        "preset": "Voorinstelling",
+        "paperUnits": "Papiereenheden",
         "displayUnits": "Weergave-eenheden",
         "fractionUnitsTooltip": "Breukeenheden zijn alleen van toepassing op in en ft-in",
         "incorrectSyntax": "Onjuiste syntaxis",
@@ -640,8 +640,8 @@
         "page-delete-info": "bladzijde",
         "appliedTo-delete-info": "en toegepast op",
         "measurement": "meting",
-        "measurements": "maten",
-        "deletionIs": "Verwijderen is",
+        "measurements": "metingen",
+        "deletionIs": "Verwijdering is",
         "irreversible": "onomkeerbaar",
         "willDeleteMeasurement": "en zal de bijbehorende metingen verwijderen.",
         "confirmDelete": "Weet u zeker dat u deze weegschaal wilt verwijderen?",
@@ -654,7 +654,7 @@
         "message": "Weet u zeker dat u de geselecteerde inhoud wilt verwijderen? Dit kan niet ongedaan worden gemaakt."
       },
       "digitalSign": {
-        "title": "Waarschuwing verzegeld document",
+        "title": "Waarschuwing: verzegeld document",
         "message": "Dit document is ondertekend en kan niet worden gewijzigd of gewijzigd."
       }
     },
@@ -672,13 +672,13 @@
     },
     "slider": {
       "opacity": "Dekking",
-      "thickness": "Randdikte",
+      "thickness": "Lijndikte",
       "text": "Lettergrootte"
     },
     "shared": {
-      "sheetIndex": "Laken",
+      "sheetIndex": "Blad",
       "page": "Pagina",
-      "precision": "precisie",
+      "precision": "Precisie",
       "enableSnapping": "Schakel snappen in voor meetinstrumenten"
     },
     "watermark": {
@@ -689,10 +689,10 @@
       "text": "Tekst",
       "style": "Stijl",
       "resetAllSettings": "Reset alle instellingen",
-      "font": "doopvont",
+      "font": "Lettertype",
       "addNew": "Nieuw toevoegen",
       "locations": {
-        "center": "Centrum",
+        "center": "Midden",
         "topLeft": "Linksboven",
         "topRight": "Rechtsboven",
         "topCenter": "Midden boven",
@@ -727,12 +727,12 @@
       "justifyCenter": "Tekst midden uitvullen",
       "alignTop": "Boven uitlijnen",
       "alignMiddle": "Midden uitlijnen",
-      "alignBottom": "Onderuit uitlijnen"
+      "alignBottom": "Onder uitlijnen"
     },
     "customStampModal": {
       "modalName": "Nieuwe stempel maken",
-      "stampText": "Stempel tekst",
-      "timestampText": "Tijdstempel tekst",
+      "stampText": "Stempeltekst",
+      "timestampText": "Tijdstempeltekst",
       "Username": "Gebruikersnaam",
       "Date": "Datum",
       "Time": "Tijd",
@@ -747,7 +747,7 @@
       "textColor": "Tekst kleur",
       "backgroundColor": "Achtergrond kleur",
       "dateToolTipLabel": "Meer informatie over datumnotatie",
-      "previewCustomStamp": "Voorvertoning van",
+      "previewCustomStamp": "Voorbeeld van",
       "category": "Categorie",
       "categoryInstructions": "Typ om een nieuwe categorie een naam te geven",
       "customStamp": "Aangepaste stempel"
@@ -756,7 +756,7 @@
       "addMark": "Markering toevoegen",
       "pageSelection": "Paginaselectie",
       "current": "Huidige pagina",
-      "specify": "Specificeer pagina's",
+      "specify": "Pagina's opgeven",
       "odd": "Alleen oneven pagina's",
       "even": "Alleen even pagina's"
     },
@@ -770,9 +770,9 @@
       "language": "Taal",
       "theme": "Thema",
       "darkMode": "Donkere modus",
-      "lightMode": "Lichtmodus",
+      "lightMode": "Lichte modus",
       "advancedSetting": "Geavanceerde instelling",
-      "viewing": "Bekijken",
+      "viewing": "Weergave",
       "disableFadePageNavigationComponent": "Fade Pagina-navigatiecomponent uitschakelen",
       "disableFadePageNavigationComponentDesc": "Houd de paginanavigatiecomponent altijd op het scherm. Het standaardgedrag is om het te vervagen na een bepaalde periode van inactiviteit.",
       "enabledFormFieldHighlighting": "Formulierveldmarkeringen inschakelen",
@@ -796,14 +796,14 @@
       "search": "Zoeken",
       "disableClearSearchOnPanelClose": "Uitschakelen Wissen Zoeken op paneel Sluiten",
       "disableClearSearchOnPanelCloseDesc": "Schakel het wissen van zoekresultaten uit wanneer de gebruiker het zoekvenster sluit. Indien uitgeschakeld, worden zoekresultaten bewaard, zelfs als de gebruiker het zoekvenster sluit en opnieuw opent. Let op: mobiele apparaten wissen nooit zoekresultaten, zelfs niet als deze instelling is ingeschakeld. Dit komt omdat het paneel moet worden gesloten om de zoekresultaten in het document te bekijken.",
-      "pageManipulation": "Paginamanipulatie",
+      "pageManipulation": "Pagina's bewerken",
       "disablePageDeletionConfirmationModal": "Modaal voor verwijderen van pagina uitschakelen",
       "disablePageDeletionConfirmationModalDesc": "Schakel de bevestigingsmodaliteit uit bij het verwijderen van een pagina uit de miniatuurweergave",
       "disableMultiselect": "Multiselect uitschakelen",
       "disableMultiselectDesc": "Schakel multi-select uit in het linkerminiatuurpaneel",
       "miscellaneous": "Diversen",
       "keyboardShortcut": "Toetsenbord sneltoets",
-      "command": "Opdracht",
+      "command": "Toetscombinatie",
       "description": "Beschrijving",
       "action": "Actie",
       "rotateDocumentClockwise": "Draai het document rechtsom",
@@ -845,8 +845,8 @@
       "selectCreateTextStrikeoutTool": "Selecteer de tool AnnotationCreateTextStrikeout",
       "selectCreateTextUnderlineTool": "Selecteer het hulpmiddel AnnotationCreateTextUnderline",
       "editKeyboardShortcut": "Sneltoets bewerken",
-      "setShortcut": "Snelkoppeling instellen",
-      "editShortcut": "Snelkoppeling bewerken",
+      "setShortcut": "Sneltoets instellen",
+      "editShortcut": "Sneltoets bewerken",
       "shortcutAlreadyExists": "De sneltoets hierboven bestaat al.",
       "contentEdit": {
         "copyText": "Kopieer geselecteerde tekst of annotaties",
@@ -881,12 +881,12 @@
         "right": "Verplaats celselectievak naar rechts",
         "enter": "Geselecteerde cel bewerken",
         "tab": "Verplaats het celselectievak naar rechts",
-        "delete": "Gegevens van heldere cellen"
+        "delete": "Celgegevens wissen"
       }
     },
     "cellBorderStyle": {
       "none": "Geen",
-      "thin": "Stevig",
+      "thin": "Doorgetrokken",
       "dashed": "Gestreept",
       "dotted": "Gestippeld"
     }
@@ -898,10 +898,10 @@
       "deleteLastPageMessage": "U kunt niet alle pagina's in het document verwijderen."
     },
     "extractPage": {
-      "title": "Pagina uitpakken",
+      "title": "Pagina extraheren",
       "message": "Weet u zeker dat u de geselecteerde pagina('s) wilt extraheren?",
       "confirmBtn": "Extraheer pagina's",
-      "secondaryBtn": "Extraheer en verwijder pagina('s)"
+      "secondaryBtn": "Extraheren en verwijderen"
     },
     "redaction": {
       "applyTile": "Redactie toepassen",
@@ -931,7 +931,7 @@
       "message": "Als u verwijdert, worden alle opmerkingen, antwoorden en groeperingen verwijderd en kan dit niet ongedaan worden gemaakt.\n\n Weet je zeker dat je deze annotaties wilt verwijderen?"
     },
     "closeFile": {
-      "title": "Sluiten zonder te downloaden?",
+      "title": "Sluiten zonder downloaden?",
       "message": "Er zijn wijzigingen aangebracht in dit document. Weet u zeker dat u het wilt sluiten zonder uw werk te downloaden? Je kunt deze actie niet ongedaan maken.",
       "rejectDownloadButton": "Sluiten zonder downloaden"
     },
@@ -996,17 +996,17 @@
     }
   },
   "tool": {
-    "pan": "Schuiven",
+    "pan": "Pannen",
     "select": "Selecteren",
     "selectAnOption": "Kies een optie",
-    "Marquee": "Selectie zoom",
+    "Marquee": "Zoomen op selectie",
     "Link": "Link URL of pagina",
     "Standard": "Standaard",
     "Custom": "Op maat"
   },
   "link": {
     "url": "URL",
-    "page": "Bladzijde",
+    "page": "Pagina",
     "enterurl": "Voer de URL in waarnaar u wilt linken",
     "enterUrlAlt": "URL invoeren",
     "insertLink": "Link invoegen",
@@ -1082,31 +1082,31 @@
     "formFieldPopup": {
       "fieldName": "Veldnaam",
       "fieldValue": "Standaardwaarde",
-      "readOnly": "Alleen lezen",
-      "multiSelect": "Multi-Select",
+      "readOnly": "Alleen-lezen",
+      "multiSelect": "Meervoudige selectie",
       "required": "Verplicht",
-      "multiLine": "Multiline",
+      "multiLine": "Meerdere regels",
       "apply": "Van toepassing zijn",
       "cancel": "annuleren",
       "flags": "Veldvlaggen",
-      "fieldSize": "Veld grootte",
+      "fieldSize": "Veldgrootte",
       "options": "Opties",
       "properties": "Eigenschappen",
       "radioGroups": "Keuzerondjes met dezelfde veldnaam horen in dezelfde groep.",
       "nameRequired": "Veldnaam is verplicht",
       "fieldIndicator": "Veldindicatoren",
-      "documentFieldIndicator": "Indicatoren documentvelden",
-      "includeFieldIndicator": "Inclusief veldindicator",
+      "documentFieldIndicator": "Documentveldindicatoren",
+      "includeFieldIndicator": "Veldindicator opnemen",
       "indicatorPlaceHolders": {
-        "TextFormField": "Tekst hier invoegen",
+        "TextFormField": "Tekst hier invoeren",
         "DatePickerFormField": "Selecteer datum",
-        "CheckBoxFormField": "Controleren",
-        "RadioButtonFormField": "Vullen",
-        "ListBoxFormField": "Selecteer",
-        "ComboBoxFormField": "Selecteer",
+        "CheckBoxFormField": "Aanvinken",
+        "RadioButtonFormField": "Invullen",
+        "ListBoxFormField": "Selecteren",
+        "ComboBoxFormField": "Selecteren",
         "SignatureFormField": {
           "fullSignature": "Hier tekenen",
-          "initialsSignature": "Eerste hier"
+          "initialsSignature": "Hier paraferen"
         }
       },
       "size": "Grootte",
@@ -1119,7 +1119,7 @@
     },
     "formFieldPanel": {
       "SignatureFormField": "Handtekeningveldannotatie",
-      "CheckBoxFormField": "Selectievakje Veldannotatie",
+      "CheckBoxFormField": "Selectievakjeveldannotatie",
       "RadioButtonFormField": "Annotatie van keuzerondjeveld",
       "ListBoxFormField": "Keuzelijstveldannotatie",
       "ComboBoxFormField": "Veldannotatie met invoervak",
@@ -1132,7 +1132,7 @@
       "text": "Tekst",
       "signature": "Handtekening",
       "checkbox": "Selectievakje",
-      "radio": "Radio knop",
+      "radio": "Keuzerondje",
       "listbox": "Keuzelijst",
       "combobox": "Combobox",
       "button": "Knop"
@@ -1146,24 +1146,24 @@
     "alignRight": "Rechts uitlijnen",
     "alignTop": "Boven uitlijnen",
     "alignBottom": "Onderkant uitlijnen",
-    "distribute": "Verdeel",
+    "distribute": "Verdelen",
     "distributeHorizontal": "Horizontaal verdelen",
-    "distributeVertical": "Verticaal distribueren"
+    "distributeVertical": "Verticaal verdelen"
   },
   "digitalSignatureModal": {
     "certification": "certificering",
     "Certification": "Certificatie",
     "signature": "handtekening",
     "Signature": "Handtekening",
-    "valid": "Geldig",
+    "valid": "geldig",
     "invalid": "ongeldig",
     "unknown": "onbekend",
-    "title": "{{type}} Eigenschappen",
+    "title": "Eigenschappen van {{type}}",
     "header": {
       "documentIntegrity": "Documentintegriteit",
       "identitiesTrust": "Identiteiten en vertrouwen",
       "generalErrors": "Algemene fouten",
-      "digestStatus": "Digest-status"
+      "digestStatus": "Digeststatus"
     },
     "documentPermission": {
       "noChangesAllowed": "De {{editor}} heeft aangegeven dat er geen wijzigingen zijn toegestaan voor dit document",
@@ -1183,7 +1183,7 @@
     },
     "signerIdentity": {
       "preamble": "De identiteit van de ondertekenaar is",
-      "valid": "Geldig.",
+      "valid": "geldig.",
       "unknown": "onbekend."
     },
     "summaryBox": {
@@ -1192,13 +1192,13 @@
     }
   },
   "digitalSignatureVerification": {
-    "certifier": "certificeren",
+    "certifier": "certificeerder",
     "certified": "gecertificeerd",
     "Certified": "Gecertificeerd",
     "Certification": "Certificering",
-    "signer": "teken",
+    "signer": "ondertekenaar",
     "signed": "ondertekend",
-    "Signed": "Gesigneerd",
+    "Signed": "Ondertekend",
     "Signature": "Handtekening",
     "by": "door",
     "on": "Aan",
@@ -1245,7 +1245,7 @@
     "signatureDetails": {
       "signatureDetails": "Handtekening Details",
       "contactInformation": "Contactgegevens",
-      "location": "Plaats",
+      "location": "Locatie",
       "reason": "Reden",
       "signingTime": "Ondertekeningstijd",
       "noContactInformation": "Geen contactgegevens verstrekt",
@@ -1260,18 +1260,18 @@
     },
     "verificationStatus": {
       "valid": "{{verificationType}} is geldig.",
-      "failed": "{{verificationType}} is mislukt."
+      "failed": "{{verificationType}} mislukt."
     }
   },
   "cropPopUp": {
     "title": "Pagina's om bij te snijden",
     "allPages": "Alle",
     "singlePage": "Huidige pagina",
-    "multiPage": "Specificeer pagina",
-    "cropDimensions": "Afmetingen bijsnijden",
+    "multiPage": "Pagina opgeven",
+    "cropDimensions": "Bijsnijdafmetingen",
     "dimensionInput": {
       "unitOfMeasurement": "Eenheid",
-      "autoTrim": "Automatisch trimmen",
+      "autoTrim": "Voorinstellingen",
       "autoTrimCustom": "Aangepast"
     },
     "cropModal": {
@@ -1282,10 +1282,10 @@
     }
   },
   "snippingPopUp": {
-    "title": "Uitsnijden gereedschap",
+    "title": "Knipprogramma",
     "clipboard": "Kopiëren naar Klembord",
     "download": "Downloaden",
-    "cropAndRemove": "Bijsnijden en Verwijderen",
+    "cropAndRemove": "Bijsnijden en verwijderen",
     "snippingModal": {
       "applyTitle": "Uitsnijden toepassen?",
       "applyMessage": "Deze actie zal het opgegeven gebied permanent uitsnijden en andere pagina's verwijderen. Dit kan niet ongedaan worden gemaakt.",
@@ -1298,15 +1298,15 @@
     "text": "Tekst"
   },
   "redactionPanel": {
-    "noMarkedRedactions": "Begin met redigeren door tekst, regio's, pagina's te markeren of een zoekopdracht uit te voeren.",
-    "redactionSearchPlaceholder": "Redigeren via trefwoorden of patronen",
+    "noMarkedRedactions": "Begin met redacteren door tekst, regio's of pagina's te markeren of een zoekopdracht uit te voeren.",
+    "redactionSearchPlaceholder": "Redacteren op trefwoorden of patronen",
     "redactionCounter": "Gemarkeerd voor redactie",
-    "clearMarked": "Duidelijk",
-    "redactAllMarked": "Alles redigeren",
+    "clearMarked": "Wissen",
+    "redactAllMarked": "Alles redacteren",
     "redactionItems": "Redactie-items",
     "redactionItem": {
-      "regionRedaction": "Regio redactie",
-      "fullPageRedaction": "Volledige pagina redactie",
+      "regionRedaction": "Gebiedsredactie",
+      "fullPageRedaction": "Redactie van volledige pagina",
       "fullVideoFrameRedaction": "Videoredactie",
       "audioRedaction": "Audioredactie",
       "fullVideoFrameAndAudioRedaction": "Video- en audioredactie",
@@ -1334,7 +1334,7 @@
     "createFolder": "Map aanmaken",
     "portfolioPanelTitle": "PDF-portfolio",
     "portfolioNewFolder": "Nieuwe map",
-    "portfolioDocumentTitle": "Document titel",
+    "portfolioDocumentTitle": "Documenttitel",
     "portfolioFolderPlaceholder": "Naam van de map",
     "portfolioFilePlaceholder": "Bestandsnaam",
     "folderNameAlreadyExists": "Mapnaam bestaat al",
@@ -1595,21 +1595,21 @@
   "insertPageModal": {
     "title": "Nieuwe pagina invoegen",
     "tabs": {
-      "blank": "Blanco",
+      "blank": "Leeg",
       "upload": "Uploaden"
     },
     "pagePlacements": {
       "header": "Paginaplaatsing",
-      "above": "Boven pagina",
-      "below": "Onder pagina"
+      "above": "Boven de pagina",
+      "below": "Onder de pagina"
     },
     "pageLocations": {
       "header": "Paginalocatie",
-      "specify": "Specificeer pagina",
+      "specify": "Pagina opgeven",
       "specifyLocation": "Specificeer paginalocatie",
       "amount": "Aantal pagina's",
       "total": "Totaal",
-      "pages": "Pagina's"
+      "pages": "pagina's"
     },
     "pageDimensions": {
       "header": "Pagina-afmetingen",
@@ -1628,7 +1628,7 @@
     },
     "button": "Pagina('s) toevoegen",
     "selectPages": "Selecteer pagina's om toe te voegen",
-    "page": "Bladzijde",
+    "page": "Pagina",
     "warning": {
       "title": "Afsluiten nieuwe pagina invoegen?",
       "message": "Als u afsluit, worden alle selecties die u tot nu toe hebt gemaakt, geannuleerd. Weet je zeker dat je nog steeds wilt afsluiten?"
@@ -1644,15 +1644,15 @@
     "save": "Document opslaan",
     "comparePanel": {
       "Find": "Zoek in document",
-      "changesList": "Aanpassingslijst",
+      "changesList": "Wijzigingslijst",
       "change": "Wijziging",
       "old": "Oud",
       "new": "Nieuw",
-      "page": "Bladzijde",
+      "page": "Pagina",
       "textContent": "Tekstinhoud",
       "delete": "verwijderen",
       "insert": "invoegen",
-      "edit": "Bewerk"
+      "edit": "bewerken"
     }
   },
   "saveModal": {
@@ -1664,11 +1664,11 @@
     "fileLocation": "Bestandslocatie",
     "browse": "Bladeren",
     "pageRange": "Paginabereik",
-    "all": "Allemaal",
+    "all": "Alle",
     "currentView": "Huidige weergave",
     "currentPage": "Huidige pagina",
     "specifyPage": "Specificeer pagina",
-    "properties": "Eigendommen",
+    "properties": "Eigenschappen",
     "includeAnnotation": "Voeg annotaties toe",
     "includeComments": "Opmerkingen opnemen",
     "watermark": "Watermerk",
@@ -1684,14 +1684,14 @@
   "stylePanel": {
     "headings": {
       "styles": "Stijlen",
-      "annotation": "Annotatie",
+      "annotation": "annotatie",
       "annotations": "Annotaties",
-      "tool": "Hulpmiddel",
+      "tool": "tool",
       "textStyles": "Tekststijlen",
       "currentColor": "Huidige kleur",
       "customColors": "Aangepaste kleuren",
-      "redactionTextLabel": "Tekstlabel",
-      "redactionMarkOutline": "Markeer overzicht",
+      "redactionTextLabel": "Tekstlabel toevoegen",
+      "redactionMarkOutline": "Markeringsrand",
       "redactionFill": "Redactiekleur",
       "redactionTextPlaceholder": "Tekstlabel invoegen",
       "contentEdit": "Inhoud bewerken",
@@ -1708,17 +1708,17 @@
     "noSharedToolStyle": "Geselecteerde annotaties hebben geen gemeenschappelijke stijlkenmerken.",
     "lineEnding": {
       "start": {
-        "dropdownLabel": "Lijn start"
+        "dropdownLabel": "Lijnbegin"
       },
       "end": {
-        "dropdownLabel": "Lijn einde"
+        "dropdownLabel": "Lijneinde"
       },
       "middle": {
-        "dropdownLabel": "Lijn Midden"
+        "dropdownLabel": "Lijnmidden"
       }
     },
     "borderStyle": {
-      "dropdownLabel": "Grens"
+      "dropdownLabel": "Rand"
     },
     "fillStyle": {
       "dropdownLabel": "Vulstijl"
@@ -1735,12 +1735,12 @@
   },
   "rubberStampPanel": {
     "header": "Stempels",
-    "standard": "Standaard postzegels",
+    "standard": "Standaardstempels",
     "preset": "Voorinstelling",
     "custom": "Aangepast",
     "categories": "Categorieën",
-    "filter": "Filter",
-    "searchStamps": "Postzegels zoeken"
+    "filter": "Filteren",
+    "searchStamps": "Stempels zoeken"
   },
   "colorPickerModal": {
     "modalTitle": "Kleurenkiezer"

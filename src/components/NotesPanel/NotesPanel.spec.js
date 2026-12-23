@@ -121,7 +121,7 @@ describe('NotesPanel', () => {
           getEditBoxManager: () => ({
             getEditor: () => null,
           }),
-          getFormFieldCreationManager: noop,
+          getFormFieldCreationManager: () => ({ isInFormFieldCreationMode: () => false }),
           addEventListener: noop,
           getSelectedAnnotations: () => [],
           getAnnotationsList: () => [],

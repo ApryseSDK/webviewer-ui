@@ -7,6 +7,7 @@ import core from 'core';
 import { BASIC_PALETTE } from 'constants/commonColors';
 import initialState from 'src/redux/initialState';
 import { disableRtlModeParameters, mobileStoryParameters } from 'helpers/storybookParams';
+import DataElements from 'constants/dataElement';
 import AnnotationPopupContainer from './AnnotationPopupContainer';
 const noop = () => { };
 
@@ -51,19 +52,31 @@ const mockAnnotation = {
   isContentEditPlaceholder: () => false,
 };
 
+// Mirrors getAnnotationPopupButtons: vertical (right-click) menus show a text label, horizontal ones show a title tooltip.
+const makeButtons = (isRightClickMenu, ...keys) => {
+  const makeButton = (key, dataElement, img, text, onClick = noop) => ({
+    key,
+    dataElement,
+    img,
+    label: isRightClickMenu ? text : '',
+    title: isRightClickMenu ? '' : text,
+    onClick,
+  });
+  return keys.map((key) => ({
+    comment: makeButton('comment', DataElements.COMMENT_BUTTON, 'icon-header-chat-line', 'action.comment', () => console.log('Comment')),
+    style: makeButton('style', DataElements.STYLE_EDIT_BUTTON, 'icon-menu-style-line', 'action.style'),
+    link: makeButton('link', DataElements.LINK_BUTTON, 'icon-tool-link', 'tool.Link', () => console.log('Link')),
+    delete: makeButton('delete', DataElements.ANNOTATION_DELETE_BUTTON, 'icon-delete-line', 'action.delete', () => console.log('Delete')),
+    clearSignature: makeButton('clearSignature', DataElements.CLEAR_SIGNATURE_BUTTON, 'icon-delete-line', 'action.clearSignature'),
+  }[key]));
+};
+
 const basicHorizontalProps = {
   isOpen: true,
   isRightClickMenu: false,
-  focusedAnnotation: mockAnnotation,
+  isFocusTrapLocked: true,
   position: { top: 0, left: 0 },
-  showCommentButton: true,
-  onCommentAnnotation: () => console.log('Comment'),
-  showEditStyleButton: true,
-  annotationStyle: getAnnotationStyles(mockAnnotation),
-  showLinkButton: true,
-  linkAnnotationToURL: () => console.log('Link'),
-  showDeleteButton: true,
-  onDeleteAnnotation: () => console.log('Delete'),
+  buttons: makeButtons(false, 'comment', 'style', 'link', 'delete'),
 };
 
 
@@ -78,6 +91,7 @@ export const BasicHorizontal = () => {
 const basicVerticalProps = {
   ...basicHorizontalProps,
   isRightClickMenu: true,
+  buttons: makeButtons(true, 'comment', 'style', 'link', 'delete'),
 };
 
 export const BasicVertical = () => {
@@ -111,18 +125,9 @@ IsReadOnlyMode.parameters = disableRtlModeParameters;
 const readOnlySignatureAnnotationProps = {
   isOpen: true,
   isRightClickMenu: false,
-  focusedAnnotation: mockAnnotation,
+  isFocusTrapLocked: true,
   position: { top: 0, left: 0 },
-  showCommentButton: false,
-  onCommentAnnotation: () => console.log('Comment'),
-  showEditStyleButton: false,
-  annotationStyle: getAnnotationStyles(mockAnnotation),
-  showLinkButton: false,
-  linkAnnotationToURL: () => console.log('Link'),
-  showDeleteButton: false,
-  showClearSignatureButton: true,
-  onDeleteAnnotation: () => console.log('Delete'),
-  isAppearanceSignature: true
+  buttons: makeButtons(false, 'clearSignature'),
 };
 
 export const SignatureReadOnlyPopUp = () => {
@@ -138,6 +143,7 @@ SignatureReadOnlyPopUp.parameters = disableRtlModeParameters;
 const readOnlySignatureAnnotationPropsDisabled = {
   ...readOnlySignatureAnnotationProps,
   isRightClickMenu: true,
+  buttons: makeButtons(true, 'clearSignature'),
 };
 
 export const SignatureReadOnlyDisablePopUp = () => {
@@ -219,8 +225,8 @@ export const AnnotationPopupMobileWithMultipleSelectedAnnotations = () => {
   }, []);
 
   const props = {
+    selectedAnnotations: [mockAnnotation, { ...mockAnnotation }],
     focusedAnnotation: mockAnnotation,
-    selectedMultipleAnnotations: true,
     canModify: true,
     focusedAnnotationStyle: {},
     isDatePickerOpen: false,

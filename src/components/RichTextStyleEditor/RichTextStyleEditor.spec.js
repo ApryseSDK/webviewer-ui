@@ -22,6 +22,22 @@ describe('RichTextStyleEditor', () => {
     annotationStyle: {},
   };
 
+  const mockWindowCore = () => {
+    window.Core = {
+      Annotations: {
+        Color: class Color {
+          constructor(value) {
+            this.value = value;
+          }
+          toHexString() {
+            return this.value;
+          }
+        },
+      },
+      Tools: { ToolNames: { EDIT: 'EDIT' } },
+    };
+  };
+
   beforeEach(() => {
     useCore.mockReturnValue({
       core: {
@@ -83,20 +99,7 @@ describe('RichTextStyleEditor', () => {
       format: jest.fn(),
     };
 
-    // Mock Core Annotations class to help create a nock Color object for the prop annotation
-    window.Core = {
-      Annotations: {
-        Color: class Color {
-          constructor(value) {
-            this.value = value;
-          }
-          toHexString() {
-            return this.value;
-          }
-        },
-      },
-      Tools: { ToolNames: { EDIT: 'EDIT' } },
-    };
+    mockWindowCore();
 
     const props = {
       ...defaultProps,
@@ -119,6 +122,32 @@ describe('RichTextStyleEditor', () => {
     const colorButton = getByRole('button', { name: `Text Style Color ${newColor.toUpperCase()}` });
     colorButton.click();
     expect(editor.format).toHaveBeenCalledWith('color', newColor);
+  });
+
+  it('should select the last color of a multicolor selection in the color palette', () => {
+    // eslint-disable-next-line custom/no-hex-colors
+    const colors = ['#E44234', '#E99E38'];
+    const editor = {
+      getSelection: () => ({ index: 5, length: 2 }),
+      getFormat: () => ({ color: colors }),
+    };
+    mockWindowCore();
+    const props = {
+      ...defaultProps,
+      editor,
+      isRichTextEditMode: true,
+      annotation: { TextColor: new window.Core.Annotations.Color(colors[0]), getRichTextStyle: () => ({ 0: {} }), getCalculatedFontSize: () => '12pt' },
+      annotationStyle: { RichTextStyle: { 0: {} } },
+    };
+
+    const { getByRole } = render(
+      <Provider store={store}>
+        <RichTextStyleEditor {...props} />
+      </Provider>
+    );
+
+    expect(getByRole('button', { name: `Text Style Color ${colors[1]}` })).toHaveAttribute('aria-current', 'true');
+    expect(getByRole('button', { name: `Text Style Color ${colors[0]}` })).toHaveAttribute('aria-current', 'false');
   });
 
   describe('MultiViewer mode', () => {

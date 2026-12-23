@@ -6,16 +6,16 @@
     "apply": "適用",
     "applyAll": "すべて適用",
     "calendar": "カレンダー",
-    "calibrate": "調整する",
+    "calibrate": "校正",
     "cancel": "キャンセル",
     "confirm": "確認",
-    "currentPageIs": "現在のページは",
+    "currentPageIs": "現在のページ:",
     "clear": "クリア",
     "clearAll": "すべてクリア",
     "close": "閉じる",
     "undo": "元に戻す",
     "redo": "やり直し",
-    "reload": "リロード",
+    "reload": "再読み込み",
     "comment": "コメント",
     "reply": "返信する",
     "copy": "コピー",
@@ -38,7 +38,7 @@
     "fit": "フィット",
     "fitToPage": "ページに合わせる",
     "fitToWidth": "幅に合わせる",
-    "more": "さらに表示",
+    "more": "その他",
     "openFile": "ファイルを開く",
     "showMoreFiles": "その他のファイルを表示",
     "page": "ページ",
@@ -60,7 +60,7 @@
     "rotationIs": "現在のページ回転は",
     "movedToBottomOfDocument": "文書の最後に移動",
     "movedToTopofDocument": "文書の先頭に移動",
-    "extracted": "抽出された",
+    "extracted": "を抽出しました",
     "save": "保存",
     "post": "投稿",
     "create": "作成",
@@ -73,10 +73,10 @@
     "zoomIn": "ズームイン",
     "zoomOut": "ズームアウト",
     "zoomSet": "ズームを設定",
-    "zoomChanged": "現在のズームは",
+    "zoomChanged": "現在のズーム:",
     "zoomControls": "ズームコントロール",
     "draw": "手書き",
-    "type": "タイピング",
+    "type": "入力",
     "upload": "アップロード",
     "link": "リンク",
     "unlink": "リンクの削除",
@@ -101,10 +101,10 @@
     "replacePage": "ページを置換",
     "goToResult": "結果へ移動",
     "modal": "モーダル",
-    "isOpen": "開いています",
-    "setDestination": "行き先を設定する",
+    "isOpen": "が開いています",
+    "setDestination": "リンク先を設定",
     "showLess": "表示を減らす",
-    "showMore": "...さらに表示",
+    "showMore": "...続きを表示",
     "chooseFile": "ファイルを選択してください",
     "changeDate": "日付を変更",
     "browse": "ファイルを参照",
@@ -113,8 +113,8 @@
     "deselectAll": "すべての選択を解除",
     "select": "選択する",
     "buttonPressed": "{{buttonName}} ボタンが押されました",
-    "moveToTop": "上に移動",
-    "moveToBottom": "下に移動",
+    "moveToTop": "先頭に移動",
+    "moveToBottom": "末尾に移動",
     "movePageToTop": "ページを先頭に移動",
     "movePageToBottom": "ページを一番下に移動",
     "moveUp": "上に移動",
@@ -156,17 +156,17 @@
     "bringForward": "前へ"
   },
   "annotation": {
-    "areaMeasurement": "面積測定",
-    "arc": "アーク",
+    "areaMeasurement": "面積",
+    "arc": "円弧",
     "arcMeasurement": "アーク測定",
     "arrow": "矢印",
     "callout": "吹き出し",
     "crop": "ページをトリミング",
     "caret": "キャレット",
     "dateFreeText": "カレンダー",
-    "formFillCheckmark": "チェックマーク",
-    "formFillCross": "クロス",
-    "distanceMeasurement": "距離測定",
+    "formFillCheckmark": "チェック",
+    "formFillCross": "バツ",
+    "distanceMeasurement": "距離",
     "rectangularAreaMeasurement": "長方形の領域",
     "ellipseMeasurement": "楕円領域",
     "countMeasurement": "カウント測定",
@@ -180,10 +180,10 @@
     "markReplaceText": "テキストを置換",
     "highlight": "ハイライト",
     "image": "画像",
-    "line": "直線",
+    "line": "線",
     "perimeterMeasurement": "周長測定",
     "polygon": "多角形",
-    "polygonCloud": "雲型",
+    "polygonCloud": "雲形",
     "polyline": "折れ線",
     "rectangle": "長方形",
     "redact": "墨消し",
@@ -192,12 +192,12 @@
     "snipping": "切り取りツール",
     "squiggly": "波線",
     "stamp": "スタンプ",
-    "stickyNote": "注釈",
+    "stickyNote": "メモ",
     "strikeout": "取り消し線",
     "underline": "下線",
     "custom": "カスタム",
     "rubberStamp": "ゴム印",
-    "note": "注釈",
+    "note": "注記",
     "textField": "テキストフィールド",
     "signatureFormField": "署名フィールド",
     "datePickerFormField": "日付選択フィールド",
@@ -214,15 +214,15 @@
   },
   "rubberStamp": {
     "Approved": "承認済",
-    "AsIs": "現状",
+    "AsIs": "現状のまま",
     "Completed": "完了",
     "Confidential": "社外秘",
     "Departmental": "部門別",
-    "Draft": "草稿",
+    "Draft": "下書き",
     "Experimental": "試験的",
     "Expired": "失効",
     "Final": "最終",
-    "ForComment": "評価用",
+    "ForComment": "コメント用",
     "ForPublicRelease": "公開用",
     "InformationOnly": "参照用",
     "NotApproved": "却下",
@@ -232,8 +232,8 @@
     "TopSecret": "極秘",
     "Void": "無効",
     "SHSignHere": "署名",
-    "SHWitness": "証人",
-    "SHInitialHere": "イニシャル",
+    "SHWitness": "立会人",
+    "SHInitialHere": "ここにイニシャル",
     "SHAccepted": "受理",
     "SBRejected": "拒否"
   },
@@ -248,9 +248,9 @@
     "indexPanel": "インデックスパネル",
     "outlinePanel": "アウトライン",
     "outlinesPanel": "アウトライン",
-    "newOutlineTitle": "新しいアウトラインタイトル",
-    "outlineTitle": "アウトラインタイトル",
-    "destination": "行き先",
+    "newOutlineTitle": "新しいしおりのタイトル",
+    "outlineTitle": "しおりのタイトル",
+    "destination": "リンク先",
     "bookmarkPanel": "ブックマーク",
     "bookmarksPanel": "ブックマーク",
     "bookmarkTitle": "ブックマークタイトル",
@@ -260,9 +260,9 @@
     "thumbnailsPanel": "サムネイル",
     "toolsButton": "ツール",
     "redaction": "墨消し",
-    "viewControls": "ページ表示",
+    "viewControls": "表示コントロール",
     "pageControls": "ページコントロール",
-    "calibration": "調整",
+    "calibration": "校正",
     "zoomOverlay": "ズームオーバーレイ",
     "textPopup": "テキストポップアップ",
     "addStampButton": "スタンプを追加",
@@ -299,7 +299,7 @@
     "noOutlines": "このドキュメントには概要がありません。",
     "noAttachments": "このドキュメントには添付ファイルはありません。",
     "noResults": "結果が見つかりませんでした。",
-    "numResultsFound": "結果が見つかりました",
+    "numResultsFound": "件の結果が見つかりました",
     "loadingDocument": "ドキュメントの読み込み",
     "loadError": "ドキュメントの読み込みエラー",
     "streamingErrorTitle": "ストリーミングが中断されました",
@@ -337,7 +337,7 @@
     "enterReplacementText": "置き換えるテキストを入力してください",
     "sort": "並べ替え",
     "sortBy": "並び替え",
-    "emptyCustomStampInput": "スタンプテキストを空にすることはできません",
+    "emptyCustomStampInput": "スタンプのテキストを空にすることはできません",
     "unpostedComment": "未投稿のコメント",
     "saved": "保存済み",
     "lockedLayer": "レイヤーがロックされています",
@@ -355,8 +355,8 @@
     "pageNum": "ページ",
     "viewBookmark": "ページにブックマークを表示",
     "error": "エラー",
-    "errorPageNumberPart1": "ページ番号が無効です。",
-    "errorPageNumberPart2": "制限は",
+    "errorPageNumberPart1": "無効なページ番号です。 ",
+    "errorPageNumberPart2": "上限は ",
     "errorBlankPageNumber": "ページ番号を指定してください",
     "errorLoadingDocument": "このドキュメントの読み取り中に問題が発生したため、一部のページが表示されない可能性があります。これは、ドキュメントが破損している可能性があることを示しています。総ページ数は {{totalPageCount}} で、表示されているページ数は {{displayedPageCount}} です。",
     "noRevisions": "この文書には改訂版はありません。",
@@ -390,7 +390,7 @@
       "freehand": "フリーハンド",
       "callout": "吹き出し",
       "freetext": "フリーテキスト",
-      "line": "ライン",
+      "line": "線",
       "polygon": "ポリゴン",
       "polyline": "ポリライン",
       "rectangle": "長方形",
@@ -404,7 +404,7 @@
       "squiggly": "波線",
       "other": "その他",
       "initials": "イニシャル",
-      "saved": "保存しました"
+      "saved": "保存済み"
     },
     "notesOrder": {
       "dropdownLabel": "ソート順リスト",
@@ -421,9 +421,9 @@
       "modifiedDate": "変更日"
     },
     "toolbarGroup": {
-      "dropdownLabel": "ツールバー・グループ",
+      "dropdownLabel": "ツールバーグループ",
       "flyoutLabel": "リボン",
-      "toolbarGroup-View": "閲覧",
+      "toolbarGroup-View": "表示",
       "toolbarGroup-Annotate": "注釈",
       "toolbarGroup-Shapes": "図形",
       "toolbarGroup-Insert": "挿入",
@@ -464,8 +464,8 @@
       "reorder": "並べ替え"
     },
     "layout": {
-      "cover": "表紙見開きページ",
-      "double": "見開きページ",
+      "cover": "表紙付き見開き",
+      "double": "見開き",
       "single": "単一ページ"
     },
     "mathSymbols": "数学記号",
@@ -482,16 +482,16 @@
       "toggleMultiSelect": "注釈の複数選択を切り替える"
     },
     "pageTransition": {
-      "continuous": "連続表示",
-      "default": "単一ページ表示",
-      "reader": "リーダー"
+      "continuous": "連続ページ",
+      "default": "単一ページ",
+      "reader": "リーダーモード"
     },
     "print": {
       "all": "すべて",
       "current": "現在のページ",
       "pages": "印刷ページ",
       "specifyPages": "ページを指定",
-      "view": "現在のビュー",
+      "view": "現在の表示",
       "pageQuality": "印刷品質",
       "qualityNormal": "標準",
       "qualityHigh": "高",
@@ -507,12 +507,12 @@
       "date": "日付"
     },
     "redaction": {
-      "markForRedaction": "墨消しマーク"
+      "markForRedaction": "墨消し用にマーク"
     },
     "searchPanel": {
       "searchResults": "検索結果",
       "caseSensitive": "大文字と小文字を区別",
-      "wholeWordOnly": "単語全体",
+      "wholeWordOnly": "単語単位",
       "wildcard": "ワイルドカード",
       "replace": "置換",
       "replaceAll": "すべて置換",
@@ -559,8 +559,8 @@
     "pageReplacementModal": {
       "yourFiles": "あなたのファイル",
       "chooseFile": "ファイルを選択",
-      "localFile": "ローカルファイル",
-      "pageReplaceInputLabel": "ページを置き換える",
+      "localFile": "アップロード",
+      "pageReplaceInputLabel": "置換するページ",
       "pageReplaceInputFromSource": "ページ",
       "warning": {
         "title": "置換ページを終了しますか?",
@@ -572,40 +572,40 @@
       "includeReplies": "返信を含める",
       "filters": "フィルタ",
       "user": "ユーザー",
-      "type": "タイプ",
-      "status": "状態",
+      "type": "種類",
+      "status": "ステータス",
       "filterSettings": "フィルター設定",
       "filterDocument": "ドキュメントとコメント パネルをフィルター処理する"
     },
     "state": {
       "open": "未解決",
       "resolved": "解決済み",
-      "accepted": "承認",
+      "accepted": "承認済み",
       "rejected": "却下",
       "completed": "完了",
-      "cancelled": "キャンセル",
-      "set": "ステータスを設定：",
+      "cancelled": "キャンセル済み",
+      "set": "ステータスを設定:",
       "setBy": "が設定されました",
       "none": "なし",
-      "marked": "マーク",
-      "unmarked": "アンマーク"
+      "marked": "マーク済み",
+      "unmarked": "未マーク"
     },
     "measurementOverlay": {
       "scale": "縮尺比",
       "angle": "角度",
       "distance": "距離",
       "perimeter": "周長",
-      "area": "領域",
+      "area": "面積",
       "distanceMeasurement": "距離測定",
       "perimeterMeasurement": "周長測定",
-      "arcMeasurement": "アーク測定",
+      "arcMeasurement": "円弧の測定",
       "areaMeasurement": "面積測定",
       "countMeasurement": "カウント測定",
       "radius": "半径",
-      "count": "カウント",
+      "count": "個数",
       "length": "長さ",
       "xAxis": "X軸",
-      "yAxis": "Y軸"
+      "yAxis": "Y 軸"
     },
     "freeTextOption": {
       "autoSizeFont": "フォントサイズを動的に拡大縮小する"
@@ -617,32 +617,32 @@
     },
     "measurement": {
       "scaleModal": {
-        "calibrate": "調整する",
+        "calibrate": "校正",
         "custom": "カスタム",
         "fractionalUnits": "分数単位",
         "precision": "精度",
         "preset": "プリセット",
-        "paperUnits": "ペーパーユニット",
-        "displayUnits": "ディスプレイユニット",
+        "paperUnits": "用紙上の単位",
+        "displayUnits": "表示単位",
         "fractionUnitsTooltip": "分数単位は、inとft-inにのみ適用されます",
         "incorrectSyntax": "構文が正しくありません",
-        "units": "ユニット"
+        "units": "単位"
       },
       "scaleOverlay": {
-        "addNewScale": "新しいスケールを追加",
+        "addNewScale": "新しい縮尺を追加",
         "selectTwoPoints": "キャリブレーションする既知の寸法の2つのポイントを選択します",
         "inputKnowDimension": "既知の寸法と単位を入力して校正します",
-        "multipleScales": "複数のスケール"
+        "multipleScales": "複数の縮尺"
       },
       "deleteScaleModal": {
-        "deleteScale": "スケールを削除",
+        "deleteScale": "縮尺を削除",
         "scaleIsOn-delete-info": "このスケールは現在使用されています",
         "page-delete-info": "ページ",
-        "appliedTo-delete-info": "に適用されます",
+        "appliedTo-delete-info": "で、適用先は",
         "measurement": "計測",
-        "measurements": "測定",
-        "deletionIs": "削除は",
-        "irreversible": "不可逆",
+        "measurements": "件の測定",
+        "deletionIs": "この削除は",
+        "irreversible": "元に戻せません。",
         "willDeleteMeasurement": "関連する測定値を削除します。",
         "confirmDelete": "このスケールを削除してもよろしいですか？",
         "thisCantBeUndone": "これは元に戻せません。"
@@ -654,7 +654,7 @@
         "message": "選択したコンテンツを削除してもよろしいですか?これを元に戻すことはできません。"
       },
       "digitalSign": {
-        "title": "警告 封印された文書",
+        "title": "警告: 封印された文書",
         "message": "この文書は署名されており、変更または変更することはできません。"
       }
     },
@@ -695,7 +695,7 @@
         "center": "中央",
         "topLeft": "左上",
         "topRight": "右上",
-        "topCenter": "中央上",
+        "topCenter": "上部中央",
         "bottomLeft": "左下",
         "bottomRight": "右下",
         "bottomCenter": "中央下"
@@ -707,14 +707,14 @@
       "rotateCounterClockwise": "左90°回転",
       "rotatePageClockwise": "ページを時計回りに回転",
       "rotatePageCounterClockwise": "ページを反時計回りに回転",
-      "moreOptions": "より多くのオプション",
+      "moreOptions": "その他のオプション",
       "moreOptionsMenu": "その他のサムネイル オプション メニュー",
       "enterPageNumbers": "選択するページ番号を入力してください",
       "multiSelectPages": "複数選択ページ",
       "multiSelectPagesExample": "例えば1、3、5-10"
     },
     "thumbnailsControlOverlay": {
-      "move": "ページを移動する"
+      "move": "ページを移動"
     },
     "richText": {
       "bold": "太字",
@@ -726,13 +726,13 @@
       "alignCenter": "テキストを中央揃え",
       "justifyCenter": "テキスト正当化センター",
       "alignTop": "上揃え",
-      "alignMiddle": "中央揃え",
+      "alignMiddle": "上下中央揃え",
       "alignBottom": "下揃え"
     },
     "customStampModal": {
-      "modalName": "新しいスタンプを作成する",
-      "stampText": "スタンプテキスト：",
-      "timestampText": "タイムスタンプテキスト：",
+      "modalName": "新しいスタンプを作成",
+      "stampText": "スタンプのテキスト",
+      "timestampText": "タイムスタンプのテキスト",
       "Username": "ユーザー名",
       "Date": "日付",
       "Time": "時刻",
@@ -741,14 +741,14 @@
       "month": "月",
       "day": "日",
       "year": "年",
-      "hour": "時間",
+      "hour": "時",
       "minute": "分",
       "second": "秒",
       "textColor": "テキストの色",
       "backgroundColor": "背景色",
       "dateToolTipLabel": "日付形式に関する詳細情報",
       "previewCustomStamp": "プレビュー",
-      "category": "カテゴリ",
+      "category": "カテゴリー",
       "categoryInstructions": "新しいカテゴリに名前を付けるには、入力してください。",
       "customStamp": "カスタムスタンプ"
     },
@@ -766,7 +766,7 @@
     "settings": {
       "settings": "設定",
       "searchSettings": "検索設定",
-      "general": "全般",
+      "general": "一般",
       "language": "言語",
       "theme": "テーマ",
       "darkMode": "ダークモード",
@@ -784,7 +784,7 @@
       "disableToolDefaultStyleUpdateFromAnnotationPopupDesc": "注釈を作成した関連ツールへの注釈スタイルの更新の同期を無効にします。そのため、注釈のスタイルが変更された場合、ツールのデフォルト スタイルは更新されません。",
       "enableViewportRelativePositioning": "ビューポート相対的な注釈位置指定を有効にする",
       "enableViewportRelativePositioningDesc": "有効にすると、異なる回転角度のページ間で注釈を移動しても、その視覚的な位置と向きが維持されます。",
-      "notesPanel": "ノートパネル",
+      "notesPanel": "コメントパネル",
       "disableNoteSubmissionWithEnter": "Enter によるメモの送信を無効にする",
       "disableNoteSubmissionWithEnterDesc": "以前に有効になっていた場合は、Enter キーを押すだけでメモを送信する機能を無効にします。これにより、メモの送信がデフォルトの Ctrl/Cmd + Enter に戻ります。",
       "disableAutoExpandCommentThread": "コメント スレッドの自動展開を無効にする",
@@ -819,7 +819,7 @@
       "zoomOut": "ズームアウトする",
       "setHeaderFocus": "ヘッダーにフォーカスを設定します",
       "fitScreenWidth": "小さな画面 (< 640px) ではドキュメントを画面幅に合わせます。それ以外の場合は元のサイズに合わせます",
-      "print": "印刷する",
+      "print": "印刷",
       "bookmarkOpenPanel": "ページをすばやくブックマークして、ブックマーク パネルを開く",
       "goToPreviousPage": "前のページへ",
       "goToNextPage": "次のページへ",
@@ -846,7 +846,7 @@
       "selectCreateTextUnderlineTool": "AnnotationCreateTextUnderline ツールを選択します。",
       "editKeyboardShortcut": "キーボード ショートカットの編集",
       "setShortcut": "ショートカットを設定",
-      "editShortcut": "ショートカットの編集",
+      "editShortcut": "ショートカットを編集",
       "shortcutAlreadyExists": "上記のキーボード ショートカットは既に存在します。",
       "contentEdit": {
         "copyText": "選択したテキストまたは注釈をコピーする",
@@ -881,7 +881,7 @@
         "right": "セル選択ボックスを右に移動",
         "enter": "選択したセルを編集",
         "tab": "セル選択ボックスを右に移動",
-        "delete": "クリアセルデータ"
+        "delete": "セルのデータを消去"
       }
     },
     "cellBorderStyle": {
@@ -898,10 +898,10 @@
       "deleteLastPageMessage": "ドキュメント内のすべてのページを削除することはできません。"
     },
     "extractPage": {
-      "title": "ページの抽出",
+      "title": "ページを抽出",
       "message": "選択したページを抽出してもよろしいですか？",
-      "confirmBtn": "ページを抽出する",
-      "secondaryBtn": "ページを抽出して削除する"
+      "confirmBtn": "抽出",
+      "secondaryBtn": "抽出して削除"
     },
     "redaction": {
       "applyTile": "墨消しを適用",
@@ -912,7 +912,7 @@
       "message": "これらのブックマークを削除してもよろしいですか？このアクションを元に戻すことはできません。"
     },
     "deleteOutline": {
-      "title": "アウトラインを削除しますか？",
+      "title": "しおりを削除しますか？",
       "message": "これらのアウトラインを削除してもよろしいですか?\n\nネストされたアウトラインを持つアウトラインを削除すると、内部構造全体が削除され、必要に応じて再作成する必要があります。"
     },
     "selectPage": {
@@ -944,11 +944,11 @@
       "message": "このドキュメントは次の宛先にフォームを送信しようとしています: \n\n{{- uri}}\n\n このドキュメントを信頼する場合は、確認をクリックしてフォームを送信してください。"
     },
     "sheetTabRenameIssueOne": {
-      "title": "シート名の編集",
+      "title": "シート名を編集",
       "message": "この名前は既に存在します。別の名前を入力してください。"
     },
     "sheetTabRenameIssueTwo": {
-      "title": "シート名の編集",
+      "title": "シート名を編集",
       "message": "シート名は空欄にできません。名前を入力してください。"
     },
     "sheetTabDeleteMessage": {
@@ -999,7 +999,7 @@
     "pan": "パン",
     "select": "選択",
     "selectAnOption": "選択肢一つを選択してください",
-    "Marquee": "拡大鏡",
+    "Marquee": "範囲ズーム",
     "Link": "ページまたはURLをリンク",
     "Standard": "標準",
     "Custom": "カスタム"
@@ -1008,7 +1008,7 @@
     "url": "URL",
     "page": "ページ",
     "enterurl": "リンク先URLを入力してください",
-    "enterUrlAlt": "URLを入力",
+    "enterUrlAlt": "URL を入力",
     "insertLink": "リンクを挿入",
     "insertLinkOrPage": "リンクまたはページを挿入",
     "enterpage": "リンク先のページ番号を入力してください",
@@ -1095,18 +1095,18 @@
       "radioGroups": "同じフィールド名のラジオボタンは同じグループに属します。",
       "nameRequired": "フィールド名は必須です",
       "fieldIndicator": "フィールドインジケーター",
-      "documentFieldIndicator": "ドキュメント フィールド インジケータ",
-      "includeFieldIndicator": "フィールドインジケーターを含める",
+      "documentFieldIndicator": "文書のフィールドインジケーター",
+      "includeFieldIndicator": "フィールドインジケーターを表示",
       "indicatorPlaceHolders": {
-        "TextFormField": "ここにテキストを挿入",
+        "TextFormField": "ここにテキストを入力",
         "DatePickerFormField": "日付を選択",
         "CheckBoxFormField": "チェック",
-        "RadioButtonFormField": "塗りつぶし",
-        "ListBoxFormField": "選択する",
-        "ComboBoxFormField": "選択する",
+        "RadioButtonFormField": "選択",
+        "ListBoxFormField": "選択",
+        "ComboBoxFormField": "選択",
         "SignatureFormField": {
           "fullSignature": "こちらにサインして下さい",
-          "initialsSignature": "イニシャルはこちら"
+          "initialsSignature": "ここにイニシャル"
         }
       },
       "size": "サイズ",
@@ -1146,9 +1146,9 @@
     "alignRight": "右揃え",
     "alignTop": "上揃え",
     "alignBottom": "下揃え",
-    "distribute": "等間隔に配置",
-    "distributeHorizontal": "左右に等間隔に配置",
-    "distributeVertical": "上下に等間隔に配置"
+    "distribute": "均等配置",
+    "distributeHorizontal": "左右に均等配置",
+    "distributeVertical": "上下に均等配置"
   },
   "digitalSignatureModal": {
     "certification": "認証",
@@ -1158,12 +1158,12 @@
     "valid": "有効",
     "invalid": "無効",
     "unknown": "不明",
-    "title": "{{type}}プロパティ",
+    "title": "{{type}}のプロパティ",
     "header": {
-      "documentIntegrity": "ドキュメントの完全性",
-      "identitiesTrust": "アイデンティティと信頼性",
+      "documentIntegrity": "文書の整合性",
+      "identitiesTrust": "ID と信頼性",
       "generalErrors": "一般的なエラー",
-      "digestStatus": "ダイジェストステータス"
+      "digestStatus": "ダイジェストのステータス"
     },
     "documentPermission": {
       "noChangesAllowed": "{{editor}}は、このドキュメントに変更を加えることを禁止しています",
@@ -1184,7 +1184,7 @@
     "signerIdentity": {
       "preamble": "署名者の身元は",
       "valid": "有効です。",
-      "unknown": "わからない。"
+      "unknown": "不明です。"
     },
     "summaryBox": {
       "summary": "デジタル{{type}}は{{status}}で",
@@ -1193,14 +1193,14 @@
   },
   "digitalSignatureVerification": {
     "certifier": "認証者",
-    "certified": "認証済",
-    "Certified": "認証済",
+    "certified": "認証時",
+    "Certified": "認証済み",
     "Certification": "認証",
     "signer": "署名者",
-    "signed": "署名済",
-    "Signed": "署名済",
+    "signed": "署名時",
+    "Signed": "署名済み",
     "Signature": "署名",
-    "by": "by",
+    "by": "-",
     "on": "on",
     "disallowedChange": "許可されていない変更：{{type}}、objnum：{{objnum}}",
     "unsignedSignatureField": "署名されていない署名フィールド：{{fieldName}}",
@@ -1217,7 +1217,7 @@
       "permissionsVerificationDisabled": "権限の認証が無効になっています。",
       "hasAllowedChanges": "このドキュメントには、署名権限設定で許可されている変更があります。",
       "invalidatedByDisallowedChanges": "このドキュメントには、署名権限設定で許可されていない変更があります。",
-      "unmodified": "このドキュメントに変更はありません。",
+      "unmodified": "この文書は次の時点以降変更されていません:",
       "unsupportedPermissionsFeatures": "サポートされていない権限機能に遭遇しました。"
     },
     "trustStatus": {
@@ -1244,7 +1244,7 @@
     },
     "signatureDetails": {
       "signatureDetails": "署名の詳細",
-      "contactInformation": "連絡先",
+      "contactInformation": "連絡先情報",
       "location": "場所",
       "reason": "理由",
       "signingTime": "署名時刻",
@@ -1260,18 +1260,18 @@
     },
     "verificationStatus": {
       "valid": "{{verificationType}} は有効です。",
-      "failed": "{{verificationType}} に失敗しました。"
+      "failed": "{{verificationType}}に失敗しました。"
     }
   },
   "cropPopUp": {
     "title": "切り抜くページ",
-    "allPages": "全て",
+    "allPages": "すべて",
     "singlePage": "現在のページ",
     "multiPage": "ページを指定",
-    "cropDimensions": "トリミングサイズ",
+    "cropDimensions": "トリミングのサイズ",
     "dimensionInput": {
       "unitOfMeasurement": "単位",
-      "autoTrim": "自動トリム",
+      "autoTrim": "プリセット",
       "autoTrimCustom": "カスタム"
     },
     "cropModal": {
@@ -1285,7 +1285,7 @@
     "title": "切り取りツール",
     "clipboard": "クリップボードにコピー",
     "download": "ダウンロード",
-    "cropAndRemove": "クロップして削除",
+    "cropAndRemove": "トリミングして削除",
     "snippingModal": {
       "applyTitle": "切り取りを適用しますか？",
       "applyMessage": "このアクションにより指定されたエリアが永久に切り取られ、他のページが削除されます。取り消すことはできません。",
@@ -1300,10 +1300,10 @@
   "redactionPanel": {
     "noMarkedRedactions": "テキスト、地域、ページにマークを付けるか、検索して、編集を開始します。",
     "redactionSearchPlaceholder": "キーワードまたはパターンによる編集",
-    "redactionCounter": "墨消しのマーク",
+    "redactionCounter": "墨消し用にマーク済み",
     "clearMarked": "クリア",
     "redactAllMarked": "すべて墨消し",
-    "redactionItems": "墨消し項目",
+    "redactionItems": "の墨消し項目",
     "redactionItem": {
       "regionRedaction": "領域の墨消し",
       "fullPageRedaction": "ページ全体の墨消し",
@@ -1325,16 +1325,16 @@
     }
   },
   "portfolio": {
-    "createPDFPortfolio": "PDF ポートフォリオを作成する",
+    "createPDFPortfolio": "PDF ポートフォリオを作成",
     "uploadFiles": "ファイルをアップロードする",
     "uploadFolder": "フォルダーをアップロード",
     "addFiles": "ファイルを追加",
     "addFile": "ファイルの追加",
     "addFolder": "フォルダーを追加",
     "createFolder": "フォルダーを作る",
-    "portfolioPanelTitle": "PDFポートフォリオ",
+    "portfolioPanelTitle": "PDF ポートフォリオ",
     "portfolioNewFolder": "新しいフォルダー",
-    "portfolioDocumentTitle": "ドキュメントのタイトル",
+    "portfolioDocumentTitle": "文書のタイトル",
     "portfolioFolderPlaceholder": "フォルダ名",
     "portfolioFilePlaceholder": "ファイル名",
     "folderNameAlreadyExists": "フォルダ名はすでに存在します",
@@ -1519,7 +1519,7 @@
     "underline": "下線",
     "strikethrough": "取り消し線",
     "strikeout": "三振",
-    "cellBorderStyle": "境界線のスタイル",
+    "cellBorderStyle": "枠線のスタイル",
     "merge": "マージ",
     "unmerge": "結合解除",
     "cellFormat": "セルの書式",
@@ -1542,7 +1542,7 @@
     "formatAsIncDecimal": "小数点を増やす",
     "textColor": "テキストの色",
     "cellBackgroundColor": "背景色",
-    "cellBorderColor": "境界線の色",
+    "cellBorderColor": "枠線の色",
     "textLabel": "文章",
     "backgroundLabel": "背景",
     "borderLabel": "枠線",
@@ -1562,16 +1562,16 @@
     "deleteRow": "行を削除",
     "deleteColumnShiftUp": "セルを削除して上にシフト",
     "deleteColumnShiftLeft": "セルを削除して左にシフト",
-    "clearBorder": "境界線をクリア",
+    "clearBorder": "枠線をクリア",
     "all": "すべての枠線",
-    "inside": "枠線の内側",
-    "outside": "枠線の外",
-    "top": "上枠",
+    "inside": "内側の枠線",
+    "outside": "外側の枠線",
+    "top": "上枠線",
     "bottom": "下枠線",
-    "left": "左の境界線",
-    "right": "右の境界線",
-    "vertical": "垂直境界線",
-    "horizontal": "水平境界線",
+    "left": "左の枠線",
+    "right": "右の枠線",
+    "vertical": "垂直枠線",
+    "horizontal": "水平枠線",
     "none": "枠線なし",
     "borders": "枠線",
     "textWrap": "テキストの折り返し",
@@ -1595,17 +1595,17 @@
   "insertPageModal": {
     "title": "新しいページを挿入",
     "tabs": {
-      "blank": "白紙",
+      "blank": "空白",
       "upload": "アップロード"
     },
     "pagePlacements": {
       "header": "ページの配置",
-      "above": "ページの上",
-      "below": "ページの下"
+      "above": "ページの前",
+      "below": "ページの後"
     },
     "pageLocations": {
       "header": "ページの場所",
-      "specify": "ページ指定",
+      "specify": "ページを指定",
       "specifyLocation": "ページの場所を指定",
       "amount": "ページ数",
       "total": "合計",
@@ -1647,7 +1647,7 @@
       "changesList": "変更リスト",
       "change": "変更",
       "old": "旧",
-      "new": "新しい",
+      "new": "新",
       "page": "ページ",
       "textContent": "テキストの内容",
       "delete": "削除",
@@ -1664,7 +1664,7 @@
     "fileLocation": "ファイルの場所",
     "browse": "ブラウズ",
     "pageRange": "ページ範囲",
-    "all": "全て",
+    "all": "すべて",
     "currentView": "現在のビュー",
     "currentPage": "現在のページ",
     "specifyPage": "ページ指定",
@@ -1690,12 +1690,12 @@
       "textStyles": "テキストスタイル",
       "currentColor": "現在の色",
       "customColors": "カスタムカラー",
-      "redactionTextLabel": "テキストラベル",
-      "redactionMarkOutline": "マークのアウトライン",
+      "redactionTextLabel": "テキストラベルを追加",
+      "redactionMarkOutline": "マークの輪郭",
       "redactionFill": "墨消しの色",
       "redactionTextPlaceholder": "テキストラベルを挿入",
       "contentEdit": "コンテンツ編集",
-      "zOrder": "注文"
+      "zOrder": "重ね順"
     },
     "lineStyles": {
       "startLineStyleLabel": "スタートラインスタイル",
@@ -1708,17 +1708,17 @@
     "noSharedToolStyle": "選択した注釈はスタイル プロパティを共有しません。",
     "lineEnding": {
       "start": {
-        "dropdownLabel": "ライン開始"
+        "dropdownLabel": "線の始点"
       },
       "end": {
-        "dropdownLabel": "行末"
+        "dropdownLabel": "線の終点"
       },
       "middle": {
-        "dropdownLabel": "中央線"
+        "dropdownLabel": "線の中間"
       }
     },
     "borderStyle": {
-      "dropdownLabel": "枠線"
+      "dropdownLabel": "境界線"
     },
     "fillStyle": {
       "dropdownLabel": "塗りつぶしスタイル"
@@ -1740,24 +1740,24 @@
     "custom": "カスタム",
     "categories": "カテゴリー",
     "filter": "フィルター",
-    "searchStamps": "スタンプ検索"
+    "searchStamps": "スタンプを検索"
   },
   "colorPickerModal": {
     "modalTitle": "カラーピッカー"
   },
   "accessibility": {
     "landmarks": {
-      "topHeader": "トップヘッダー",
+      "topHeader": "上部ヘッダー",
       "leftHeader": "左ヘッダー",
       "rightHeader": "右ヘッダー",
       "bottomHeader": "下部ヘッダー",
-      "documentContent": "文書の内容"
+      "documentContent": "文書のコンテンツ"
     },
     "label": "アクセシビリティ",
     "accessibilityMode": "アクセシビリティモード",
-    "skipTo": "スキップ",
-    "document": "ドキュメント",
-    "notes": "注記"
+    "skipTo": "スキップ先",
+    "document": "文書",
+    "notes": "コメント"
   },
   "formulaBar": {
     "label": "数式バー",
