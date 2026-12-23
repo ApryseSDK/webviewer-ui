@@ -77,4 +77,4 @@ jobs:
           cp -r /tmp/wv-extract/lib/core ../../build/core
 
       - name: Run unit tests
-        run: npm run jest-coverage
+        run: npx jest --ci
