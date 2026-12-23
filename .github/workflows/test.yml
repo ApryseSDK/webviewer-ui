@@ -1,0 +1,80 @@
+name: Unit Tests
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+jobs:
+  jest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+
+      # Jest's setupFilesAfterEnv loads a prebuilt core bundle from
+      # ../../build/core/webviewer-core.min.js (two levels above this repo's
+      # checkout). We want the Core build that matches this branch:
+      #   - If this branch's package.json version has already been publicly
+      #     released, use that exact versioned release zip (fast, stable, no
+      #     API skew).
+      #   - Otherwise (an in-development, not-yet-released branch) that zip
+      #     won't exist yet, so fall back to the nightly experimental build,
+      #     which tracks Core's current (pre-release) API surface.
+      - name: Find matching core build
+        id: core-build
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          MAJOR=$(echo "$VERSION" | cut -d. -f1)
+          MINOR=$(echo "$VERSION" | cut -d. -f2)
+          if [ "$MAJOR" -lt 11 ] || { [ "$MAJOR" -eq 11 ] && [ "$MINOR" -lt 9 ]; }; then
+            RELEASE_URL="https://www.pdftron.com/downloads/WebViewer-${VERSION}.zip"
+          else
+            RELEASE_URL="https://downloads.apryse.com/downloads/WebViewer-${VERSION}.zip"
+          fi
+
+          if curl -sfL -o /dev/null "$RELEASE_URL"; then
+            echo "Using released build $VERSION"
+            echo "url=$RELEASE_URL" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Version $VERSION not yet publicly released, falling back to nightly experimental"
+          for i in $(seq 0 6); do
+            DATE=$(date -u -d "-$i day" +%F)
+            URL="https://nightly-pdftron-uploads.s3.us-west-1.amazonaws.com/experimental/$DATE/webviewer/WebViewer_${DATE}_experimental.zip"
+            if curl -sf -o /dev/null -I "$URL"; then
+              echo "Found nightly build for $DATE"
+              echo "url=$URL" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "::error::No nightly experimental build found in the last 7 days"
+          exit 1
+
+      # Zip extraction is known to be flaky (yauzl errors), hence the retry.
+      - name: Download and extract core bundle
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          command: |
+            curl -sfL -o /tmp/webviewer.zip "${{ steps.core-build.outputs.url }}"
+            rm -rf /tmp/wv-extract
+            mkdir -p /tmp/wv-extract
+            unzip -q /tmp/webviewer.zip -d /tmp/wv-extract
+
+      - name: Place core bundle for Jest
+        run: |
+          mkdir -p ../../build
+          cp -r /tmp/wv-extract/lib/core ../../build/core
+
+      - name: Run unit tests
+        run: npx jest --ci
