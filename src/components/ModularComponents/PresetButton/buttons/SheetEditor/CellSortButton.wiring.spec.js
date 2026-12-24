@@ -52,8 +52,10 @@ describe('Sort button wiring', () => {
   });
 
   describe('configuration', () => {
-    it('should place the sort button in the default spreadsheet editor home toolbar', () => {
-      expect(defaultSpreadsheetEditorComponents.spreadsheetEditorHomeGroupedItems.items).toContain('cellSortButton');
+    // The sort button is hidden until the engine sort bug is fixed (WVR-13356).
+    // When it is fixed, add 'cellSortButton' back to the toolbar and change this test to toContain.
+    it('should not place the sort button in the default spreadsheet editor home toolbar', () => {
+      expect(defaultSpreadsheetEditorComponents.spreadsheetEditorHomeGroupedItems.items).not.toContain('cellSortButton');
     });
 
     it('should open the sort flyout from the toolbar sort button', () => {

@@ -175,7 +175,6 @@ const defaultSpreadsheetEditorComponents = {
       'cellBorderColorElement',
       'mergeToggleButton',
       'cellTextWrapButton',
-      'cellSortButton',
       'divider-0.7',
       'cellFormatAsCurrency',
       'cellFormatAsPercent',
