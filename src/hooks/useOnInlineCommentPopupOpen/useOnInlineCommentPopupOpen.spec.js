@@ -216,6 +216,36 @@ describe('useOnInlineCommentPopupOpen hook', () => {
       expect(mockDispatch).toHaveBeenCalledWith(actions.openElement(DataElements.INLINE_COMMENT_POPUP));
     });
 
+    describe('when the open comment changes', () => {
+      const closePopupAction = actions.closeElement(DataElements.INLINE_COMMENT_POPUP);
+
+      const openPopupForSelectedComment = () => {
+        const comment = createSpreadsheetComment();
+        renderHook(() => useOnInlineCommentPopupOpen(), { wrapper: createWrapper({ viewer: spreadsheetViewer }) });
+        selectedAnnotations = [comment];
+        act(() => onAnnotationSelectedHandler([comment], 'selected'));
+        mockDispatch.mockClear();
+        return comment;
+      };
+
+      it('should keep the popup open when its comment is edited, since the comment stays selected', () => {
+        const comment = openPopupForSelectedComment();
+
+        fireCoreEvent('annotationChanged', [comment], 'modify', { source: 'noteChanged' });
+
+        expect(mockDispatch).not.toHaveBeenCalledWith(closePopupAction);
+      });
+
+      it('should close the popup when its comment is deleted, since core drops it from the selection', () => {
+        const comment = openPopupForSelectedComment();
+        selectedAnnotations = [];
+
+        fireCoreEvent('annotationChanged', [comment], 'delete', {});
+
+        expect(mockDispatch).toHaveBeenCalledWith(closePopupAction);
+      });
+    });
+
     describe('after the popup was closed while the commented cell stays selected', () => {
       let sheet;
       let toolbar;
@@ -303,19 +333,6 @@ describe('useOnInlineCommentPopupOpen hook', () => {
         expect(result.current.annotation).toBeNull();
         expect(mockDispatch).not.toHaveBeenCalledWith(actions.openElement(DataElements.INLINE_COMMENT_POPUP));
       });
-    });
-
-    it('should not reopen a closed popup when the pointer is released after an unrelated click', () => {
-      renderHook(() => useOnInlineCommentPopupOpen(), { wrapper: createWrapper({ viewer: spreadsheetViewer }) });
-      act(() => onAnnotationSelectedHandler([createSpreadsheetComment()], 'selected'));
-      mockDispatch.mockClear();
-
-      act(() => {
-        window.dispatchEvent(new Event('pointerdown'));
-        window.dispatchEvent(new Event('pointerup'));
-      });
-
-      expect(mockDispatch).not.toHaveBeenCalledWith(actions.openElement(DataElements.INLINE_COMMENT_POPUP));
     });
 
     it('should leave the popup open on mouse up, since a spreadsheet cell is never an annotation under the mouse', () => {

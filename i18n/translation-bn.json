@@ -6,42 +6,42 @@
     "apply": "আবেদন করুন",
     "applyAll": "সব আবেদন",
     "calendar": "ক্যালেন্ডার",
-    "calibrate": "ক্যালিব্রেট করুন",
+    "calibrate": "ক্রমাঙ্কন করুন",
     "cancel": "বাতিল করুন",
     "confirm": "নিশ্চিত করুন",
     "currentPageIs": "বর্তমান পৃষ্ঠা হল",
-    "clear": "স্পষ্ট",
-    "clearAll": "সব পরিষ্কার করে দাও",
-    "close": "বন্ধ",
+    "clear": "পরিষ্কার করুন",
+    "clearAll": "সব মুছে ফেলুন",
+    "close": "বন্ধ করুন",
     "undo": "পূর্বাবস্থায় ফেরান",
     "redo": "প্রস্তুত",
     "reload": "পুনরায় লোড করুন",
     "comment": "মন্তব্য করুন",
     "reply": "উত্তর যোগ করুন",
     "copy": "কপি",
-    "cut": "কাটা",
+    "cut": "কাটুন",
     "paste": "পেস্ট করুন",
     "pasteWithoutFormatting": "বিন্যাস ছাড়া পেস্ট করুন",
     "addComment": "মন্তব্য যোগ করুন",
     "delete": "মুছে ফেলা",
     "deleted": "মুছে ফেলা হয়েছে",
-    "group": "গ্রুপ",
+    "group": "গ্রুপ করুন",
     "ungroup": "আনগ্রুপ করুন",
     "download": "ডাউনলোড করুন",
     "edit": "সম্পাদনা করুন",
-    "collapse": "সঙ্কুচিত",
-    "expand": "প্রসারিত করুন",
-    "extract": "নির্যাস",
+    "collapse": "সংকুচিত করুন",
+    "expand": "বিস্তারিত দেখুন",
+    "extract": "নিষ্কাশন",
     "extractPage": "পৃষ্ঠা এক্সট্র্যাক্ট করুন",
     "enterFullscreen": "পূর্ণ পর্দা",
     "exitFullscreen": "পূর্ণ পর্দা সরান",
     "fit": "ফিট",
-    "fitToPage": "পৃষ্ঠার সাথে মানানসই",
-    "fitToWidth": "প্রস্থে মাপসই",
+    "fitToPage": "পৃষ্ঠার সাথে ফিট করুন",
+    "fitToWidth": "প্রস্থ অনুযায়ী ফিট করুন",
     "more": "আরও",
     "openFile": "খোলা ফাইল",
     "showMoreFiles": "আরও ফাইল দেখান",
-    "page": "পাতা",
+    "page": "পৃষ্ঠা",
     "of": "এর",
     "pagePrev": "আগের পৃষ্ঠা",
     "pageNext": "পরবর্তী পৃষ্ঠা",
@@ -60,23 +60,23 @@
     "rotationIs": "বর্তমান পৃষ্ঠা ঘূর্ণন হয়",
     "movedToBottomOfDocument": "নথির নীচে সরানো হয়েছে",
     "movedToTopofDocument": "নথির শীর্ষে সরানো হয়েছে",
-    "extracted": "নিষ্কাশিত",
+    "extracted": "নিষ্কাশন করা হয়েছিল",
     "save": "সংরক্ষণ",
     "post": "পোস্ট",
     "create": "সৃষ্টি",
     "update": "হালনাগাদ",
     "showMoreResults": "আরো ফলাফল দেখান",
     "sign": "চিহ্ন",
-    "style": "শৈলী",
+    "style": "স্টাইল",
     "submit": "জমা দিন",
     "zoom": "জুম",
     "zoomIn": "প্রসারিত করো",
     "zoomOut": "ছোট করা",
     "zoomSet": "জুম সেট করুন",
-    "zoomChanged": "বর্তমান জুম হয়",
+    "zoomChanged": "বর্তমান জুম হল",
     "zoomControls": "জুম নিয়ন্ত্রণ",
-    "draw": "আঁকা",
-    "type": "টাইপ",
+    "draw": "আঁকুন",
+    "type": "টাইপ করুন",
     "upload": "আপলোড করুন",
     "link": "লিঙ্ক",
     "unlink": "লিঙ্ক মুছুন",
@@ -100,11 +100,11 @@
     "replace": "প্রতিস্থাপন করুন",
     "replacePage": "পৃষ্ঠা প্রতিস্থাপন করুন",
     "goToResult": "ফলাফলে যান",
-    "modal": "মডেল",
-    "isOpen": "খোলা",
-    "setDestination": "লক্ষ ঠিক করো",
+    "modal": "মোডাল",
+    "isOpen": "খোলা আছে",
+    "setDestination": "গন্তব্য নির্ধারণ করুন",
     "showLess": "প্রদর্শন কম",
-    "showMore": "...আরো",
+    "showMore": "...আরও",
     "chooseFile": "একটি ফাইল নির্বাচন করুন",
     "changeDate": "তারিখ পরিবর্তন",
     "browse": "ফাইল ব্রাউজ",
@@ -113,7 +113,7 @@
     "deselectAll": "সব গুলো অনির্বাচিত কর",
     "select": "নির্বাচন করুন",
     "buttonPressed": "{{buttonName}} বোতাম টিপেছে",
-    "moveToTop": "উপরে সরান",
+    "moveToTop": "শীর্ষে যান",
     "moveToBottom": "নীচে সরান",
     "movePageToTop": "পৃষ্ঠাটি শীর্ষে সরান৷",
     "movePageToBottom": "পৃষ্ঠাটি নীচে সরান",
@@ -122,7 +122,7 @@
     "moveLeft": "বামে সরান",
     "moveRight": "ডানদিকে সরান",
     "backToMenu": "মেনুতে ফিরে যান",
-    "redactPages": "পৃষ্ঠাগুলি সংশোধন করুন",
+    "redactPages": "পৃষ্ঠাগুলি গোপন করুন",
     "playAudio": "অডিও চালান",
     "pauseAudio": "অডিও বিরতি",
     "selectAll": "সব নির্বাচন করুন",
@@ -134,9 +134,9 @@
     "startComparison": "তুলনা শুরু করুন",
     "showComparison": "তুলনা দেখান",
     "highlightChanges": "হাইলাইট পরিবর্তন",
-    "back": "পেছনে",
-    "clearSignature": "সাফ স্বাক্ষর",
-    "clearInitial": "পরিষ্কার প্রাথমিক",
+    "back": "ফিরে যান",
+    "clearSignature": "স্বাক্ষর মুছে ফেলুন",
+    "clearInitial": "আদ্যক্ষর পরিষ্কার করুন",
     "readOnlySignature": "শুধুমাত্র পঠনযোগ্য স্বাক্ষর মুছে ফেলা যাবে না",
     "newDocument": "নতুন নথি",
     "sideBySideView": "সাইড বাই সাইড ভিউ",
@@ -156,13 +156,13 @@
     "bringForward": "সামনে নিয়ে আসুন"
   },
   "annotation": {
-    "areaMeasurement": "এলাকা",
-    "arc": "অর্ক",
+    "areaMeasurement": "ক্ষেত্রফল",
+    "arc": "চাপ",
     "arcMeasurement": "চাপ পরিমাপ",
     "arrow": "তীর",
     "callout": "কলআউট",
-    "crop": "ক্রপ পাতা",
-    "caret": "অভাব",
+    "crop": "পৃষ্ঠা ক্রপ করুন",
+    "caret": "ক্যারেট",
     "dateFreeText": "ক্যালেন্ডার",
     "formFillCheckmark": "টিক",
     "formFillCross": "ক্রস",
@@ -173,31 +173,31 @@
     "ellipse": "উপবৃত্ত",
     "eraser": "ইরেজার",
     "fileattachment": "নথি সংযুক্তি",
-    "freehand": "ফ্রি হ্যান্ড",
+    "freehand": "হাতে আঁকা",
     "freeHandHighlight": "ফ্রি হ্যান্ড হাইলাইট",
-    "freetext": "বিনামূল্যে টেক্সট",
-    "markInsertText": "টেক্সট ঢোকান",
+    "freetext": "মুক্ত লেখা",
+    "markInsertText": "টেক্সট যোগ করুন",
     "markReplaceText": "পাঠ্য প্রতিস্থাপন করুন",
-    "highlight": "লক্ষণীয় করা",
+    "highlight": "হাইলাইট করুন",
     "image": "ছবি",
-    "line": "লাইন",
+    "line": "রেখা",
     "perimeterMeasurement": "পরিধি",
     "polygon": "বহুভুজ",
     "polygonCloud": "মেঘ",
     "polyline": "পলিলাইন",
     "rectangle": "আয়তক্ষেত্র",
-    "redact": "সংশোধিত",
+    "redact": "গোপন করা",
     "formFillDot": "ডট",
     "signature": "স্বাক্ষর",
     "snipping": "স্নিপিং টুল",
     "squiggly": "স্কুইগ্লি",
-    "stamp": "ছাপ",
-    "stickyNote": "বিঃদ্রঃ",
+    "stamp": "সিলমোহর",
+    "stickyNote": "নোট",
     "strikeout": "স্ট্রাইকআউট",
-    "underline": "আন্ডারলাইন করুন",
+    "underline": "আন্ডারলাইন",
     "custom": "কাস্টম",
     "rubberStamp": "রাবার স্ট্যাম্প",
-    "note": "বিঃদ্রঃ",
+    "note": "নোট",
     "textField": "টেক্সট ক্ষেত্রের",
     "signatureFormField": "স্বাক্ষর ক্ষেত্র",
     "datePickerFormField": "তারিখ বাছাই ক্ষেত্র",
@@ -210,7 +210,7 @@
     "sound": "শব্দ",
     "changeView": "পরিবর্তন দেখুন",
     "newImage": "নতুন ছবি",
-    "defaultCustomStampTitle": "কাস্টম স্ট্যাম্প"
+    "defaultCustomStampTitle": "কাস্টম সিলমোহর"
   },
   "rubberStamp": {
     "Approved": "অনুমোদিত",
@@ -230,10 +230,10 @@
     "PreliminaryResults": "প্রাথমিক ফলাফল",
     "Sold": "বিক্রি হয়েছে",
     "TopSecret": "গোপনতম",
-    "Void": "অকার্যকর",
+    "Void": "বাতিল",
     "SHSignHere": "এখানে স্বাক্ষর কর",
     "SHWitness": "সাক্ষী",
-    "SHInitialHere": "এখানে স্বাক্ষর করুন",
+    "SHInitialHere": "এখানে প্রথম অক্ষর",
     "SHAccepted": "গৃহীত",
     "SBRejected": "প্রত্যাখ্যাত"
   },
@@ -248,31 +248,31 @@
     "indexPanel": "সূচক প্যানেল",
     "outlinePanel": "রূপরেখা",
     "outlinesPanel": "রূপরেখা",
-    "newOutlineTitle": "নতুন আউটলাইন শিরোনাম",
+    "newOutlineTitle": "নতুন রূপরেখার শিরোনাম",
     "outlineTitle": "রূপরেখা শিরোনাম",
     "destination": "গন্তব্য",
     "bookmarkPanel": "বুকমার্ক",
     "bookmarksPanel": "বুকমার্ক",
     "bookmarkTitle": "বুকমার্ক শিরোনাম",
-    "bookmarkPage": "পাতা",
+    "bookmarkPage": "পৃষ্ঠা",
     "signaturePanel": "স্বাক্ষর",
-    "layersPanel": "স্তর",
-    "thumbnailsPanel": "থাম্বনেল",
+    "layersPanel": "লেয়ার",
+    "thumbnailsPanel": "থাম্বনেইল",
     "toolsButton": "টুলস",
-    "redaction": "লেখা",
-    "viewControls": "কন্ট্রোল দেখুন",
+    "redaction": "গোপন করা",
+    "viewControls": "ভিউ কন্ট্রোল",
     "pageControls": "পৃষ্ঠা নিয়ন্ত্রণ",
     "calibration": "ক্রমাঙ্কন",
     "zoomOverlay": "জুম ওভারলে",
-    "textPopup": "পাঠ্য পপআপ",
-    "addStampButton": "স্ট্যাম্প যোগ করুন",
-    "filter": "ছাঁকনি",
+    "textPopup": "টেক্সট পপআপ",
+    "addStampButton": "সিলমোহর যোগ করুন",
+    "filter": "ফিল্টার",
     "multiSelectButton": "মাল্টি সিলেক্ট",
     "pageReplaceModalTitle": "পৃষ্ঠা প্রতিস্থাপন করুন",
     "files": "নথি পত্র",
     "file": "ফাইল",
     "editText": "লেখা সম্পাদনা",
-    "redactionPanel": "রিডাকশন প্যানেল",
+    "redactionPanel": "গোপন করার প্যানেল",
     "tabLabel": "ট্যাব",
     "noteGroupSection": {
       "open": "সমস্ত টীকা দেখুন",
@@ -337,7 +337,7 @@
     "enterReplacementText": "আপনি যে পাঠ্যটি প্রতিস্থাপন করতে চান তা লিখুন",
     "sort": "সাজান",
     "sortBy": "সাজান",
-    "emptyCustomStampInput": "স্ট্যাম্প টেক্সট খালি হতে পারে না",
+    "emptyCustomStampInput": "সিলমোহরের টেক্সট খালি হতে পারে না",
     "unpostedComment": "পোস্ট না করা মন্তব্য",
     "saved": "সংরক্ষিত",
     "lockedLayer": "স্তর লক করা আছে",
@@ -352,11 +352,11 @@
     "selectFile": "ফাইল নির্বাচন",
     "selectPageToReplace": "নথিতে যে পৃষ্ঠাগুলি আপনি প্রতিস্থাপন করতে চান তা নির্বাচন করুন৷",
     "embeddedFiles": "এমবেডেড ফাইল",
-    "pageNum": "পাতা",
+    "pageNum": "পৃষ্ঠা",
     "viewBookmark": "পৃষ্ঠায় বুকমার্ক দেখুন",
     "error": "ত্রুটি",
-    "errorPageNumberPart1": "অবৈধ পৃষ্ঠা নম্বর।",
-    "errorPageNumberPart2": "সীমা হল",
+    "errorPageNumberPart1": "অবৈধ পৃষ্ঠা নম্বর। ",
+    "errorPageNumberPart2": "সীমা হল ",
     "errorBlankPageNumber": "একটি পৃষ্ঠা নম্বর উল্লেখ করুন",
     "errorLoadingDocument": "এই নথিটি পড়তে একটি সমস্যা হয়েছে এবং কিছু পৃষ্ঠাগুলি প্রদর্শিত নাও হতে পারে৷ এটি নির্দেশ করে যে নথিটি নষ্ট হতে পারে। মোট পৃষ্ঠা সংখ্যা হল {{totalPageCount}} এবং প্রদর্শিত পৃষ্ঠাগুলির সংখ্যা হল {{displayedPageCount}}৷",
     "noRevisions": "এই নথির কোন সংশোধন নেই.",
@@ -370,7 +370,7 @@
       "componentType": {
         "component": "উপাদান",
         "panel": "প্যানেল",
-        "modal": "মূলধন",
+        "modal": "মোডাল",
         "flyout": "ফ্লাইআউট",
         "dropdown": "ড্রপডাউন",
         "popup": "পপআপ"
@@ -383,25 +383,25 @@
     "resizeNamedPanelValue": "{{panelName}} প্যানেল, {{width}} পিক্সেল",
     "resizePanelValue": "{{width}} পিক্সেল",
     "type": {
-      "caret": "অভাব",
+      "caret": "ক্যারেট",
       "custom": "কাস্টম",
       "ellipse": "উপবৃত্ত",
       "fileattachment": "নথি সংযুক্তি",
-      "freehand": "ফ্রি হ্যান্ড",
+      "freehand": "হাতে আঁকা",
       "callout": "কলআউট",
-      "freetext": "বিনামূল্যে টেক্সট",
-      "line": "লাইন",
+      "freetext": "মুক্ত লেখা",
+      "line": "রেখা",
       "polygon": "বহুভুজ",
       "polyline": "পলিলাইন",
       "rectangle": "আয়তক্ষেত্র",
-      "redact": "সংশোধিত",
+      "redact": "গোপন করা",
       "signature": "স্বাক্ষর",
-      "stamp": "ছাপ",
+      "stamp": "সিলমোহর",
       "stickyNote": "স্টিকি নোট",
-      "highlight": "লক্ষণীয় করা",
+      "highlight": "হাইলাইট",
       "strikeout": "স্ট্রাইকআউট",
-      "underline": "আন্ডারলাইন করুন",
-      "squiggly": "স্কুইগ্লি",
+      "underline": "আন্ডারলাইন",
+      "squiggly": "আঁকাবাঁকা",
       "other": "অন্যান্য",
       "initials": "আদ্যক্ষর",
       "saved": "সংরক্ষিত"
@@ -412,27 +412,27 @@
       "linePosition": "অবস্থান",
       "spreadsheetPosition": "অবস্থান",
       "time": "সময়",
-      "status": "স্ট্যাটাস",
+      "status": "অবস্থা",
       "author": "লেখক",
-      "type": "টাইপ",
+      "type": "প্রকার",
       "color": "রঙ",
-      "number": "সংখ্যা",
+      "number": "নম্বর",
       "createdDate": "তৈরীর তারিখ",
       "modifiedDate": "পরিবর্তিত তারিখ"
     },
     "toolbarGroup": {
       "dropdownLabel": "টুলবার গ্রুপ",
-      "flyoutLabel": "ফিতা",
+      "flyoutLabel": "রিবন",
       "toolbarGroup-View": "দেখুন",
-      "toolbarGroup-Annotate": "টীকা",
+      "toolbarGroup-Annotate": "টীকা লিখুন",
       "toolbarGroup-Shapes": "আকার",
-      "toolbarGroup-Insert": "ঢোকান",
-      "toolbarGroup-Measure": "পরিমাপ করা",
+      "toolbarGroup-Insert": "সন্নিবেশ করুন",
+      "toolbarGroup-Measure": "পরিমাপ করুন",
       "toolbarGroup-Edit": "সম্পাদনা করুন",
       "toolbarGroup-EditText": "লেখা সম্পাদনা",
       "toolbarGroup-FillAndSign": "পূরণ করুন এবং স্বাক্ষর করুন",
       "toolbarGroup-Forms": "ফর্ম",
-      "toolbarGroup-Redact": "সংশোধিত",
+      "toolbarGroup-Redact": "গোপন করুন",
       "toolbarGroup-oe-Home": "বাড়ি",
       "toolbarGroup-oe-Insert": "ঢোকান",
       "toolbarGroup-oe-Layout": "লেআউট",
@@ -464,7 +464,7 @@
       "reorder": "পুনরায় সাজান"
     },
     "layout": {
-      "cover": "কভার ফেসিং পেজ",
+      "cover": "প্রচ্ছদের মুখোমুখি পৃষ্ঠা",
       "double": "ডাবল পেজ",
       "single": "এক পাতা"
     },
@@ -482,9 +482,9 @@
       "toggleMultiSelect": "টগল টগল মাল্টি নির্বাচন টীকা জন্য"
     },
     "pageTransition": {
-      "continuous": "ক্রমাগত পৃষ্ঠা",
-      "default": "পৃষ্ঠায় পৃষ্ঠা",
-      "reader": "পাঠক"
+      "continuous": "অবিচ্ছিন্ন পৃষ্ঠা",
+      "default": "পৃষ্ঠা অনুসারে",
+      "reader": "পঠন মোড"
     },
     "print": {
       "all": "সব",
@@ -507,12 +507,12 @@
       "date": "তারিখ"
     },
     "redaction": {
-      "markForRedaction": "সংশোধনের জন্য চিহ্নিত করুন"
+      "markForRedaction": "গোপন করার জন্য চিহ্নিত করুন"
     },
     "searchPanel": {
       "searchResults": "অনুসন্ধান ফলাফল",
       "caseSensitive": "কেস সংবেদনশীল",
-      "wholeWordOnly": "সমগ্র শব্দ",
+      "wholeWordOnly": "সম্পূর্ণ শব্দ",
       "wildcard": "ওয়াইল্ডকার্ড",
       "replace": "প্রতিস্থাপন করুন",
       "replaceAll": "সমস্ত প্রতিস্থাপন",
@@ -559,8 +559,8 @@
     "pageReplacementModal": {
       "yourFiles": "আপনার ফাইল",
       "chooseFile": "একটি ফাইল নির্বাচন করুন",
-      "localFile": "স্থানীয় ফাইল",
-      "pageReplaceInputLabel": "পৃষ্ঠা(গুলি) প্রতিস্থাপন করুন",
+      "localFile": "আপলোড করুন",
+      "pageReplaceInputLabel": "পৃষ্ঠা প্রতিস্থাপন করুন",
       "pageReplaceInputFromSource": "পৃষ্ঠা(গুলি) সহ",
       "warning": {
         "title": "প্রতিস্থাপন পৃষ্ঠা থেকে প্রস্থান করবেন?",
@@ -583,19 +583,19 @@
       "accepted": "গৃহীত",
       "rejected": "প্রত্যাখ্যাত",
       "completed": "সম্পন্ন",
-      "cancelled": "বাতিল",
+      "cancelled": "বাতিল করা হয়েছে",
       "set": "স্থিতি সেট করুন:",
       "setBy": "দ্বারা সেট",
-      "none": "কোনোটিই নয়",
+      "none": "নেই",
       "marked": "চিহ্নিত",
-      "unmarked": "অচিহ্নিত"
+      "unmarked": "চিহ্নিত নয়"
     },
     "measurementOverlay": {
       "scale": "স্কেল অনুপাত",
       "angle": "কোণ",
       "distance": "দূরত্ব",
       "perimeter": "পরিধি",
-      "area": "এলাকা",
+      "area": "ক্ষেত্রফল",
       "distanceMeasurement": "দূরত্ব পরিমাপ",
       "perimeterMeasurement": "পরিধি পরিমাপ",
       "arcMeasurement": "চাপ পরিমাপ",
@@ -617,16 +617,16 @@
     },
     "measurement": {
       "scaleModal": {
-        "calibrate": "ক্যালিব্রেট করুন",
+        "calibrate": "ক্রমাঙ্কন করুন",
         "custom": "কাস্টম",
-        "fractionalUnits": "ভগ্নাংশ ইউনিট",
+        "fractionalUnits": "ভগ্নাংশ একক",
         "precision": "যথার্থতা",
         "preset": "প্রিসেট",
-        "paperUnits": "কাগজের ইউনিট",
-        "displayUnits": "ডিসপ্লে ইউনিট",
+        "paperUnits": "কাগজের একক",
+        "displayUnits": "প্রদর্শন একক",
         "fractionUnitsTooltip": "ভগ্নাংশ ইউনিট শুধুমাত্র in এবং ft-in-এ প্রযোজ্য",
         "incorrectSyntax": "ভুল সিনট্যাক্স",
-        "units": "ইউনিট"
+        "units": "একক"
       },
       "scaleOverlay": {
         "addNewScale": "নতুন স্কেল যোগ করুন",
@@ -638,11 +638,11 @@
         "deleteScale": "স্কেল মুছুন",
         "scaleIsOn-delete-info": "এই স্কেল বর্তমানে ব্যবহার করা হয়",
         "page-delete-info": "পৃষ্ঠা",
-        "appliedTo-delete-info": "এবং আবেদন",
+        "appliedTo-delete-info": "এবং প্রয়োগ করা হয়েছে",
         "measurement": "মাপা",
         "measurements": "পরিমাপ",
-        "deletionIs": "মুছে ফেলা হয়",
-        "irreversible": "অপরিবর্তনীয়",
+        "deletionIs": "মুছে ফেলা",
+        "irreversible": "অপরিবর্তনীয়।",
         "willDeleteMeasurement": "এবং সংশ্লিষ্ট পরিমাপ মুছে ফেলবে।",
         "confirmDelete": "আপনি কি এই স্কেল মুছে ফেলার বিষয়ে নিশ্চিত?",
         "thisCantBeUndone": " এটি পূর্বাবস্থায় ফেরানো যাবে না।"
@@ -654,7 +654,7 @@
         "message": "আপনি কি নির্বাচিত বিষয়বস্তু মুছতে চান? এটি পূর্বাবস্থায় ফেরানো যাবে না।"
       },
       "digitalSign": {
-        "title": "সতর্কতা সিল করা নথি",
+        "title": "সতর্কীকরণ সিলমোহরযুক্ত নথি",
         "message": "এই নথিতে স্বাক্ষর করা হয়েছে এবং পরিবর্তন বা পরিবর্তন করা যাবে না।"
       }
     },
@@ -666,7 +666,7 @@
       "labelTextPlaceholder": "লেবেল পাঠ্য যোগ করুন"
     },
     "styleOption": {
-      "style": "শৈলী",
+      "style": "স্টাইল",
       "solid": "কঠিন",
       "cloudy": "মেঘলা"
     },
@@ -676,24 +676,24 @@
       "text": "অক্ষরের আকার"
     },
     "shared": {
-      "sheetIndex": "পত্রক",
-      "page": "পাতা",
-      "precision": "যথার্থতা",
+      "sheetIndex": "শীট",
+      "page": "পৃষ্ঠা",
+      "precision": "নির্ভুলতা",
       "enableSnapping": "পরিমাপের সরঞ্জামগুলির জন্য স্ন্যাপিং সক্ষম করুন৷"
     },
     "watermark": {
       "title": "জলছাপ",
       "addWatermark": "জলছাপ যোগ করুন",
-      "size": "আকার",
+      "size": "সাইজ",
       "location": "ওয়াটারমার্ক সম্পাদনা করতে একটি অবস্থান চয়ন করুন",
       "text": "পাঠ্য",
       "style": "শৈলী",
       "resetAllSettings": "সমস্ত সেটিংস রিসেট করুন",
-      "font": "তৈরি করুন",
+      "font": "ফন্ট",
       "addNew": "নতুন যোগ করুন",
       "locations": {
         "center": "কেন্দ্র",
-        "topLeft": "উপরে বাঁদিকে",
+        "topLeft": "উপরের বাম",
         "topRight": "উপরের ডানে",
         "topCenter": "শীর্ষ কেন্দ্র",
         "bottomLeft": "নিচে বামে",
@@ -717,22 +717,22 @@
       "move": "পৃষ্ঠাগুলি সরান"
     },
     "richText": {
-      "bold": "সাহসী",
-      "italic": "তির্যক",
-      "underline": "আন্ডারলাইন করুন",
+      "bold": "বোল্ড",
+      "italic": "ইটালিক",
+      "underline": "আন্ডারলাইন",
       "strikeout": "স্ট্রাইকআউট",
       "alignLeft": "টেক্সট বাম সারিবদ্ধ",
       "alignRight": "টেক্সট ডানদিকে সারিবদ্ধ করুন",
       "alignCenter": "টেক্সট সারিবদ্ধ কেন্দ্র",
       "justifyCenter": "টেক্সট ন্যায্যতা কেন্দ্র",
-      "alignTop": "শীর্ষ সারিবদ্ধ",
+      "alignTop": "উপরে সারিবদ্ধ করুন",
       "alignMiddle": "মাঝখানে সারিবদ্ধ করুন",
       "alignBottom": "নীচে সারিবদ্ধ করুন"
     },
     "customStampModal": {
-      "modalName": "নতুন স্ট্যাম্প তৈরি করুন",
-      "stampText": "স্ট্যাম্প পাঠ্য",
-      "timestampText": "টাইমস্ট্যাম্প পাঠ্য",
+      "modalName": "নতুন সিলমোহর তৈরি করুন",
+      "stampText": "সিলমোহরের পাঠ্য",
+      "timestampText": "টাইমস্ট্যাম্প টেক্সট",
       "Username": "ব্যবহারকারীর নাম",
       "Date": "তারিখ",
       "Time": "সময়",
@@ -743,25 +743,25 @@
       "year": "বছর",
       "hour": "ঘন্টা",
       "minute": "মিনিট",
-      "second": "দ্বিতীয়",
+      "second": "সেকেন্ড",
       "textColor": "লেখার রঙ",
       "backgroundColor": "পেছনের রং",
       "dateToolTipLabel": "তারিখ বিন্যাস সম্পর্কে আরো তথ্য",
-      "previewCustomStamp": "এর পূর্বরূপ",
+      "previewCustomStamp": "প্রিভিউ",
       "category": "বিভাগ",
       "categoryInstructions": "নতুন বিভাগের নাম দিতে টাইপ করুন",
-      "customStamp": "কাস্টম স্ট্যাম্প"
+      "customStamp": "কাস্টম সিলমোহর"
     },
     "pageRedactModal": {
-      "addMark": "মার্ক যোগ করুন",
+      "addMark": "চিহ্ন যোগ করুন",
       "pageSelection": "পৃষ্ঠা নির্বাচন",
-      "current": "এই পৃষ্ঠা",
-      "specify": "পৃষ্ঠাগুলি নির্দিষ্ট করুন",
+      "current": "বর্তমান পৃষ্ঠা",
+      "specify": "পৃষ্ঠা নির্দিষ্ট করুন",
       "odd": "শুধুমাত্র বিজোড় পৃষ্ঠা",
-      "even": "এমনকি পেজ শুধুমাত্র"
+      "even": "শুধুমাত্র জোড় পৃষ্ঠা"
     },
     "lineStyleOptions": {
-      "title": "শৈলী"
+      "title": "স্টাইল"
     },
     "settings": {
       "settings": "সেটিংস",
@@ -770,9 +770,9 @@
       "language": "ভাষা",
       "theme": "থিম",
       "darkMode": "ডার্ক মোড",
-      "lightMode": "হালকা মোড",
+      "lightMode": "লাইট মোড",
       "advancedSetting": "অগ্রগামী ব্যবস্থা",
-      "viewing": "দেখা হচ্ছে",
+      "viewing": "দেখা",
       "disableFadePageNavigationComponent": "ফেইড পেজ নেভিগেশন কম্পোনেন্ট অক্ষম করুন",
       "disableFadePageNavigationComponentDesc": "পৃষ্ঠা নেভিগেশন কম্পোনেন্ট সবসময় স্ক্রিনে রাখুন। ডিফল্ট আচরণ হল নির্দিষ্ট সময়ের নিষ্ক্রিয়তার পরে এটিকে বিবর্ণ করা।",
       "enabledFormFieldHighlighting": "ফর্ম ফিল্ড হাইলাইটগুলি সক্ষম করুন",
@@ -793,19 +793,19 @@
       "disableReplyCollapseDesc": "নোট প্যানেলে উত্তরগুলি ভেঙে পড়া অক্ষম করে৷",
       "disableTextCollapse": "পাঠ্য সংকোচন অক্ষম করুন",
       "disableTextCollapseDesc": "নোট প্যানেলে টীকাটির পাঠ্যের ধ্বস নিষ্ক্রিয় করে৷",
-      "search": "অনুসন্ধান করুন",
+      "search": "অনুসন্ধান",
       "disableClearSearchOnPanelClose": "প্যানেল বন্ধে সাফ অনুসন্ধান অক্ষম করুন",
       "disableClearSearchOnPanelCloseDesc": "ব্যবহারকারী সার্চ প্যানেল বন্ধ করলে সার্চ ফলাফল সাফ করা অক্ষম করুন। অক্ষম করা হলে, ব্যবহারকারী সার্চ প্যানেল বন্ধ করে আবার খুললেও সার্চের ফলাফল রাখা হয়। দ্রষ্টব্য, এই সেটিং সক্ষম করা থাকলেও মোবাইল ডিভাইস কখনই সার্চের ফলাফল সাফ করে না। কারণ ডকুমেন্টে অনুসন্ধানের ফলাফল দেখতে প্যানেলটি বন্ধ করতে হবে।",
-      "pageManipulation": "পৃষ্ঠা ম্যানিপুলেশন",
+      "pageManipulation": "পৃষ্ঠা পরিবর্তন",
       "disablePageDeletionConfirmationModal": "পৃষ্ঠা মুছে ফেলা নিশ্চিতকরণ মডেল অক্ষম করুন",
       "disablePageDeletionConfirmationModalDesc": "থাম্বনেইল ভিউ থেকে একটি পৃষ্ঠা মুছে ফেলার সময় নিশ্চিতকরণ মডেল অক্ষম করুন",
       "disableMultiselect": "মাল্টিসিলেক্ট অক্ষম করুন",
       "disableMultiselectDesc": "বাম থাম্বনেল প্যানেলে একাধিক নির্বাচন অক্ষম করুন",
       "miscellaneous": "বিবিধ",
       "keyboardShortcut": "কীবোর্ড শর্টকাট",
-      "command": "আদেশ",
+      "command": "কমান্ড",
       "description": "বর্ণনা",
-      "action": "কর্ম",
+      "action": "অ্যাকশন",
       "rotateDocumentClockwise": "নথিটি ঘড়ির কাঁটার দিকে ঘোরান",
       "rotateDocumentCounterclockwise": "নথিটিকে ঘড়ির কাঁটার বিপরীত দিকে ঘোরান",
       "copyText": "নির্বাচিত পাঠ্য বা টীকা কপি করুন",
@@ -819,7 +819,7 @@
       "zoomOut": "ছোট করা",
       "setHeaderFocus": "হেডারে ফোকাস সেট করে",
       "fitScreenWidth": "একটি ছোট স্ক্রিনে (< 640px) পর্দার প্রস্থে ডকুমেন্টটি ফিট করুন, অন্যথায় এটি তার আসল আকারে ফিট করুন",
-      "print": "ছাপা",
+      "print": "প্রিন্ট করুন",
       "bookmarkOpenPanel": "দ্রুত একটি পৃষ্ঠা বুকমার্ক করুন এবং বুকমার্ক প্যানেল খুলুন",
       "goToPreviousPage": "আগের পৃষ্ঠায় যান",
       "goToNextPage": "পরবর্তী পৃষ্ঠায় যান",
@@ -855,8 +855,8 @@
         "undoChange": "একটি টীকা পরিবর্তন পূর্বাবস্থায় ফেরান৷",
         "redoChange": "একটি টীকা পরিবর্তন পুনরায় করুন",
         "bold": "বোল্ড",
-        "italic": "তির্যক",
-        "underline": "আন্ডারলাইন করুন",
+        "italic": "ইটালিক",
+        "underline": "আন্ডারলাইন",
         "strikeout": "স্ট্রাইকআউট"
       },
       "close": "টুলটিপ বন্ধ করুন",
@@ -881,14 +881,14 @@
         "right": "ঘর নির্বাচন বাক্সটি ডানদিকে সরান",
         "enter": "নির্বাচিত ঘর সম্পাদনা করুন",
         "tab": "ঘর নির্বাচন বাক্সটি ডানদিকে সরান",
-        "delete": "সেল ডেটা সাফ করুন"
+        "delete": "সেলের ডেটা মুছে ফেলুন"
       }
     },
     "cellBorderStyle": {
       "none": "কোনটিই নয়",
-      "thin": "কঠিন",
-      "dashed": "ড্যাশড",
-      "dotted": "বিন্দুযুক্ত"
+      "thin": "সলিড",
+      "dashed": "ড্যাশযুক্ত",
+      "dotted": "ডটেড"
     }
   },
   "warning": {
@@ -900,11 +900,11 @@
     "extractPage": {
       "title": "পৃষ্ঠা নিষ্কাশন করুন",
       "message": "আপনি কি নির্বাচিত পৃষ্ঠা(গুলি) বের করার বিষয়ে নিশ্চিত?",
-      "confirmBtn": "নির্যাস",
-      "secondaryBtn": "এক্সট্রাক্ট এবং ডিলিট করুন"
+      "confirmBtn": "নিষ্কাশন",
+      "secondaryBtn": "নিষ্কাশন এবং মুছে ফেলুন"
     },
     "redaction": {
-      "applyTile": "রিডাকশন প্রয়োগ করুন",
+      "applyTile": "গোপন করা প্রয়োগ করুন",
       "applyMessage": "এই ক্রিয়াটি সংশোধনের জন্য নির্বাচিত সমস্ত আইটেম স্থায়ীভাবে মুছে ফেলবে৷ এটি পূর্বাবস্থায় ফেরানো যাবে না।"
     },
     "deleteBookmark": {
@@ -912,7 +912,7 @@
       "message": "আপনি কি এই বুকমার্কগুলি মুছতে চান? আপনি এই ক্রিয়াটিকে পূর্বাবস্থায় ফেরাতে পারবেন না৷"
     },
     "deleteOutline": {
-      "title": "আউটলাইন মুছবেন?",
+      "title": "রূপরেখা মুছে ফেলবেন?",
       "message": "আপনি কি নিশ্চিত আপনি এই রূপরেখা মুছে দিতে চান?\n\nনেস্টেড আউটলাইন আছে এমন একটি আউটলাইন মুছে ফেলার ফলে পুরো অভ্যন্তরীণ কাঠামো মুছে যাবে এবং প্রয়োজন হলে পুনরায় তৈরি করতে হবে।"
     },
     "selectPage": {
@@ -931,9 +931,9 @@
       "message": "মুছে ফেললে সমস্ত মন্তব্য, উত্তর এবং গ্রুপিং মুছে যাবে এবং পূর্বাবস্থায় ফেরানো যাবে না।\n\n আপনি কি এই টীকাগুলি মুছে ফেলার বিষয়ে নিশ্চিত?"
     },
     "closeFile": {
-      "title": "ডাউনলোড না করেই বন্ধ করবেন?",
+      "title": "ডাউনলোড না করে বন্ধ করবেন?",
       "message": "এই নথিতে কিছু পরিবর্তন করা হয়েছে, আপনি কি আপনার কাজ ডাউনলোড না করেই এটি বন্ধ করতে চান? আপনি এই ক্রিয়াটিকে পূর্বাবস্থায় ফেরাতে পারবেন না৷",
-      "rejectDownloadButton": "ডাউনলোড ছাড়াই বন্ধ করুন"
+      "rejectDownloadButton": "ডাউনলোড না করে বন্ধ করুন"
     },
     "connectToURL": {
       "title": "নিরাপত্তা সতর্কতা",
@@ -944,15 +944,15 @@
       "message": "এই নথিটি একটি ফর্ম পাঠানোর চেষ্টা করছে: \n\n{{- uri}}\n\n আপনি যদি এই নথিটিকে বিশ্বাস করেন, ফর্ম জমা দিতে নিশ্চিত করুন-এ ক্লিক করুন।"
     },
     "sheetTabRenameIssueOne": {
-      "title": "পত্রকের নাম সম্পাদনা করুন",
+      "title": "শীটের নাম সম্পাদনা করুন",
       "message": "এই নামটি ইতিমধ্যেই বিদ্যমান। অনুগ্রহ করে অন্য একটি নাম লিখুন।"
     },
     "sheetTabRenameIssueTwo": {
-      "title": "পত্রকের নাম সম্পাদনা করুন",
+      "title": "শীটের নাম সম্পাদনা করুন",
       "message": "শীটের নাম খালি রাখা যাবে না। অনুগ্রহ করে একটি নাম লিখুন।"
     },
     "sheetTabDeleteMessage": {
-      "title": "পত্রক মুছুন",
+      "title": "শীট মুছুন",
       "message": "আপনি কি এই পত্রকটি মুছতে চান?"
     },
     "officeEditorPageLayout": {
@@ -1006,10 +1006,10 @@
   },
   "link": {
     "url": "URL",
-    "page": "পাতা",
+    "page": "পৃষ্ঠা",
     "enterurl": "আপনি লিঙ্ক করতে চান URL লিখুন",
-    "enterUrlAlt": "ইউআরএল দিন",
-    "insertLink": "লিঙ্ক ঢোকান",
+    "enterUrlAlt": "URL লিখুন",
+    "insertLink": "লিঙ্ক যোগ করুন",
     "insertLinkOrPage": "লিঙ্ক বা পৃষ্ঠা ঢোকান",
     "enterpage": "আপনি লিঙ্ক করতে চান পৃষ্ঠা নম্বর লিখুন",
     "urlLink": "URL লিঙ্ক"
@@ -1082,31 +1082,31 @@
     "formFieldPopup": {
       "fieldName": "ক্ষেত্র নাম",
       "fieldValue": "ডিফল্ট মান",
-      "readOnly": "শুধুমাত্র পাঠযোগ্য",
-      "multiSelect": "মাল্টি সিলেক্ট",
-      "required": "প্রয়োজন",
+      "readOnly": "শুধুমাত্র পঠনযোগ্য",
+      "multiSelect": "বহু নির্বাচন",
+      "required": "আবশ্যক",
       "multiLine": "মাল্টিলাইন",
       "apply": "আবেদন করুন",
       "cancel": "বাতিল করুন",
       "flags": "মাঠের পতাকা",
-      "fieldSize": "মাঠ আকৃতি",
+      "fieldSize": "ফিল্ডের আকার",
       "options": "অপশন",
       "properties": "বৈশিষ্ট্য",
       "radioGroups": "একই ক্ষেত্র নামের রেডিও বোতাম একই গোষ্ঠীভুক্ত হবে।",
       "nameRequired": "ক্ষেত্রের নাম প্রয়োজন",
-      "fieldIndicator": "ক্ষেত্র নির্দেশক",
+      "fieldIndicator": "ফিল্ড ইন্ডিকেটর",
       "documentFieldIndicator": "ডকুমেন্ট ফিল্ড ইন্ডিকেটর",
-      "includeFieldIndicator": "ক্ষেত্র নির্দেশক অন্তর্ভুক্ত করুন",
+      "includeFieldIndicator": "ফিল্ড নির্দেশক অন্তর্ভুক্ত করুন",
       "indicatorPlaceHolders": {
-        "TextFormField": "এখানে পাঠ্য সন্নিবেশ করুন",
+        "TextFormField": "এখানে টেক্সট প্রবেশ করান",
         "DatePickerFormField": "তারিখ নির্বাচন করুন",
         "CheckBoxFormField": "চেক করুন",
-        "RadioButtonFormField": "ভরাট",
+        "RadioButtonFormField": "পূরণ করুন",
         "ListBoxFormField": "নির্বাচন করুন",
         "ComboBoxFormField": "নির্বাচন করুন",
         "SignatureFormField": {
           "fullSignature": "এখানে স্বাক্ষর কর",
-          "initialsSignature": "এখানে স্বাক্ষর করুন"
+          "initialsSignature": "এখানে আদ্যক্ষর"
         }
       },
       "size": "আকার",
@@ -1129,13 +1129,13 @@
     "apply": "ক্ষেত্র প্রয়োগ করুন",
     "type": "ক্ষেত্র প্রকার",
     "types": {
-      "text": "পাঠ্য",
+      "text": "টেক্সট",
       "signature": "স্বাক্ষর",
       "checkbox": "চেক বক্স",
-      "radio": "রেডিও বোতাম",
+      "radio": "রেডিও বাটন",
       "listbox": "তালিকা বাক্স",
-      "combobox": "কম্বো বাক্স",
-      "button": "বোতাম"
+      "combobox": "কম্বো বক্স",
+      "button": "বাটন"
     }
   },
   "alignmentPopup": {
@@ -1158,10 +1158,10 @@
     "valid": "বৈধ",
     "invalid": "অবৈধ",
     "unknown": "অজানা",
-    "title": "{{type}} বৈশিষ্ট্য",
+    "title": "{{type}} বৈশিষ্ট্যসমূহ",
     "header": {
       "documentIntegrity": "নথির অখণ্ডতা",
-      "identitiesTrust": "পরিচয় এবং বিশ্বাস",
+      "identitiesTrust": "পরিচয় ও ট্রাস্ট",
       "generalErrors": "সাধারণ ত্রুটি",
       "digestStatus": "ডাইজেস্ট স্ট্যাটাস"
     },
@@ -1183,8 +1183,8 @@
     },
     "signerIdentity": {
       "preamble": "স্বাক্ষরকারীর পরিচয় হল",
-      "valid": "বৈধ",
-      "unknown": "অজানা"
+      "valid": "বৈধ।",
+      "unknown": "অজানা।"
     },
     "summaryBox": {
       "summary": "ডিজিটাল {{type}} হল {{status}}",
@@ -1192,12 +1192,12 @@
     }
   },
   "digitalSignatureVerification": {
-    "certifier": "প্রত্যয়িত",
-    "certified": "প্রত্যয়িত",
+    "certifier": "প্রত্যয়নকারী",
+    "certified": "প্রত্যয়নের পর থেকে পরিবর্তিত হয়নি।",
     "Certified": "প্রত্যয়িত",
-    "Certification": "সার্টিফিকেশন",
-    "signer": "চিহ্ন",
-    "signed": "স্বাক্ষরিত",
+    "Certification": "প্রত্যয়ন",
+    "signer": "স্বাক্ষরকারী",
+    "signed": "স্বাক্ষরের পর থেকে পরিবর্তিত হয়নি।",
     "Signed": "স্বাক্ষরিত",
     "Signature": "স্বাক্ষর",
     "by": "দ্বারা",
@@ -1217,7 +1217,7 @@
       "permissionsVerificationDisabled": "অনুমতি যাচাই নিষ্ক্রিয় করা হয়েছে.",
       "hasAllowedChanges": "নথিতে পরিবর্তন রয়েছে যা স্বাক্ষর অনুমতি সেটিংস দ্বারা অনুমোদিত৷",
       "invalidatedByDisallowedChanges": "নথিতে এমন পরিবর্তন রয়েছে যা স্বাক্ষর অনুমতি সেটিংস দ্বারা অনুমোদিত নয়৷",
-      "unmodified": "ডকুমেন্টটি এর পর থেকে পরিবর্তন করা হয়নি",
+      "unmodified": "ডকুমেন্টটি",
       "unsupportedPermissionsFeatures": "অসমর্থিত অনুমতি বৈশিষ্ট্যগুলির সম্মুখীন হয়েছে।"
     },
     "trustStatus": {
@@ -1260,7 +1260,7 @@
     },
     "verificationStatus": {
       "valid": "{{verificationType}} বৈধ৷",
-      "failed": "{{verificationType}} ব্যর্থ হয়েছে৷"
+      "failed": "{{verificationType}} ব্যর্থ হয়েছে।"
     }
   },
   "cropPopUp": {
@@ -1268,10 +1268,10 @@
     "allPages": "সব",
     "singlePage": "এই পৃষ্ঠা",
     "multiPage": "পৃষ্ঠা নির্দিষ্ট করুন",
-    "cropDimensions": "ফসলের মাত্রা",
+    "cropDimensions": "ক্রপের মাত্রা",
     "dimensionInput": {
-      "unitOfMeasurement": "ইউনিট",
-      "autoTrim": "অটো-ট্রিম",
+      "unitOfMeasurement": "একক",
+      "autoTrim": "প্রিসেট",
       "autoTrimCustom": "কাস্টম"
     },
     "cropModal": {
@@ -1284,8 +1284,8 @@
   "snippingPopUp": {
     "title": "স্নিপিং টুল",
     "clipboard": "ক্লিপবোর্ডে কপি করুন",
-    "download": "ডাউনলোড",
-    "cropAndRemove": "ক্রপ এবং সরানো",
+    "download": "ডাউনলোড করুন",
+    "cropAndRemove": "ক্রপ করুন এবং সরান",
     "snippingModal": {
       "applyTitle": "স্নিপিং প্রয়োগ করুন?",
       "applyMessage": "এই ক্রিয়াটি নির্দিষ্ট এলাকাটি চিরকালের জন্য কাটবে এবং অন্যান্য পৃষ্ঠাগুলি সরাবে। এটি ফিরে পাওয়া যাবে না।",
@@ -1300,13 +1300,13 @@
   "redactionPanel": {
     "noMarkedRedactions": "টেক্সট, অঞ্চল, পৃষ্ঠা চিহ্নিত করে বা একটি অনুসন্ধান করে সংশোধন করা শুরু করুন।",
     "redactionSearchPlaceholder": "কীওয়ার্ড বা নিদর্শন দ্বারা সংশোধন করুন",
-    "redactionCounter": "সংস্কারের জন্য চিহ্নিত",
-    "clearMarked": "স্পষ্ট",
-    "redactAllMarked": "সমস্ত সংশোধন করুন",
-    "redactionItems": "রিডাকশন আইটেম",
+    "redactionCounter": "গোপন করার জন্য চিহ্নিত",
+    "clearMarked": "পরিষ্কার করুন",
+    "redactAllMarked": "সব গোপন করুন",
+    "redactionItems": "গোপনীয় আইটেম",
     "redactionItem": {
-      "regionRedaction": "অঞ্চল সংশোধন",
-      "fullPageRedaction": "সম্পূর্ণ পৃষ্ঠা সংশোধন",
+      "regionRedaction": "অঞ্চল গোপনীয়তা",
+      "fullPageRedaction": "সম্পূর্ণ পৃষ্ঠা গোপন করা",
       "fullVideoFrameRedaction": "ভিডিও রিডাকশন",
       "audioRedaction": "অডিও রিডাকশন",
       "fullVideoFrameAndAudioRedaction": "ভিডিও এবং অডিও রিডাকশন",
@@ -1332,7 +1332,7 @@
     "addFile": "নথি যুক্ত করা",
     "addFolder": "ফোল্ডার যোগ করুন",
     "createFolder": "ফোল্ডার তৈরি করুন",
-    "portfolioPanelTitle": "পিডিএফ পোর্টফোলিও",
+    "portfolioPanelTitle": "PDF পোর্টফোলিও",
     "portfolioNewFolder": "নতুন ফোল্ডার",
     "portfolioDocumentTitle": "নথির শিরোনাম",
     "portfolioFolderPlaceholder": "ফোল্ডারের নাম",
@@ -1595,12 +1595,12 @@
   "insertPageModal": {
     "title": "নতুন পৃষ্ঠা ঢোকান",
     "tabs": {
-      "blank": "খালি",
-      "upload": "আপলোড করুন"
+      "blank": "ফাঁকা",
+      "upload": "আপলোড"
     },
     "pagePlacements": {
-      "header": "পৃষ্ঠা বসানো",
-      "above": "উপরের পাতা",
+      "header": "পৃষ্ঠার অবস্থান",
+      "above": "পৃষ্ঠার উপরে",
       "below": "পৃষ্ঠার নীচে"
     },
     "pageLocations": {
@@ -1609,7 +1609,7 @@
       "specifyLocation": "পৃষ্ঠার অবস্থান নির্দিষ্ট করুন",
       "amount": "পৃষ্ঠার পরিমাণ",
       "total": "মোট",
-      "pages": "পাতা"
+      "pages": "পৃষ্ঠা"
     },
     "pageDimensions": {
       "header": "পৃষ্ঠার মাত্রা",
@@ -1620,7 +1620,7 @@
         "juniorLegal": "জুনিয়র আইনী",
         "custom": "কাস্টম"
       },
-      "units": "ইউনিট"
+      "units": "একক"
     },
     "browse": "ফাইল ব্রাউজ",
     "fileSelected": {
@@ -1628,7 +1628,7 @@
     },
     "button": "পৃষ্ঠা(গুলি) যোগ করুন",
     "selectPages": "যোগ করার জন্য পৃষ্ঠা নির্বাচন করুন",
-    "page": "পাতা",
+    "page": "পৃষ্ঠা",
     "warning": {
       "title": "নতুন পৃষ্ঠা সন্নিবেশ থেকে প্রস্থান করবেন?",
       "message": "প্রস্থান করা আপনার এখন পর্যন্ত করা সমস্ত নির্বাচন বাতিল করবে। আপনি কি এখনও প্রস্থান করতে চান?"
@@ -1648,10 +1648,10 @@
       "change": "পরিবর্তন",
       "old": "পুরাতন",
       "new": "নতুন",
-      "page": "পাতা",
+      "page": "পৃষ্ঠা",
       "textContent": "পাঠ্য বিষয়বস্তু",
-      "delete": "মুছে ফেলা",
-      "insert": "সন্নিবেশ",
+      "delete": "মুছে ফেলুন",
+      "insert": "সন্নিবেশ করুন",
       "edit": "সম্পাদনা"
     }
   },
@@ -1663,7 +1663,7 @@
     "fileType": "ফাইলের ধরন",
     "fileLocation": "ফাইলের অবস্থান",
     "browse": "ব্রাউজ করুন",
-    "pageRange": "পৃষ্ঠা ব্যাপ্তি",
+    "pageRange": "পৃষ্ঠার পরিসর",
     "all": "সব",
     "currentView": "বর্তমান দৃশ্য",
     "currentPage": "এই পৃষ্ঠা",
@@ -1686,16 +1686,16 @@
       "styles": "শৈলী",
       "annotation": "টীকা",
       "annotations": "টীকা",
-      "tool": "টুল",
+      "tool": "সরঞ্জাম",
       "textStyles": "পাঠ্য শৈলী",
       "currentColor": "বর্তমান রঙ",
       "customColors": "কাস্টম রং",
-      "redactionTextLabel": "টেক্সট লেবেল",
-      "redactionMarkOutline": "আউটলাইন চিহ্নিত করুন",
-      "redactionFill": "রিডাকশন কালার",
+      "redactionTextLabel": "টেক্সট লেবেল যোগ করুন",
+      "redactionMarkOutline": "চিহ্নের সীমানা",
+      "redactionFill": "গোপনীয়তার রঙ",
       "redactionTextPlaceholder": "টেক্সট লেবেল ঢোকান",
       "contentEdit": "বিষয়বস্তু সম্পাদনা",
-      "zOrder": "অর্ডার"
+      "zOrder": "ক্রম"
     },
     "lineStyles": {
       "startLineStyleLabel": "লাইন স্টাইল শুরু করুন",
@@ -1708,17 +1708,17 @@
     "noSharedToolStyle": "নির্বাচিত টীকাগুলি কোনও স্টাইলিং বৈশিষ্ট্য ভাগ করে না।",
     "lineEnding": {
       "start": {
-        "dropdownLabel": "লাইন স্টার্ট"
+        "dropdownLabel": "লাইন শুরু"
       },
       "end": {
-        "dropdownLabel": "লাইন শেষ"
+        "dropdownLabel": "লাইনের শেষ"
       },
       "middle": {
-        "dropdownLabel": "লাইন মিডল"
+        "dropdownLabel": "লাইনের মাঝখানে"
       }
     },
     "borderStyle": {
-      "dropdownLabel": "বর্ডার"
+      "dropdownLabel": "সীমানা"
     },
     "fillStyle": {
       "dropdownLabel": "ফিল স্টাইল"
@@ -1734,29 +1734,29 @@
     }
   },
   "rubberStampPanel": {
-    "header": "স্ট্যাম্প",
-    "standard": "স্ট্যান্ডার্ড স্ট্যাম্প",
+    "header": "সিলমোহর",
+    "standard": "স্ট্যান্ডার্ড সিলমোহর",
     "preset": "প্রিসেট",
     "custom": "কাস্টম",
-    "categories": "বিভাগগুলি",
+    "categories": "বিভাগ",
     "filter": "ফিল্টার",
-    "searchStamps": "স্ট্যাম্প অনুসন্ধান করুন"
+    "searchStamps": "সিলমোহর অনুসন্ধান করুন"
   },
   "colorPickerModal": {
     "modalTitle": "কালার পিকার"
   },
   "accessibility": {
     "landmarks": {
-      "topHeader": "শীর্ষ শিরোনাম",
+      "topHeader": "শীর্ষ হেডার",
       "leftHeader": "বাম হেডার",
       "rightHeader": "ডান হেডার",
-      "bottomHeader": "নীচের শিরোনাম",
-      "documentContent": "নথি বিষয়বস্তু"
+      "bottomHeader": "নীচের হেডার",
+      "documentContent": "নথির বিষয়বস্তু"
     },
     "label": "অ্যাক্সেসযোগ্যতা",
     "accessibilityMode": "অ্যাক্সেসিবিলিটি মোড",
-    "skipTo": "এড়িয়ে যান",
-    "document": "দলিল",
+    "skipTo": "এখানে যান",
+    "document": "ডকুমেন্ট",
     "notes": "নোট"
   },
   "formulaBar": {

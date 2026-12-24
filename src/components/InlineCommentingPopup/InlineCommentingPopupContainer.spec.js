@@ -374,15 +374,7 @@ describe('InlineCommentingPopupContainer', () => {
     );
   });
 
-  it('renders the spreadsheet editor popup for spreadsheet comment annotations', () => {
-    const mockSpreadsheetPopup = require('./InlineCommentingSpreadsheetEditorPopupContainer');
-    mockSpreadsheetPopup.mockClear();
-    renderPopup(createAnnotation('1', { spreadsheetThreadId: 'thread-1' }));
-
-    expect(mockSpreadsheetPopup).toHaveBeenCalled();
-  });
-
-  it('passes correct context value for spreadsheet editor comments', () => {
+  it('renders the spreadsheet editor popup with the spreadsheet comment context for spreadsheet comment annotations', () => {
     const mockSpreadsheetPopup = require('./InlineCommentingSpreadsheetEditorPopupContainer');
     mockSpreadsheetPopup.mockClear();
     const annotation = createAnnotation('1', { spreadsheetThreadId: 'thread-1' });

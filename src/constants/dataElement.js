@@ -78,6 +78,7 @@ const DataElements = {
   RICH_TEXT_STYLE_CONTAINER: 'richTextStyleContainer',
   CALIBRATION_POPUP_BUTTON: 'calibratePopupButton',
   CALIBRATION_MODAL: 'calibrationModal',
+  CALIBRATION_POPUP: 'calibrationPopup',
   PAGE_NAV_FLOATING_HEADER: 'page-nav-floating-header',
   TABS_LIST_MENU: 'tabsListMenu',
   ADDITIONAL_SPREADSHEET_TABS_MENU: 'additionalSpreadsheetTabsMenu',
@@ -143,6 +144,7 @@ const DataElements = {
   THUMBNAILS_CONTROL_MANIPULATE_POPUP_TRIGGER: 'thumbnailsControlManipulatePopupTrigger',
   THUMBNAILS_CONTROL_MANIPULATE_POPUP_SMALL: 'thumbnailsControlManipulatePopupSmall',
   THUMBNAILS_CONTROL_MANIPULATE_POPUP_SMALL_TRIGGER: 'thumbnailsControlManipulatePopupSmallTrigger',
+  DATE_PICKER_CONTAINER: 'datePickerContainer',
 
   // Stamps overlay
   RUBBER_STAMP_TAB_HEADER: 'rubberStampTabHeader',

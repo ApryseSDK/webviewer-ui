@@ -61,6 +61,16 @@ const TestReadOnlyAnnotationPopup = withProviders(IsReadOnlyMode);
 
 const AnnotationPopupWithProviders = withProviders(AnnotationPopup);
 
+const createButton = ({ dataElement, label, img = 'icon-header-chat-line', onClick = jest.fn() }) => ({
+  key: dataElement,
+  dataElement,
+  title: label,
+  label: '',
+  img,
+  onClick,
+});
+
+
 describe('AnnotationPopup in read-only mode', () => {
   const mockFileAttachmentAnnotation = new window.Core.Annotations.FileAttachmentAnnotation();
   const fileAttachmentProps = {
@@ -69,15 +79,10 @@ describe('AnnotationPopup in read-only mode', () => {
     isVisible: true,
     focusedAnnotation: mockFileAttachmentAnnotation,
     position: { top: 0, left: 0 },
-    showCommentButton: true,
-    onCommentAnnotation: () => console.log('Comment'),
-    showEditStyleButton: false,
-    showLinkButton: false,
-    linkAnnotationToURL: () => console.log('Link'),
-    showDeleteButton: false,
-    onDeleteAnnotation: () => console.log('Delete'),
-    showFileDownloadButton: true,
-    showCalibrateButton: false,
+    buttons: [
+      createButton({ dataElement: 'annotationCommentButton', label: 'action.comment' }),
+      createButton({ dataElement: 'fileAttachmentDownload', label: 'action.fileAttachmentDownload', img: 'icon-download' }),
+    ],
   };
 
   it('Should no throw any error', () => {
@@ -94,15 +99,10 @@ describe('AnnotationPopup in read-only mode', () => {
       isVisible: true,
       focusedAnnotation: mockFileAttachmentAnnotation,
       position: { top: 0, left: 0 },
-      showCommentButton: true,
-      onCommentAnnotation: () => console.log('Comment'),
-      showEditStyleButton: false,
-      showLinkButton: false,
-      linkAnnotationToURL: () => console.log('Link'),
-      showDeleteButton: false,
-      onDeleteAnnotation: () => console.log('Delete'),
-      showFileDownloadButton: true,
-      showCalibrateButton: false,
+      buttons: [
+        createButton({ dataElement: 'annotationCommentButton', label: 'action.comment' }),
+        createButton({ dataElement: 'fileAttachmentDownload', label: 'action.fileAttachmentDownload', img: 'icon-download' }),
+      ],
     };
 
     render(
@@ -123,14 +123,7 @@ describe('AnnotationPopup in read-only mode', () => {
       isRightClickMenu: false,
       isVisible: true,
       position: { top: 0, left: 0 },
-      showCommentButton: true,
-      onCommentAnnotation: () => console.log('Comment'),
-      showEditStyleButton: false,
-      showLinkButton: false,
-      linkAnnotationToURL: () => console.log('Link'),
-      showDeleteButton: false,
-      onDeleteAnnotation: () => console.log('Delete'),
-      showCalibrateButton: false,
+      buttons: [createButton({ dataElement: 'annotationCommentButton', label: 'action.comment' })],
       isInReadOnlyMode: true
     };
 
@@ -195,13 +188,7 @@ describe('AnnotationPopup form field button', () => {
       isContentEditPlaceholder: () => false,
     },
     position: { top: 0, left: 0 },
-    showCommentButton: false,
-    showEditStyleButton: false,
-    showLinkButton: false,
-    linkAnnotationToURL: jest.fn(),
-    showDeleteButton: false,
-    onDeleteAnnotation: jest.fn(),
-    showCalibrateButton: false,
+    buttons: [],
   };
 
   it('calls onOpenFormField when the form field edit button is clicked', () => {
@@ -210,8 +197,7 @@ describe('AnnotationPopup form field button', () => {
     render(
       <AnnotationPopupWithProviders
         {...baseProps}
-        showFormFieldButton
-        onOpenFormField={onOpenFormField}
+        buttons={[createButton({ dataElement: 'formFieldEditButton', label: 'action.formFieldEdit', img: 'icon-edit-form-field', onClick: onOpenFormField })]}
       />
     );
 
@@ -225,8 +211,7 @@ describe('AnnotationPopup form field button', () => {
     render(
       <AnnotationPopupWithProviders
         {...baseProps}
-        showClearSignatureButton
-        onClearAppearanceSignature={onClearAppearanceSignature}
+        buttons={[createButton({ dataElement: 'annotationClearSignatureButton', label: 'action.clearSignature', img: 'icon-delete-line', onClick: onClearAppearanceSignature })]}
       />
     );
 
@@ -301,8 +286,14 @@ describe('AnnotationPopup custom popup items', () => {
       isContentEditPlaceholder: () => false,
     },
     position: { top: 0, left: 0 },
-    showCommentButton: true,
-    onCommentAnnotation: jest.fn(),
+    buttons: [{
+      key: 'comment',
+      dataElement: 'annotationCommentButton',
+      img: 'icon-header-chat-line',
+      onClick: jest.fn(),
+      label: '',
+      title: 'action.comment',
+    }],
   };
 
   beforeEach(() => {
@@ -315,6 +306,9 @@ describe('AnnotationPopup custom popup items', () => {
   });
 
   const renderWithPopupItems = (items, props = {}) => {
+    const label = props.isRightClickMenu ? 'action.comment' : '';
+    const title = props.isRightClickMenu ? '' : 'action.comment';
+    props = { buttons: [{ ...baseProps.buttons[0], label, title }], ...props };
     const Component = withProviders(AnnotationPopup, {
       viewer: { modularPopups: { annotationPopup: items } },
     });

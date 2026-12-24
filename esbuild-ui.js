@@ -4,6 +4,7 @@ const { polyfillNode } = require('esbuild-plugin-polyfill-node');
 const { sassPlugin } = require('esbuild-sass-plugin');
 const postcss = require('postcss');
 const fs = require('fs');
+const { mergeStartupChunks } = require('./mergeStartupChunks');
 
 const flags = ['import', 'global-builtin', 'slash-div'];
 
@@ -361,6 +362,9 @@ const getUiBuildConfig = (isProduction = false, options = {}) => {
         indexFile: isStandalone ? 'index.html' : 'index.core.html',
         copyCore: isStandalone,
       });
+      if (isProduction) {
+        await mergeStartupChunks(buildPath);
+      }
     },
   };
 };

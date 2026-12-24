@@ -360,8 +360,21 @@ export const getExtendedSortStrategies = () => ({ // Sort strategies extended fo
   spreadsheetPosition: spreadsheetPositionSortStrategy,
 });
 
+// Shared across instances on purpose: `sortStrategies` (the registry these keys index) is module-level too,
+// so a strategy registered by one instance is usable by all of them.
+const customSortStrategyKeys = [];
+
+export const getCustomSortStrategyKeys = () => customSortStrategyKeys;
+
 export const addSortStrategy = (newStrategy) => {
   const { name, getSortedNotes, shouldRenderSeparator, getSeparatorContent } = newStrategy;
+
+  const isBuiltIn = Object.values(NotesPanelSortStrategy).includes(name)
+    || Object.values(OfficeEditorNotesPanelSortStrategy).includes(name)
+    || Object.values(SpreadsheetEditorNotesPanelSortStrategy).includes(name);
+  if (!isBuiltIn && !customSortStrategyKeys.includes(name)) {
+    customSortStrategyKeys.push(name);
+  }
 
   sortStrategies[name] = {
     getSortedNotes,

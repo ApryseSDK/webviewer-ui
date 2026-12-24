@@ -220,8 +220,7 @@ export const renderNoteContents = ({
     );
     strIdx = end;
   });
-  // Preserve the existing end-of-string boundary when rendering text after a link.
-  if (strIdx < contents.length - 1) {
+  if (strIdx < contents.length) {
     contentToRender.push(highlightSearchInput(contents, searchInput, richTextStyle, strIdx));
   }
   return contentToRender;
