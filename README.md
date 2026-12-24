@@ -2,14 +2,14 @@
 
 WebViewer UI sits on top of [WebViewer](https://apryse.com/products/webviewer), a powerful JavaScript-based PDF Library that's part of the [Apryse PDF SDK](https://www.apryse.com). Built in React, WebViewer UI provides a slick out-of-the-box responsive UI that interacts with the core library to view, annotate and manipulate PDFs that can be embedded into any web project.
 
-![WebViewer UI](https://www.pdftron.com/downloads/pl/webviewer-ui.png)
+![WebViewer UI](https://www.apryse.com/downloads/pl/webviewer-ui.png)
 
 This repo is specifically designed for any users interested in advanced customizations. With the source code access, it gives developers full control to customize & style the UI, build custom controls & logic, integrate into workflows, or build a UI from scratch.
 
 Any approved pull requests made to this repository are merged into WebViewer's internal builds, and can be accessed through the nightly builds. 
-Any approved pull requests to the master branch will go to WebViewer's [nightly experimental builds](https://www.pdftron.com/nightly/#experimental/) and pull requests to version number branches will go to that version's [nightly stable](https://www.pdftron.com/nightly/#stable/).
+Any approved pull requests to the master branch will go to WebViewer's [nightly experimental builds](https://dev.apryse.com/nightly/experimental) and pull requests to version number branches will go to that version's [nightly stable](https://dev.apryse.com/nightly/stable).
 
-Nightly stable and experimental builds can also be downloaded from [WebViewer's NPM package](https://docs.apryse.com/documentation/web/faq/webviewer-nightly-build/#npm).
+Nightly stable and experimental builds can also be downloaded from [WebViewer's NPM package](https://docs.apryse.com/web/get-started/faq/webviewer-nightly-build#npm).
 
 ## Install
 
@@ -19,7 +19,7 @@ npm install
 
 ### Install WebViewer Core Dependencies
 
-The preferred method to install the Core dependencies is to use the [WebViewer NPM package](https://docs.apryse.com/documentation/web/get-started/npm/#1-install-via-npm).
+The preferred method to install the Core dependencies is to use the [WebViewer NPM package](https://docs.apryse.com/web/get-started/npm).
 
 Once installed, copy the Core folder into the path being used by the viewer for its dependencies (/lib by default).
 
@@ -66,4 +66,4 @@ See [contributing](./CONTRIBUTING.md).
 ## License
 
 See [license](./LICENSE).
-![](https://onepixel.pdftron.com/webviewer-ui)
+![](https://onepixel.apryse.com/webviewer-ui)
