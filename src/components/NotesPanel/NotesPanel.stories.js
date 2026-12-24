@@ -419,27 +419,19 @@ export function NotesPanelWithNotesInFormFieldMode(args, context) {
   const [shouldRender, setShouldRender] = useState(false);
 
   useEffect(() => {
-    const originalAnnotationManager = core.getAnnotationManager;
+    const originalGetFormFieldCreationManager = core.getFormFieldCreationManager;
     const mockFormFieldManager = {
       isInFormFieldCreationMode: () => true,
       addEventListener: noop,
       removeEventListener: noop,
     };
 
-    const mockAnnotationManager = () => {
-      const originalManager = originalAnnotationManager();
-      return {
-        ...originalManager,
-        getFormFieldCreationManager: () => mockFormFieldManager,
-      };
-    };
-
-    core.getAnnotationManager = mockAnnotationManager;
+    core.getFormFieldCreationManager = () => mockFormFieldManager;
 
     setShouldRender(true);
 
     return () => {
-      core.getAnnotationManager = originalAnnotationManager;
+      core.getFormFieldCreationManager = originalGetFormFieldCreationManager;
     };
   }, []);
 

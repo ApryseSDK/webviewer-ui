@@ -9,7 +9,7 @@
     "calibrate": "校准",
     "cancel": "取消",
     "confirm": "确认",
-    "currentPageIs": "当前页面是",
+    "currentPageIs": "当前页码为",
     "clear": "清除",
     "clearAll": "全部清除",
     "close": "关闭",
@@ -19,25 +19,25 @@
     "comment": "注释",
     "reply": "回复",
     "copy": "复制",
-    "cut": "切",
+    "cut": "剪切",
     "paste": "粘贴",
     "pasteWithoutFormatting": "不带格式粘贴",
     "addComment": "添加评论",
     "delete": "删除",
     "deleted": "已删除",
-    "group": "组",
+    "group": "组合",
     "ungroup": "取消组合",
     "download": "下载",
     "edit": "编辑",
-    "collapse": "坍塌",
-    "expand": "扩张",
+    "collapse": "折叠",
+    "expand": "展开",
     "extract": "提取",
     "extractPage": "提取页面",
     "enterFullscreen": "全屏",
     "exitFullscreen": "退出全屏",
     "fit": "文档尺寸",
-    "fitToPage": "页面尺寸",
-    "fitToWidth": "自身尺寸",
+    "fitToPage": "适应页面",
+    "fitToWidth": "适应宽度",
     "more": "更多",
     "openFile": "打开文件",
     "showMoreFiles": "显示更多文件",
@@ -50,7 +50,7 @@
     "proceed": "继续",
     "name": "名称",
     "rename": "改名",
-    "remove": "消除",
+    "remove": "移除",
     "ok": "好的",
     "rotate": "旋转",
     "rotateClockwise": "顺时针",
@@ -60,7 +60,7 @@
     "rotationIs": "当前页面旋转是",
     "movedToBottomOfDocument": "移至文档底部",
     "movedToTopofDocument": "移至文档顶部",
-    "extracted": "提取的",
+    "extracted": "已提取",
     "save": "保存",
     "post": "发布",
     "create": "创建",
@@ -73,10 +73,10 @@
     "zoomIn": "放大",
     "zoomOut": "缩小",
     "zoomSet": "设定缩放",
-    "zoomChanged": "当前缩放为",
+    "zoomChanged": "当前缩放比例为",
     "zoomControls": "缩放控制",
-    "draw": "画",
-    "type": "类型",
+    "draw": "绘制",
+    "type": "键入",
     "upload": "上载",
     "link": "链接",
     "unlink": "删除链接",
@@ -97,14 +97,14 @@
     "insertPage": "页面插入",
     "insert": "插入",
     "pageManipulation": "页面操作",
-    "replace": "代替",
+    "replace": "替换",
     "replacePage": "替换页面",
     "goToResult": "转到结果",
-    "modal": "莫代尔",
-    "isOpen": "开了",
-    "setDestination": "设置目的地",
+    "modal": "对话框",
+    "isOpen": "已打开",
+    "setDestination": "设置目标位置",
     "showLess": "显示较少",
-    "showMore": "...更多的",
+    "showMore": "……更多",
     "chooseFile": "选择一个文件",
     "changeDate": "改变日期",
     "browse": "浏览文件",
@@ -113,16 +113,16 @@
     "deselectAll": "取消全选",
     "select": "选择",
     "buttonPressed": "已按下 {{buttonName}} 按钮",
-    "moveToTop": "移到顶部",
-    "moveToBottom": "移到底部",
+    "moveToTop": "移至顶部",
+    "moveToBottom": "移至底部",
     "movePageToTop": "将页面移至顶部",
     "movePageToBottom": "将页面移至底部",
     "moveUp": "上移",
     "moveDown": "下移",
-    "moveLeft": "左移",
-    "moveRight": "右移",
+    "moveLeft": "向左移动",
+    "moveRight": "向右移动",
     "backToMenu": "返回菜单",
-    "redactPages": "编辑页面",
+    "redactPages": "涂黑页面",
     "playAudio": "播放音频",
     "pauseAudio": "音频暂停",
     "selectAll": "全选",
@@ -134,9 +134,9 @@
     "startComparison": "开始比较",
     "showComparison": "显示比较",
     "highlightChanges": "突出显示更改",
-    "back": "后退",
-    "clearSignature": "清晰的签名",
-    "clearInitial": "清除首字母",
+    "back": "返回",
+    "clearSignature": "清除签名",
+    "clearInitial": "清除姓名首字母",
     "readOnlySignature": "只读签名无法删除",
     "newDocument": "新建文件",
     "sideBySideView": "并排视图",
@@ -156,7 +156,7 @@
     "bringForward": "提出"
   },
   "annotation": {
-    "areaMeasurement": "面积测量",
+    "areaMeasurement": "面积",
     "arc": "弧",
     "arcMeasurement": "电弧测量",
     "arrow": "箭头",
@@ -164,9 +164,9 @@
     "crop": "裁剪页面",
     "caret": "插入符号",
     "dateFreeText": "日历",
-    "formFillCheckmark": "打钩",
-    "formFillCross": "叉",
-    "distanceMeasurement": "距离测量",
+    "formFillCheckmark": "对勾",
+    "formFillCross": "叉号",
+    "distanceMeasurement": "距离",
     "rectangularAreaMeasurement": "矩形面积",
     "ellipseMeasurement": "椭圆面积",
     "countMeasurement": "计数测量",
@@ -180,24 +180,24 @@
     "markReplaceText": "替换文本",
     "highlight": "高亮",
     "image": "图像",
-    "line": "直线",
+    "line": "线",
     "perimeterMeasurement": "周长测量",
     "polygon": "多边形",
     "polygonCloud": "云",
     "polyline": "折线",
     "rectangle": "矩形",
-    "redact": "新版本",
+    "redact": "涂黑",
     "formFillDot": "点",
     "signature": "签名",
-    "snipping": "剪裁工具",
+    "snipping": "截图工具",
     "squiggly": "曲线",
-    "stamp": "盖章",
-    "stickyNote": "注释",
+    "stamp": "印章",
+    "stickyNote": "备注",
     "strikeout": "删除线",
     "underline": "下划线",
     "custom": "自定义",
     "rubberStamp": "橡皮图章",
-    "note": "注意",
+    "note": "备注",
     "textField": "文本域",
     "signatureFormField": "签名栏",
     "datePickerFormField": "日期选择器字段",
@@ -210,15 +210,15 @@
     "sound": "声音",
     "changeView": "更改视图",
     "newImage": "新图片",
-    "defaultCustomStampTitle": "定制印章"
+    "defaultCustomStampTitle": "自定义印章"
   },
   "rubberStamp": {
     "Approved": "已批准",
-    "AsIs": "照原样",
+    "AsIs": "按原样",
     "Completed": "已完成",
     "Confidential": "机密",
     "Departmental": "部门的",
-    "Draft": "草案",
+    "Draft": "草稿",
     "Experimental": "实验性",
     "Expired": "已过期",
     "Final": "最后",
@@ -230,10 +230,10 @@
     "PreliminaryResults": "初步结果",
     "Sold": "已售出",
     "TopSecret": "最高机密",
-    "Void": "空洞",
+    "Void": "作废",
     "SHSignHere": "在这里签名",
     "SHWitness": "见证人",
-    "SHInitialHere": "最初在这里",
+    "SHInitialHere": "在此签署姓名首字母",
     "SHAccepted": "公认",
     "SBRejected": "拒绝"
   },
@@ -250,7 +250,7 @@
     "outlinesPanel": "大纲",
     "newOutlineTitle": "新大纲标题",
     "outlineTitle": "大纲标题",
-    "destination": "目的地",
+    "destination": "目标位置",
     "bookmarkPanel": "书签",
     "bookmarksPanel": "书签",
     "bookmarkTitle": "书签标题",
@@ -259,20 +259,20 @@
     "layersPanel": "图层",
     "thumbnailsPanel": "缩略图",
     "toolsButton": "工具",
-    "redaction": "新版本",
-    "viewControls": "调整浏览方式",
+    "redaction": "涂黑",
+    "viewControls": "视图控件",
     "pageControls": "页面控件",
     "calibration": "校准",
     "zoomOverlay": "缩放叠加",
-    "textPopup": "文字弹出",
+    "textPopup": "文本弹出窗口",
     "addStampButton": "添加印章",
-    "filter": "过滤",
+    "filter": "筛选",
     "multiSelectButton": "多选",
     "pageReplaceModalTitle": "替换页面",
     "files": "文件",
     "file": "文件",
     "editText": "编辑文本",
-    "redactionPanel": "编辑面板",
+    "redactionPanel": "涂黑面板",
     "tabLabel": "Tab",
     "noteGroupSection": {
       "open": "查看所有注释",
@@ -299,7 +299,7 @@
     "noOutlines": "此文档没有大纲。",
     "noAttachments": "本文档没有附件。",
     "noResults": "未找到结果。",
-    "numResultsFound": "找到结果",
+    "numResultsFound": "个结果",
     "loadingDocument": "正在加载文档",
     "loadError": "加载文档时出错",
     "streamingErrorTitle": "流媒体播放中断",
@@ -335,7 +335,7 @@
     "doNotShowAgain": "别再给我看这个了",
     "doNotAskAgain": "不要再问了",
     "enterReplacementText": "输入要替换的文本",
-    "sort": "种类",
+    "sort": "排序",
     "sortBy": "排序方式",
     "emptyCustomStampInput": "印章文字不能为空",
     "unpostedComment": "未发布评论",
@@ -355,8 +355,8 @@
     "pageNum": "页",
     "viewBookmark": "在页面上查看书签",
     "error": "错误",
-    "errorPageNumberPart1": "页码无效。",
-    "errorPageNumberPart2": "极限是",
+    "errorPageNumberPart1": "无效的页码。 ",
+    "errorPageNumberPart2": "限制为 ",
     "errorBlankPageNumber": "请指定页码",
     "errorLoadingDocument": "阅读本文档时出现问题，某些页面可能无法显示。这表明文档可能已损坏。总页数为 {{totalPageCount}}，显示的页数为 {{displayedPageCount}}。",
     "noRevisions": "本文档没有修订。",
@@ -368,10 +368,10 @@
       "error": "这里出问题了。",
       "toFixIssue": "要解决此问题，请尝试重新打开 {{componentType}}。",
       "componentType": {
-        "component": "成分",
-        "panel": "控制板",
-        "modal": "首都",
-        "flyout": "飞出",
+        "component": "组件",
+        "panel": "面板",
+        "modal": "对话框",
+        "flyout": "弹出菜单",
         "dropdown": "下拉菜单",
         "popup": "弹出窗口"
       }
@@ -383,25 +383,25 @@
     "resizeNamedPanelValue": "{{panelName}}面板，{{width}} 像素",
     "resizePanelValue": "{{width}} 像素",
     "type": {
-      "caret": "缺乏",
-      "custom": "风俗",
+      "caret": "插入符号",
+      "custom": "自定义",
       "ellipse": "椭圆",
       "fileattachment": "文件附件",
-      "freehand": "空手",
-      "callout": "大喊",
+      "freehand": "手绘",
+      "callout": "标注",
       "freetext": "自由文本",
       "line": "线",
       "polygon": "多边形",
       "polyline": "折线",
       "rectangle": "长方形",
-      "redact": "纂",
+      "redact": "涂黑",
       "signature": "签名",
-      "stamp": "邮票",
+      "stamp": "印章",
       "stickyNote": "粘滞便笺",
-      "highlight": "强调",
-      "strikeout": "三振",
-      "underline": "强调",
-      "squiggly": "弯弯曲曲的",
+      "highlight": "高亮",
+      "strikeout": "删除线",
+      "underline": "下划线",
+      "squiggly": "波浪线",
       "other": "其他",
       "initials": "缩写",
       "saved": "已保存"
@@ -416,23 +416,23 @@
       "author": "作者",
       "type": "类型",
       "color": "颜色",
-      "number": "数字",
+      "number": "编号",
       "createdDate": "创建日期",
       "modifiedDate": "修改日期"
     },
     "toolbarGroup": {
       "dropdownLabel": "工具栏组",
-      "flyoutLabel": "丝带",
+      "flyoutLabel": "功能区",
       "toolbarGroup-View": "视图",
       "toolbarGroup-Annotate": "注释",
       "toolbarGroup-Shapes": "形状",
-      "toolbarGroup-Insert": "插",
+      "toolbarGroup-Insert": "插入",
       "toolbarGroup-Measure": "测量",
       "toolbarGroup-Edit": "编辑",
       "toolbarGroup-EditText": "编辑文本",
       "toolbarGroup-FillAndSign": "填写并签名",
       "toolbarGroup-Forms": "形式",
-      "toolbarGroup-Redact": "纂",
+      "toolbarGroup-Redact": "涂黑",
       "toolbarGroup-oe-Home": "家",
       "toolbarGroup-oe-Insert": "插入",
       "toolbarGroup-oe-Layout": "布局",
@@ -464,7 +464,7 @@
       "reorder": "重新排序"
     },
     "layout": {
-      "cover": "封面",
+      "cover": "封面双页",
       "double": "双页",
       "single": "单页"
     },
@@ -482,8 +482,8 @@
       "toggleMultiSelect": "切换注释的多项选择"
     },
     "pageTransition": {
-      "continuous": "连续",
-      "default": "逐页",
+      "continuous": "连续页面",
+      "default": "单页",
       "reader": "阅读"
     },
     "print": {
@@ -491,9 +491,9 @@
       "current": "当前页面",
       "pages": "页数",
       "specifyPages": "指定页面",
-      "view": "目前来看",
+      "view": "当前视图",
       "pageQuality": "打印质量",
-      "qualityNormal": "正常",
+      "qualityNormal": "标准",
       "qualityHigh": "高",
       "includeAnnotations": "包括注释",
       "includeComments": "包括评论",
@@ -503,18 +503,18 @@
     },
     "printInfo": {
       "author": "作者",
-      "subject": "学科",
+      "subject": "主题",
       "date": "日期"
     },
     "redaction": {
-      "markForRedaction": "标记为编辑"
+      "markForRedaction": "标记为涂黑"
     },
     "searchPanel": {
       "searchResults": "搜索结果",
       "caseSensitive": "区分大小写",
-      "wholeWordOnly": "整个词语",
+      "wholeWordOnly": "全字匹配",
       "wildcard": "通配符",
-      "replace": "代替",
+      "replace": "替换",
       "replaceAll": "全部替换",
       "replaceText": "替换文本",
       "replaceOptions": "替换选项",
@@ -559,7 +559,7 @@
     "pageReplacementModal": {
       "yourFiles": "您的文件",
       "chooseFile": "选择一个文件",
-      "localFile": "本地文件",
+      "localFile": "上传",
       "pageReplaceInputLabel": "替换页面",
       "pageReplaceInputFromSource": "有页面",
       "warning": {
@@ -573,21 +573,21 @@
       "filters": "过滤器",
       "user": "用户",
       "type": "类型",
-      "status": "地位",
+      "status": "状态",
       "filterSettings": "过滤器设置",
       "filterDocument": "过滤文档和评论面板"
     },
     "state": {
-      "open": "打开",
+      "open": "未解决",
       "resolved": "已解决",
-      "accepted": "公认",
-      "rejected": "被拒绝",
+      "accepted": "已接受",
+      "rejected": "已拒绝",
       "completed": "已完成",
-      "cancelled": "取消",
-      "set": "设定状态：",
+      "cancelled": "已取消",
+      "set": "设置状态：",
       "setBy": "通过设置",
-      "none": "没有",
-      "marked": "标记",
+      "none": "无",
+      "marked": "已标记",
       "unmarked": "未标记"
     },
     "measurementOverlay": {
@@ -598,51 +598,51 @@
       "area": "面积",
       "distanceMeasurement": "距离测量",
       "perimeterMeasurement": "周长测量",
-      "arcMeasurement": "电弧测量",
+      "arcMeasurement": "弧长测量",
       "areaMeasurement": "面积测量",
       "countMeasurement": "计数测量",
       "radius": "半径",
       "count": "计数",
       "length": "长度",
       "xAxis": "X 轴",
-      "yAxis": "Y轴"
+      "yAxis": "Y 轴"
     },
     "freeTextOption": {
       "autoSizeFont": "动态缩放字体大小"
     },
     "measurementOption": {
-      "scale": "比例",
+      "scale": "比例尺",
       "selectScale": "选择比例",
       "selectScaleDropdown": "选择比例下拉菜单"
     },
     "measurement": {
       "scaleModal": {
         "calibrate": "校准",
-        "custom": "风俗",
+        "custom": "自定义",
         "fractionalUnits": "分数单位",
         "precision": "精确",
         "preset": "预设",
-        "paperUnits": "纸张单位",
-        "displayUnits": "显示单元",
+        "paperUnits": "图纸单位",
+        "displayUnits": "显示单位",
         "fractionUnitsTooltip": "分数单位仅适用于 in 和 ft-in",
         "incorrectSyntax": "语法不正确",
         "units": "单位"
       },
       "scaleOverlay": {
-        "addNewScale": "添加新比例",
+        "addNewScale": "添加新比例尺",
         "selectTwoPoints": "选择已知尺寸的两个点进行校准",
         "inputKnowDimension": "输入已知尺寸和单位进行校准",
-        "multipleScales": "多尺度"
+        "multipleScales": "多个比例尺"
       },
       "deleteScaleModal": {
-        "deleteScale": "删除比例",
+        "deleteScale": "删除比例尺",
         "scaleIsOn-delete-info": "该量表目前正在使用",
         "page-delete-info": "页",
-        "appliedTo-delete-info": "并应用于",
+        "appliedTo-delete-info": "并已应用于",
         "measurement": "测量",
-        "measurements": "测量",
-        "deletionIs": "删除是",
-        "irreversible": "不可逆转",
+        "measurements": "个测量",
+        "deletionIs": "删除操作",
+        "irreversible": "不可撤销",
         "willDeleteMeasurement": "并将删除相关的测量。",
         "confirmDelete": "确定要删除此比例吗？",
         "thisCantBeUndone": "这无法撤消。"
@@ -654,7 +654,7 @@
         "message": "您确定要删除所选内容吗？这无法撤消。"
       },
       "digitalSign": {
-        "title": "警告密封文件",
+        "title": "警告：已密封的文档",
         "message": "本文件已签署，不能更改或更改。"
       }
     },
@@ -676,26 +676,26 @@
       "text": "文字大小"
     },
     "shared": {
-      "sheetIndex": "床单",
+      "sheetIndex": "工作表",
       "page": "页",
-      "precision": "精准度",
+      "precision": "精度",
       "enableSnapping": "启用测量工具的捕捉"
     },
     "watermark": {
       "title": "水印",
       "addWatermark": "加水印",
-      "size": "尺寸",
+      "size": "大小",
       "location": "选择一个位置来编辑水印",
       "text": "文本",
       "style": "样式",
       "resetAllSettings": "重置所有设置",
-      "font": "字形",
+      "font": "字体",
       "addNew": "添新",
       "locations": {
-        "center": "中央",
-        "topLeft": "左上方",
+        "center": "居中",
+        "topLeft": "左上角",
         "topRight": "右上",
-        "topCenter": "顶尖中心",
+        "topCenter": "顶部居中",
         "bottomLeft": "左下方",
         "bottomRight": "右下",
         "bottomCenter": "底部中心"
@@ -707,7 +707,7 @@
       "rotateCounterClockwise": "逆时针方向",
       "rotatePageClockwise": "顺时针旋转页面",
       "rotatePageCounterClockwise": "逆时针旋转页面",
-      "moreOptions": "更多选择",
+      "moreOptions": "更多选项",
       "moreOptionsMenu": "更多缩略图选项菜单",
       "enterPageNumbers": "输入要选择的页码",
       "multiSelectPages": "多选页面",
@@ -726,47 +726,47 @@
       "alignCenter": "文字居中对齐",
       "justifyCenter": "文本对齐中心",
       "alignTop": "顶部对齐",
-      "alignMiddle": "居中对齐",
+      "alignMiddle": "垂直居中",
       "alignBottom": "底部对齐"
     },
     "customStampModal": {
-      "modalName": "创建新图章",
+      "modalName": "创建新印章",
       "stampText": "印章文字",
-      "timestampText": "时间戳记文字",
+      "timestampText": "时间戳文字",
       "Username": "用户名",
       "Date": "日期",
       "Time": "时间",
       "fontStyle": "字体样式",
       "dateFormat": "日期格式",
       "month": "月",
-      "day": "天",
+      "day": "日",
       "year": "年",
       "hour": "小时",
       "minute": "分钟",
-      "second": "第二",
+      "second": "秒",
       "textColor": "文字颜色",
       "backgroundColor": "背景颜色",
       "dateToolTipLabel": "有关日期格式的更多信息",
       "previewCustomStamp": "预览",
       "category": "类别",
       "categoryInstructions": "输入以命名新类别",
-      "customStamp": "定制印章"
+      "customStamp": "自定义印章"
     },
     "pageRedactModal": {
       "addMark": "添加标记",
       "pageSelection": "页面选择",
-      "current": "当前页面",
-      "specify": "指定页面",
+      "current": "当前页",
+      "specify": "指定页码",
       "odd": "仅奇数页",
       "even": "仅偶数页"
     },
     "lineStyleOptions": {
-      "title": "风格"
+      "title": "样式"
     },
     "settings": {
       "settings": "设置",
       "searchSettings": "搜索设置",
-      "general": "通用",
+      "general": "常规",
       "language": "语言",
       "theme": "主题",
       "darkMode": "深色模式",
@@ -784,7 +784,7 @@
       "disableToolDefaultStyleUpdateFromAnnotationPopupDesc": "禁用将注释样式更新同步到创建注释的关联工具。因此，如果注释的样式发生更改，工具默认样式将不会更新。",
       "enableViewportRelativePositioning": "启用视口相对注释定位",
       "enableViewportRelativePositioningDesc": "启用此功能后，在不同旋转角度的页面之间移动注释时，会保持其视觉位置和方向不变。",
-      "notesPanel": "笔记面板",
+      "notesPanel": "备注面板",
       "disableNoteSubmissionWithEnter": "使用 Enter 禁用注释提交",
       "disableNoteSubmissionWithEnterDesc": "如果之前已启用，则仅按 Enter 即可禁用提交注释的功能。这会将笔记提交恢复为默认值，即 Ctrl/Cmd + Enter。",
       "disableAutoExpandCommentThread": "禁用自动展开评论线程",
@@ -805,7 +805,7 @@
       "keyboardShortcut": "键盘快捷键",
       "command": "命令",
       "description": "描述",
-      "action": "行动",
+      "action": "操作",
       "rotateDocumentClockwise": "顺时针旋转文档",
       "rotateDocumentCounterclockwise": "逆时针旋转文档",
       "copyText": "复制选定的文本或注释",
@@ -845,8 +845,8 @@
       "selectCreateTextStrikeoutTool": "选择 AnnotationCreateTextStrikeout 工具",
       "selectCreateTextUnderlineTool": "选择 AnnotationCreateTextUnderline 工具",
       "editKeyboardShortcut": "编辑快捷键",
-      "setShortcut": "设置快捷方式",
-      "editShortcut": "编辑快捷方式",
+      "setShortcut": "设置快捷键",
+      "editShortcut": "编辑快捷键",
       "shortcutAlreadyExists": "上面的键盘快捷键已经存在。",
       "contentEdit": {
         "copyText": "复制选定的文本或注释",
@@ -885,10 +885,10 @@
       }
     },
     "cellBorderStyle": {
-      "none": "没有任何",
-      "thin": "坚硬的",
+      "none": "无",
+      "thin": "实线",
       "dashed": "虚线",
-      "dotted": "虚线"
+      "dotted": "点线"
     }
   },
   "warning": {
@@ -900,11 +900,11 @@
     "extractPage": {
       "title": "提取页面",
       "message": "您确定要提取所选页面吗？",
-      "confirmBtn": "提取页面",
-      "secondaryBtn": "提取并删除页面"
+      "confirmBtn": "提取",
+      "secondaryBtn": "提取并删除"
     },
     "redaction": {
-      "applyTile": "应用编辑",
+      "applyTile": "应用涂黑",
       "applyMessage": "此操作将永久删除所有要编辑的项目。无法撤消。"
     },
     "deleteBookmark": {
@@ -931,9 +931,9 @@
       "message": "删除将删除所有评论、回复和分组，并且无法撤消。\n\n 您确定要删除这些注释吗？"
     },
     "closeFile": {
-      "title": "不下载就关闭？",
+      "title": "关闭而不下载？",
       "message": "此文档有更改，您确定要关闭它而不下载您的工作吗？您无法撤消此操作。",
-      "rejectDownloadButton": "关闭而不下载"
+      "rejectDownloadButton": "关闭但不下载"
     },
     "connectToURL": {
       "title": "安全警告",
@@ -952,7 +952,7 @@
       "message": "工作表名称不能为空。请输入一个名称。"
     },
     "sheetTabDeleteMessage": {
-      "title": "删除表格",
+      "title": "删除工作表",
       "message": "您确实要删除该工作表吗？"
     },
     "officeEditorPageLayout": {
@@ -996,7 +996,7 @@
     }
   },
   "tool": {
-    "pan": "移动",
+    "pan": "平移",
     "select": "选择",
     "selectAnOption": "选择一个选项",
     "Marquee": "选框缩放",
@@ -1019,11 +1019,11 @@
     "enterUrl": "输入文件网址",
     "extension": "文件扩展名",
     "existingFile": "文件已打开",
-    "addTab": "添加标签",
-    "newTab": "新标签"
+    "addTab": "添加标签页",
+    "newTab": "新建选项卡"
   },
   "datePicker": {
-    "previousMonth": "前一个月",
+    "previousMonth": "上个月",
     "nextMonth": "下个月",
     "months": {
       "0": "一月",
@@ -1084,29 +1084,29 @@
       "fieldValue": "默认值",
       "readOnly": "只读",
       "multiSelect": "多选",
-      "required": "必需的",
+      "required": "必填",
       "multiLine": "多行",
       "apply": "申请",
       "cancel": "取消",
       "flags": "场旗",
       "fieldSize": "字段大小",
       "options": "选项",
-      "properties": "特性",
+      "properties": "属性",
       "radioGroups": "具有相同字段名称的单选按钮将属于同一分组。",
       "nameRequired": "字段名称为必填项",
-      "fieldIndicator": "现场指标",
+      "fieldIndicator": "字段指示符",
       "documentFieldIndicator": "文档字段指示符",
       "includeFieldIndicator": "包含字段指示符",
       "indicatorPlaceHolders": {
         "TextFormField": "在此处插入文本",
         "DatePickerFormField": "选择日期",
-        "CheckBoxFormField": "查看",
-        "RadioButtonFormField": "充满",
+        "CheckBoxFormField": "勾选",
+        "RadioButtonFormField": "选择",
         "ListBoxFormField": "选择",
         "ComboBoxFormField": "选择",
         "SignatureFormField": {
           "fullSignature": "在这里签名",
-          "initialsSignature": "初始在这里"
+          "initialsSignature": "在此签署姓名首字母"
         }
       },
       "size": "尺寸",
@@ -1146,7 +1146,7 @@
     "alignRight": "右对齐",
     "alignTop": "顶部对齐",
     "alignBottom": "底部对齐",
-    "distribute": "分发",
+    "distribute": "分布",
     "distributeHorizontal": "水平分布",
     "distributeVertical": "垂直分布"
   },
@@ -1158,9 +1158,9 @@
     "valid": "有效",
     "invalid": "无效",
     "unknown": "未知",
-    "title": "{{type}}属性",
+    "title": "{{type}} 属性",
     "header": {
-      "documentIntegrity": "文件完整性",
+      "documentIntegrity": "文档完整性",
       "identitiesTrust": "身份与信任",
       "generalErrors": "一般错误",
       "digestStatus": "摘要状态"
@@ -1192,15 +1192,15 @@
     }
   },
   "digitalSignatureVerification": {
-    "certifier": "证明",
-    "certified": "认证的",
+    "certifier": "认证者",
+    "certified": "认证后未被修改。",
     "Certified": "已认证",
     "Certification": "认证",
-    "signer": "标志",
-    "signed": "签",
-    "Signed": "签",
+    "signer": "签名者",
+    "signed": "签名后未被修改。",
+    "Signed": "已签名",
     "Signature": "签名",
-    "by": "通过",
+    "by": "由",
     "on": "上",
     "disallowedChange": "不允许更改：{{type}}，objnum：{{objnum}}",
     "unsignedSignatureField": "未签名的签名字段：{{fieldName}}",
@@ -1217,7 +1217,7 @@
       "permissionsVerificationDisabled": "权限验证已被禁用。",
       "hasAllowedChanges": "该文档具有签名权限设置所允许的更改。",
       "invalidatedByDisallowedChanges": "文档具有签名权限设置不允许的更改。",
-      "unmodified": "该文档自从",
+      "unmodified": "文档自",
       "unsupportedPermissionsFeatures": "遇到不支持的权限功能。"
     },
     "trustStatus": {
@@ -1267,12 +1267,12 @@
     "title": "要裁剪的页面",
     "allPages": "全部",
     "singlePage": "当前页面",
-    "multiPage": "指定页面",
-    "cropDimensions": "作物尺寸",
+    "multiPage": "指定页码",
+    "cropDimensions": "裁剪尺寸",
     "dimensionInput": {
-      "unitOfMeasurement": "单元",
-      "autoTrim": "自动修剪",
-      "autoTrimCustom": "风俗"
+      "unitOfMeasurement": "单位",
+      "autoTrim": "预设",
+      "autoTrimCustom": "自定义"
     },
     "cropModal": {
       "applyTitle": "应用作物？",
@@ -1282,10 +1282,10 @@
     }
   },
   "snippingPopUp": {
-    "title": "剪裁工具",
+    "title": "截图工具",
     "clipboard": "复制到剪贴板",
     "download": "下载",
-    "cropAndRemove": "裁剪和删除",
+    "cropAndRemove": "裁剪并移除",
     "snippingModal": {
       "applyTitle": "应用剪裁？",
       "applyMessage": "此操作将永久剪裁指定的区域并删除其他页面。无法撤消。",
@@ -1300,13 +1300,13 @@
   "redactionPanel": {
     "noMarkedRedactions": "通过标记文本、区域、页面或进行搜索来开始编辑。",
     "redactionSearchPlaceholder": "通过关键词或图案编辑",
-    "redactionCounter": "标记为编辑",
+    "redactionCounter": "已标记为涂黑",
     "clearMarked": "清除",
-    "redactAllMarked": "全部编辑",
-    "redactionItems": "删除项目",
+    "redactAllMarked": "全部涂黑",
+    "redactionItems": "涂黑项",
     "redactionItem": {
-      "regionRedaction": "区域编辑",
-      "fullPageRedaction": "整页编辑",
+      "regionRedaction": "区域涂黑",
+      "fullPageRedaction": "整页涂黑",
       "fullVideoFrameRedaction": "视频编辑",
       "audioRedaction": "音频编辑",
       "fullVideoFrameAndAudioRedaction": "视频和音频编辑",
@@ -1325,16 +1325,16 @@
     }
   },
   "portfolio": {
-    "createPDFPortfolio": "创建 PDF 包",
+    "createPDFPortfolio": "创建 PDF 文件包",
     "uploadFiles": "上传文件",
     "uploadFolder": "上传文件夹",
     "addFiles": "添加文件",
     "addFile": "添加文件",
     "addFolder": "新增文件夹",
     "createFolder": "创建文件夹",
-    "portfolioPanelTitle": "PDF 作品集",
+    "portfolioPanelTitle": "PDF 文件包",
     "portfolioNewFolder": "新建文件夹",
-    "portfolioDocumentTitle": "文件名",
+    "portfolioDocumentTitle": "文档标题",
     "portfolioFolderPlaceholder": "文件夹名称",
     "portfolioFilePlaceholder": "文件名",
     "folderNameAlreadyExists": "文件夹名称已存在",
@@ -1595,21 +1595,21 @@
   "insertPageModal": {
     "title": "插入新页",
     "tabs": {
-      "blank": "空白的",
+      "blank": "空白页",
       "upload": "上传"
     },
     "pagePlacements": {
-      "header": "页面放置",
-      "above": "上页",
-      "below": "下页"
+      "header": "页面位置",
+      "above": "页面上方",
+      "below": "页面下方"
     },
     "pageLocations": {
       "header": "页面位置",
-      "specify": "指定页面",
+      "specify": "指定页码",
       "specifyLocation": "指定页面位置",
       "amount": "页数",
-      "total": "全部的",
-      "pages": "页面"
+      "total": "总计",
+      "pages": "页"
     },
     "pageDimensions": {
       "header": "页面尺寸",
@@ -1645,9 +1645,9 @@
     "comparePanel": {
       "Find": "在文档中查找",
       "changesList": "更改列表",
-      "change": "改变",
-      "old": "老的",
-      "new": "新的",
+      "change": "更改",
+      "old": "旧版",
+      "new": "新版",
       "page": "页",
       "textContent": "文字内容",
       "delete": "删除",
@@ -1663,12 +1663,12 @@
     "fileType": "文件类型",
     "fileLocation": "文件位置",
     "browse": "浏览",
-    "pageRange": "页面范围",
+    "pageRange": "页码范围",
     "all": "全部",
     "currentView": "目前看来",
     "currentPage": "当前页面",
     "specifyPage": "指定页面",
-    "properties": "特性",
+    "properties": "属性",
     "includeAnnotation": "包括注释",
     "includeComments": "包括评论",
     "watermark": "水印",
@@ -1683,19 +1683,19 @@
   },
   "stylePanel": {
     "headings": {
-      "styles": "风格",
-      "annotation": "注解",
+      "styles": "样式",
+      "annotation": "注释",
       "annotations": "注释",
       "tool": "工具",
       "textStyles": "文本样式",
       "currentColor": "当前颜色",
-      "customColors": "定制颜色",
-      "redactionTextLabel": "文字标签",
-      "redactionMarkOutline": "标记轮廓",
-      "redactionFill": "密文颜色",
+      "customColors": "自定义颜色",
+      "redactionTextLabel": "添加文本标签",
+      "redactionMarkOutline": "标记边框",
+      "redactionFill": "涂黑颜色",
       "redactionTextPlaceholder": "插入文本标签",
       "contentEdit": "内容编辑",
-      "zOrder": "命令"
+      "zOrder": "顺序"
     },
     "lineStyles": {
       "startLineStyleLabel": "起始线样式",
@@ -1708,17 +1708,17 @@
     "noSharedToolStyle": "选定的注释不共享任何样式属性。",
     "lineEnding": {
       "start": {
-        "dropdownLabel": "行开始"
+        "dropdownLabel": "线条起点"
       },
       "end": {
-        "dropdownLabel": "行尾"
+        "dropdownLabel": "线条终点"
       },
       "middle": {
-        "dropdownLabel": "中间线"
+        "dropdownLabel": "线条中段"
       }
     },
     "borderStyle": {
-      "dropdownLabel": "边界"
+      "dropdownLabel": "边框"
     },
     "fillStyle": {
       "dropdownLabel": "填充样式"
@@ -1734,30 +1734,30 @@
     }
   },
   "rubberStampPanel": {
-    "header": "邮票",
-    "standard": "标准邮票",
+    "header": "印章",
+    "standard": "标准印章",
     "preset": "预设",
     "custom": "自定义",
     "categories": "类别",
     "filter": "筛选",
-    "searchStamps": "搜索邮票"
+    "searchStamps": "搜索印章"
   },
   "colorPickerModal": {
     "modalTitle": "颜色选择器"
   },
   "accessibility": {
     "landmarks": {
-      "topHeader": "顶部标题",
-      "leftHeader": "左标题",
-      "rightHeader": "右标题",
-      "bottomHeader": "底部标题",
+      "topHeader": "顶部标题栏",
+      "leftHeader": "左侧标题栏",
+      "rightHeader": "右侧标题栏",
+      "bottomHeader": "底部标题栏",
       "documentContent": "文档内容"
     },
     "label": "无障碍设施",
     "accessibilityMode": "辅助功能模式",
     "skipTo": "跳至",
     "document": "文档",
-    "notes": "笔记"
+    "notes": "备注"
   },
   "formulaBar": {
     "label": "公式栏",

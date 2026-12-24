@@ -1,7 +1,7 @@
 {
   "action": {
     "addParagraph": "پیراگراف شامل کریں۔",
-    "add": "شامل کریں۔",
+    "add": "شامل کریں",
     "addSheet": "شیٹ شامل کریں۔",
     "apply": "لگائیں",
     "applyAll": "سب کو لگائیں۔",
@@ -10,34 +10,34 @@
     "cancel": "منسوخ کریں۔",
     "confirm": "تصدیق کریں۔",
     "currentPageIs": "موجودہ صفحہ ہے۔",
-    "clear": "صاف",
-    "clearAll": "سب صاف کریں۔",
-    "close": "بند",
+    "clear": "صاف کریں",
+    "clearAll": "سب کو صاف کریں",
+    "close": "بند کریں",
     "undo": "کالعدم",
     "redo": "دوبارہ کریں۔",
     "reload": "دوبارہ لوڈ کریں۔",
     "comment": "تبصرہ",
     "reply": "جواب شامل کریں۔",
-    "copy": "کاپی",
-    "cut": "کاٹنا",
-    "paste": "چسپاں کریں۔",
+    "copy": "کاپی کریں",
+    "cut": "کاٹیں",
+    "paste": "پیسٹ کریں",
     "pasteWithoutFormatting": "فارمیٹنگ کے بغیر پیسٹ کریں۔",
     "addComment": "تبصرہ شامل کریں۔",
     "delete": "حذف کریں۔",
     "deleted": "حذف کر دیا گیا۔",
-    "group": "گروپ",
+    "group": "گروپ کریں",
     "ungroup": "غیر گروپ کریں۔",
     "download": "ڈاؤن لوڈ کریں۔",
     "edit": "ترمیم کریں۔",
-    "collapse": "سمٹنا",
+    "collapse": "سمیٹیں",
     "expand": "پھیلائیں۔",
-    "extract": "نکالنا",
+    "extract": "نکالیں",
     "extractPage": "صفحہ نکالیں۔",
     "enterFullscreen": "فل سکرین درج کریں۔",
     "exitFullscreen": "فل سکرین سے باہر نکلیں۔",
     "fit": "فٹ",
-    "fitToPage": "صفحہ پر فٹ",
-    "fitToWidth": "چوڑائی کے مطابق",
+    "fitToPage": "صفحہ پر فٹ کریں",
+    "fitToWidth": "چوڑائی میں فٹ کریں",
     "more": "مزید",
     "openFile": "فائل کھولیں۔",
     "showMoreFiles": "مزید فائلیں دکھائیں۔",
@@ -60,7 +60,7 @@
     "rotationIs": "موجودہ صفحہ کی گردش ہے ",
     "movedToBottomOfDocument": "دستاویز کے نیچے منتقل کر دیا گیا۔",
     "movedToTopofDocument": "دستاویز کے اوپر منتقل کر دیا گیا",
-    "extracted": "نکالا",
+    "extracted": "نکالا گیا",
     "save": "محفوظ کریں۔",
     "post": "پوسٹ",
     "create": "بنائیں",
@@ -76,9 +76,9 @@
     "zoomChanged": "موجودہ زوم ہے۔",
     "zoomControls": "زوم کنٹرولز",
     "draw": "ڈرا",
-    "type": "قسم",
+    "type": "ٹائپ کریں",
     "upload": "اپ لوڈ کریں۔",
-    "link": "لنک",
+    "link": "لنک کریں",
     "unlink": "لنک کو حذف کریں۔",
     "fileAttachmentDownload": "منسلک فائل ڈاؤن لوڈ کریں۔",
     "prevResult": "پچھلا نتیجہ",
@@ -97,11 +97,11 @@
     "insertPage": "صفحہ داخل کریں۔",
     "insert": "داخل کریں",
     "pageManipulation": "صفحہ ہیرا پھیری",
-    "replace": "بدل دیں۔",
+    "replace": "تبدیل کریں",
     "replacePage": "صفحہ تبدیل کریں۔",
     "goToResult": "نتیجہ پر جائیں",
-    "modal": "سرمایہ",
-    "isOpen": "کھلا ہے",
+    "modal": "موڈل",
+    "isOpen": "کھلا ہے۔",
     "setDestination": "منزل طے کریں۔",
     "showLess": "کم دکھائیں",
     "showMore": "...مزید",
@@ -113,8 +113,8 @@
     "deselectAll": "سبھی کو غیر منتخب کریں۔",
     "select": "منتخب کریں۔",
     "buttonPressed": "{{buttonName}} بٹن دبایا گیا۔",
-    "moveToTop": "اوپر جائیں",
-    "moveToBottom": "نیچے منتقل کریں۔",
+    "moveToTop": "سب سے اوپر منتقل کریں",
+    "moveToBottom": "نیچے کی طرف منتقل کریں",
     "movePageToTop": "صفحہ کو اوپر لے جائیں۔",
     "movePageToBottom": "صفحہ کو نیچے کی طرف منتقل کریں۔",
     "moveUp": "اوپر منتقل کریں۔",
@@ -122,7 +122,7 @@
     "moveLeft": "بائیں منتقل کریں۔",
     "moveRight": "دائیں منتقل کریں۔",
     "backToMenu": "مینو پر واپس جائیں۔",
-    "redactPages": "صفحات کو ریڈیکٹ کریں۔",
+    "redactPages": "صفحات ریڈیکٹ کریں",
     "playAudio": "آڈیو چلائیں۔",
     "pauseAudio": "آڈیو موقوف کریں۔",
     "selectAll": "سبھی کو منتخب کریں۔",
@@ -134,7 +134,7 @@
     "startComparison": "موازنہ شروع کریں۔",
     "showComparison": "موازنہ دکھائیں۔",
     "highlightChanges": "تبدیلیوں کو نمایاں کریں۔",
-    "back": "پیچھے",
+    "back": "واپس",
     "clearSignature": "دستخط صاف کریں۔",
     "clearInitial": "ابتدائی صاف کریں۔",
     "readOnlySignature": "صرف پڑھنے کے دستخط کو حذف نہیں کیا جاسکتا",
@@ -156,12 +156,12 @@
     "bringForward": "آگے لاؤ"
   },
   "annotation": {
-    "areaMeasurement": "علاقہ",
+    "areaMeasurement": "رقبہ",
     "arc": "قوس",
     "arcMeasurement": "قوس کی پیمائش",
     "arrow": "تیر",
     "callout": "کال آؤٹ",
-    "crop": "صفحہ تراشیں۔",
+    "crop": "صفحہ کاٹنا",
     "caret": "کیریٹ",
     "dateFreeText": "کیلنڈر",
     "formFillCheckmark": "ٹک",
@@ -180,22 +180,22 @@
     "markReplaceText": "متن کو تبدیل کریں۔",
     "highlight": "نمایاں کریں۔",
     "image": "تصویر",
-    "line": "لائن",
+    "line": "لکیر",
     "perimeterMeasurement": "پریمیٹر",
     "polygon": "کثیر الاضلاع",
     "polygonCloud": "بادل",
     "polyline": "پولی لائن",
     "rectangle": "مستطیل",
-    "redact": "ریڈیکٹ",
+    "redact": "ریڈیکشن",
     "formFillDot": "ڈاٹ",
     "signature": "دستخط",
-    "snipping": "سنپنگ ٹول",
+    "snipping": "سنیپنگ ٹول",
     "squiggly": "دھڑلے سے",
-    "stamp": "ڈاک ٹکٹ",
+    "stamp": "مہر",
     "stickyNote": "نوٹ",
     "strikeout": "اسٹرائیک آؤٹ",
     "underline": "انڈر لائن",
-    "custom": "حسب ضرورت",
+    "custom": "اپنی مرضی کے مطابق",
     "rubberStamp": "ربڑ سٹیمپ",
     "note": "نوٹ",
     "textField": "ٹیکسٹ فیلڈ",
@@ -210,7 +210,7 @@
     "sound": "آواز",
     "changeView": "منظر تبدیل کریں۔",
     "newImage": "نئی تصویر",
-    "defaultCustomStampTitle": "اپنی مرضی کے ڈاک ٹکٹ"
+    "defaultCustomStampTitle": "اپنی مرضی کی مہر"
   },
   "rubberStamp": {
     "Approved": "منظور شدہ",
@@ -248,24 +248,24 @@
     "indexPanel": "انڈیکس پینل",
     "outlinePanel": "خاکہ",
     "outlinesPanel": "خاکہ",
-    "newOutlineTitle": "نیا آؤٹ لائن عنوان",
-    "outlineTitle": "آؤٹ لائن کا عنوان",
+    "newOutlineTitle": "خاکے کا نیا عنوان",
+    "outlineTitle": "خاکہ کا عنوان",
     "destination": "منزل",
     "bookmarkPanel": "بک مارک",
     "bookmarksPanel": "بک مارکس",
     "bookmarkTitle": "بک مارک ٹائٹل",
     "bookmarkPage": "صفحہ",
     "signaturePanel": "دستخط",
-    "layersPanel": "تہیں",
+    "layersPanel": "پرتیں",
     "thumbnailsPanel": "تھمب نیلز",
     "toolsButton": "اوزار",
     "redaction": "ریڈیکشن",
-    "viewControls": "کنٹرولز دیکھیں",
+    "viewControls": "دیکھیں کنٹرولز",
     "pageControls": "پیج کنٹرولز",
-    "calibration": "انشانکن",
+    "calibration": "کیلیبریشن",
     "zoomOverlay": "زوم اوورلے",
     "textPopup": "ٹیکسٹ پاپ اپ",
-    "addStampButton": "ڈاک ٹکٹ شامل کریں۔",
+    "addStampButton": "مہر شامل کریں",
     "filter": "فلٹر",
     "multiSelectButton": "ملٹی سلیکٹ",
     "pageReplaceModalTitle": "صفحہ تبدیل کریں۔",
@@ -335,11 +335,11 @@
     "doNotShowAgain": "مجھے یہ دوبارہ مت دکھانا",
     "doNotAskAgain": "دوبارہ مت پوچھنا",
     "enterReplacementText": "وہ متن درج کریں جسے آپ تبدیل کرنا چاہتے ہیں۔",
-    "sort": "چھانٹنا",
+    "sort": "ترتیب دیں",
     "sortBy": "ترتیب دیں",
-    "emptyCustomStampInput": "ڈاک ٹکٹ خالی نہیں ہو سکتا",
+    "emptyCustomStampInput": "مہر کا متن خالی نہیں ہو سکتا",
     "unpostedComment": "غیر پوسٹ شدہ تبصرہ",
-    "saved": "محفوظ کیا گیا۔",
+    "saved": "محفوظ کیا گیا",
     "lockedLayer": "پرت مقفل ہے۔",
     "layerVisibilityNoChange": "پرت کی مرئیت کو تبدیل نہیں کیا جا سکتا",
     "noLayers": "اس دستاویز کی کوئی تہہ نہیں ہے۔",
@@ -370,7 +370,7 @@
       "componentType": {
         "component": "جزو",
         "panel": "پینل",
-        "modal": "سرمایہ",
+        "modal": "موڈل",
         "flyout": "فلائی آؤٹ",
         "dropdown": "ڈراپ ڈاؤن",
         "popup": "پاپ اپ"
@@ -384,27 +384,27 @@
     "resizePanelValue": "{{width}} پکسل",
     "type": {
       "caret": "کیریٹ",
-      "custom": "حسب ضرورت",
+      "custom": "اپنی مرضی کے مطابق",
       "ellipse": "بیضوی",
       "fileattachment": "فائل اٹیچمنٹ",
       "freehand": "فری ہینڈ",
       "callout": "کال آؤٹ",
       "freetext": "مفت متن",
-      "line": "لائن",
+      "line": "لکیر",
       "polygon": "کثیر الاضلاع",
       "polyline": "پولی لائن",
       "rectangle": "مستطیل",
-      "redact": "ریڈیکٹ",
+      "redact": "ریڈیکشن",
       "signature": "دستخط",
-      "stamp": "ڈاک ٹکٹ",
+      "stamp": "مہر",
       "stickyNote": "چسپاں نوٹ",
       "highlight": "نمایاں کریں۔",
       "strikeout": "اسٹرائیک آؤٹ",
       "underline": "انڈر لائن",
-      "squiggly": "دھڑلے سے",
+      "squiggly": "لہردار",
       "other": "دیگر",
       "initials": "ابتدائیہ",
-      "saved": "محفوظ کیا گیا۔"
+      "saved": "محفوظ کیے گئے"
     },
     "notesOrder": {
       "dropdownLabel": "ترتیب کی فہرست",
@@ -424,7 +424,7 @@
       "dropdownLabel": "ٹول بار گروپس",
       "flyoutLabel": "ربن",
       "toolbarGroup-View": "دیکھیں",
-      "toolbarGroup-Annotate": "تشریح کرنا",
+      "toolbarGroup-Annotate": "تشریح کریں",
       "toolbarGroup-Shapes": "شکلیں",
       "toolbarGroup-Insert": "داخل کریں",
       "toolbarGroup-Measure": "پیمائش کریں۔",
@@ -432,7 +432,7 @@
       "toolbarGroup-EditText": "متن میں ترمیم کریں۔",
       "toolbarGroup-FillAndSign": "بھریں اور دستخط کریں۔",
       "toolbarGroup-Forms": "فارمز",
-      "toolbarGroup-Redact": "ریڈیکٹ",
+      "toolbarGroup-Redact": "ریڈیکشن",
       "toolbarGroup-oe-Home": "گھر",
       "toolbarGroup-oe-Insert": "داخل کریں",
       "toolbarGroup-oe-Layout": "لے آؤٹ",
@@ -465,7 +465,7 @@
     },
     "layout": {
       "cover": "کور کا سامنا صفحہ",
-      "double": "ڈبل پیج",
+      "double": "ڈبل صفحہ",
       "single": "واحد صفحہ"
     },
     "mathSymbols": "ریاضی کی علامتیں۔",
@@ -484,7 +484,7 @@
     "pageTransition": {
       "continuous": "مسلسل صفحہ",
       "default": "صفحہ بہ صفحہ",
-      "reader": "قاری"
+      "reader": "ریڈر"
     },
     "print": {
       "all": "تمام",
@@ -494,7 +494,7 @@
       "view": "موجودہ منظر",
       "pageQuality": "پرنٹ کوالٹی",
       "qualityNormal": "نارمل",
-      "qualityHigh": "اعلی",
+      "qualityHigh": "اعلیٰ",
       "includeAnnotations": "تشریحات شامل کریں۔",
       "includeComments": "تبصرے شامل کریں۔",
       "printSettings": "پرنٹ کی ترتیبات",
@@ -507,14 +507,14 @@
       "date": "تاریخ"
     },
     "redaction": {
-      "markForRedaction": "ترمیم کے لیے نشان زد کریں۔"
+      "markForRedaction": "ریڈیکشن کے لیے نشان زد کریں"
     },
     "searchPanel": {
       "searchResults": "تلاش کے نتائج",
       "caseSensitive": "کیس حساس",
       "wholeWordOnly": "پورا لفظ",
       "wildcard": "وائلڈ کارڈ",
-      "replace": "بدل دیں۔",
+      "replace": "تبدیل کریں",
       "replaceAll": "سبھی کو تبدیل کریں۔",
       "replaceText": "متن کو تبدیل کریں۔",
       "replaceOptions": "متبادل اختیارات",
@@ -578,34 +578,34 @@
       "filterDocument": "دستاویز اور تبصرے کے پینل کو فلٹر کریں۔"
     },
     "state": {
-      "open": "کھلا",
-      "resolved": "حل شدہ",
-      "accepted": "قبول کر لیا",
-      "rejected": "مسترد",
-      "completed": "مکمل",
-      "cancelled": "منسوخ",
+      "open": "کھلا ہے",
+      "resolved": "حل ہو گیا",
+      "accepted": "قبول کر لی گئی",
+      "rejected": "مسترد کر دیا گیا",
+      "completed": "مکمل ہوا",
+      "cancelled": "منسوخ کر دیا گیا",
       "set": "اسٹیٹس سیٹ کریں:",
       "setBy": "کی طرف سے مقرر",
       "none": "کوئی نہیں۔",
       "marked": "نشان زد",
-      "unmarked": "نشان زدہ"
+      "unmarked": "غیر نشان زد"
     },
     "measurementOverlay": {
       "scale": "پیمانہ تناسب",
       "angle": "زاویہ",
       "distance": "فاصلہ",
       "perimeter": "پریمیٹر",
-      "area": "علاقہ",
+      "area": "رقبہ",
       "distanceMeasurement": "فاصلے کی پیمائش",
       "perimeterMeasurement": "دائرہ کی پیمائش",
       "arcMeasurement": "قوس کی پیمائش",
       "areaMeasurement": "رقبہ کی پیمائش",
       "countMeasurement": "گنتی کی پیمائش",
       "radius": "رداس",
-      "count": "شمار",
+      "count": "شمار کریں",
       "length": "لمبائی",
       "xAxis": "ایکس ایکسس",
-      "yAxis": "Y-Axis"
+      "yAxis": "Y محور"
     },
     "freeTextOption": {
       "autoSizeFont": "فونٹ کے سائز کو متحرک طور پر پیمانہ کریں۔"
@@ -618,31 +618,31 @@
     "measurement": {
       "scaleModal": {
         "calibrate": "کیلیبریٹ کریں۔",
-        "custom": "حسب ضرورت",
-        "fractionalUnits": "فریکشنل یونٹس",
+        "custom": "اپنی مرضی کے مطابق",
+        "fractionalUnits": "فرکشنل اکائیاں",
         "precision": "صحت سے متعلق",
         "preset": "پیش سیٹ",
         "paperUnits": "کاغذی اکائیاں",
-        "displayUnits": "ڈسپلے یونٹس",
+        "displayUnits": "ڈسپلے اکائیاں",
         "fractionUnitsTooltip": "فریکشن یونٹس صرف in اور ft-in پر لاگو ہوتے ہیں۔",
         "incorrectSyntax": "غلط ترکیب",
-        "units": "یونٹس"
+        "units": "اکائیاں"
       },
       "scaleOverlay": {
         "addNewScale": "نیا پیمانہ شامل کریں۔",
         "selectTwoPoints": "کیلیبریٹ کرنے کے لیے معلوم جہت کے دو پوائنٹس کو منتخب کریں۔",
         "inputKnowDimension": "کیلیبریٹ کرنے کے لیے معلوم جہت اور اکائیاں داخل کریں۔",
-        "multipleScales": "ایک سے زیادہ ترازو"
+        "multipleScales": "متعدد پیمانے"
       },
       "deleteScaleModal": {
-        "deleteScale": "اسکیل کو حذف کریں۔",
+        "deleteScale": "پیمانہ حذف کریں",
         "scaleIsOn-delete-info": "یہ پیمانہ فی الحال استعمال میں ہے۔",
         "page-delete-info": "صفحہ",
-        "appliedTo-delete-info": "اور لاگو کیا",
+        "appliedTo-delete-info": "اور اس پر لاگو ہوتا ہے",
         "measurement": "پیمائش",
-        "measurements": "پیمائش",
-        "deletionIs": "حذف کرنا ہے۔",
-        "irreversible": "ناقابل واپسی",
+        "measurements": "پیمائشیں",
+        "deletionIs": "حذف کرنا",
+        "irreversible": "ناقابل واپسی ہے۔",
         "willDeleteMeasurement": "اور متعلقہ پیمائش کو حذف کر دے گا۔",
         "confirmDelete": "کیا آپ واقعی اس پیمانے کو حذف کرنا چاہتے ہیں؟",
         "thisCantBeUndone": " اسے کالعدم نہیں کیا جا سکتا۔"
@@ -654,7 +654,7 @@
         "message": "کیا آپ واقعی منتخب کردہ مواد کو حذف کرنا چاہتے ہیں؟ اسے کالعدم نہیں کیا جا سکتا۔"
       },
       "digitalSign": {
-        "title": "انتباہی مہربند دستاویز",
+        "title": "تنبیہ: مہر بند دستاویز",
         "message": "اس دستاویز پر دستخط ہو چکے ہیں اور اسے تبدیل یا تبدیل نہیں کیا جا سکتا۔"
       }
     },
@@ -676,9 +676,9 @@
       "text": "متن کا سائز"
     },
     "shared": {
-      "sheetIndex": "چادر",
+      "sheetIndex": "شیٹ",
       "page": "صفحہ",
-      "precision": "صحت سے متعلق",
+      "precision": "درستگی",
       "enableSnapping": "پیمائش کے ٹولز کے لیے سنیپنگ کو فعال کریں۔"
     },
     "watermark": {
@@ -695,7 +695,7 @@
         "center": "مرکز",
         "topLeft": "اوپر بائیں",
         "topRight": "اوپر دائیں",
-        "topCenter": "ٹاپ سینٹر",
+        "topCenter": "اوپر درمیان",
         "bottomLeft": "نیچے بائیں",
         "bottomRight": "نیچے دائیں",
         "bottomCenter": "نیچے کا مرکز"
@@ -714,11 +714,11 @@
       "multiSelectPagesExample": "جیسے 1، 3، 5-10"
     },
     "thumbnailsControlOverlay": {
-      "move": "صفحات منتقل کریں۔"
+      "move": "صفحات کو منتقل کریں"
     },
     "richText": {
       "bold": "بولڈ",
-      "italic": "ترچھا",
+      "italic": "اٹالک",
       "underline": "انڈر لائن",
       "strikeout": "اسٹرائیک آؤٹ",
       "alignLeft": "متن کو بائیں طرف سیدھ کریں۔",
@@ -730,8 +730,8 @@
       "alignBottom": "نیچے سیدھ کریں۔"
     },
     "customStampModal": {
-      "modalName": "نیا ڈاک ٹکٹ بنائیں",
-      "stampText": "ڈاک ٹکٹ",
+      "modalName": "نئی مہر بنائیں",
+      "stampText": "مہر کا متن",
       "timestampText": "ٹائم اسٹیمپ کا متن",
       "Username": "صارف نام",
       "Date": "تاریخ",
@@ -743,22 +743,22 @@
       "year": "سال",
       "hour": "گھنٹہ",
       "minute": "منٹ",
-      "second": "دوسرا",
+      "second": "سیکنڈ",
       "textColor": "متن کا رنگ",
       "backgroundColor": "پس منظر کا رنگ",
       "dateToolTipLabel": "تاریخ کی شکل کے بارے میں مزید معلومات",
       "previewCustomStamp": "کا پیش نظارہ",
       "category": "زمرہ",
       "categoryInstructions": "ایک نئے زمرے کو نام دینے کے لیے ٹائپ کریں۔",
-      "customStamp": "اپنی مرضی کے ڈاک ٹکٹ"
+      "customStamp": "اپنی مرضی کی مہر"
     },
     "pageRedactModal": {
-      "addMark": "مارک شامل کریں۔",
+      "addMark": "نشان شامل کریں",
       "pageSelection": "صفحہ کا انتخاب",
       "current": "موجودہ صفحہ",
       "specify": "صفحات کی وضاحت کریں۔",
       "odd": "صرف عجیب صفحات",
-      "even": "یہاں تک کہ صرف صفحات"
+      "even": "صرف یکساں صفحات"
     },
     "lineStyleOptions": {
       "title": "انداز"
@@ -796,14 +796,14 @@
       "search": "تلاش کریں۔",
       "disableClearSearchOnPanelClose": "پینل بند پر صاف تلاش کو غیر فعال کریں۔",
       "disableClearSearchOnPanelCloseDesc": "جب صارف تلاش پینل کو بند کرتا ہے تو تلاش کے نتائج کو صاف کرنے کو غیر فعال کریں۔ غیر فعال ہونے پر، تلاش کے نتائج رکھے جاتے ہیں چاہے صارف تلاش پینل کو بند کر کے دوبارہ کھولے۔ نوٹ کریں، موبائل آلات کبھی بھی تلاش کے نتائج کو صاف نہیں کرتے ہیں چاہے یہ ترتیب فعال ہو۔ اس کی وجہ یہ ہے کہ دستاویز پر تلاش کے نتائج دیکھنے کے لیے پینل کو بند کرنے کی ضرورت ہے۔",
-      "pageManipulation": "صفحہ ہیرا پھیری",
+      "pageManipulation": "صفحہ کا انتظام",
       "disablePageDeletionConfirmationModal": "صفحہ حذف کرنے کی تصدیقی موڈل کو غیر فعال کریں۔",
       "disablePageDeletionConfirmationModalDesc": "تھمب نیل منظر سے کسی صفحہ کو حذف کرتے وقت تصدیقی موڈل کو غیر فعال کریں۔",
       "disableMultiselect": "ملٹی سلیکٹ کو غیر فعال کریں۔",
       "disableMultiselectDesc": "بائیں تھمب نیل پینل میں ملٹی سلیکٹ کو غیر فعال کریں۔",
       "miscellaneous": "متفرق",
       "keyboardShortcut": "کی بورڈ شارٹ کٹ",
-      "command": "حکم",
+      "command": "کمانڈ",
       "description": "تفصیل",
       "action": "ایکشن",
       "rotateDocumentClockwise": "دستاویز کو گھڑی کی سمت میں گھمائیں۔",
@@ -819,7 +819,7 @@
       "zoomOut": "زوم آؤٹ کریں۔",
       "setHeaderFocus": "ہیڈر پر فوکس سیٹ کرتا ہے۔",
       "fitScreenWidth": "دستاویز کو چھوٹی اسکرین (<640px) میں اسکرین کی چوڑائی پر فٹ کریں، بصورت دیگر اسے اس کے اصل سائز میں فٹ کریں۔",
-      "print": "پرنٹ",
+      "print": "پرنٹ کریں",
       "bookmarkOpenPanel": "صفحہ کو جلدی سے بک مارک کریں اور بک مارک پینل کھولیں۔",
       "goToPreviousPage": "پچھلے صفحے پر جائیں۔",
       "goToNextPage": "اگلے صفحے پر جائیں۔",
@@ -855,7 +855,7 @@
         "undoChange": "تشریح کی تبدیلی کو کالعدم کریں۔",
         "redoChange": "تشریحی تبدیلی کو دوبارہ کریں۔",
         "bold": "بولڈ",
-        "italic": "ترچھا",
+        "italic": "اٹالک",
         "underline": "انڈر لائن",
         "strikeout": "اسٹرائیک آؤٹ"
       },
@@ -881,7 +881,7 @@
         "right": "سیل سلیکشن باکس کو دائیں طرف منتقل کریں۔",
         "enter": "منتخب سیل میں ترمیم کریں۔",
         "tab": "سیل سلیکشن باکس کو دائیں طرف منتقل کریں۔",
-        "delete": "سیل ڈیٹا کو صاف کریں۔"
+        "delete": "سیل ڈیٹا صاف کریں"
       }
     },
     "cellBorderStyle": {
@@ -900,11 +900,11 @@
     "extractPage": {
       "title": "صفحہ نکالیں۔",
       "message": "کیا آپ واقعی منتخب کردہ صفحہ (صفحات) کو نکالنا چاہتے ہیں؟",
-      "confirmBtn": "نکالنا",
+      "confirmBtn": "نکالیں",
       "secondaryBtn": "نکالیں اور حذف کریں۔"
     },
     "redaction": {
-      "applyTile": "ریڈیکشن کا اطلاق کریں۔",
+      "applyTile": "ریڈیکشن کا اطلاق کریں",
       "applyMessage": "یہ کارروائی ترمیم کے لیے منتخب کردہ تمام آئٹمز کو مستقل طور پر ہٹا دے گی۔ اسے کالعدم نہیں کیا جا سکتا۔"
     },
     "deleteBookmark": {
@@ -912,7 +912,7 @@
       "message": "کیا آپ واقعی ان بک مارکس کو حذف کرنا چاہتے ہیں؟ آپ اس کارروائی کو کالعدم نہیں کر سکتے۔"
     },
     "deleteOutline": {
-      "title": "آؤٹ لائن کو حذف کریں؟",
+      "title": "خاکہ حذف کریں؟",
       "message": "کیا آپ واقعی ان خاکوں کو حذف کرنا چاہتے ہیں؟\n\nکسی خاکہ کو حذف کرنے سے جس میں اندر کی خاکہ موجود ہو، اس کے نتیجے میں پورا اندرونی ڈھانچہ حذف ہو جائے گا اور اگر ضرورت ہو تو اسے دوبارہ بنانا پڑے گا۔"
     },
     "selectPage": {
@@ -1084,7 +1084,7 @@
       "fieldValue": "پہلے سے طے شدہ قدر",
       "readOnly": "صرف پڑھیں",
       "multiSelect": "ملٹی سلیکٹ",
-      "required": "درکار ہے۔",
+      "required": "درکار ہے",
       "multiLine": "ملٹی لائن",
       "apply": "لگائیں",
       "cancel": "منسوخ کریں۔",
@@ -1095,13 +1095,13 @@
       "radioGroups": "ایک ہی فیلڈ کے نام والے ریڈیو بٹن ایک ہی گروپ میں شامل ہوں گے۔",
       "nameRequired": "فیلڈ کا نام درکار ہے۔",
       "fieldIndicator": "فیلڈ انڈیکیٹرز",
-      "documentFieldIndicator": "دستاویز کے فیلڈ انڈیکیٹرز",
+      "documentFieldIndicator": "دستاویزی فیلڈ انڈیکیٹرز",
       "includeFieldIndicator": "فیلڈ انڈیکیٹر شامل کریں۔",
       "indicatorPlaceHolders": {
         "TextFormField": "یہاں متن داخل کریں۔",
         "DatePickerFormField": "تاریخ منتخب کریں۔",
         "CheckBoxFormField": "چیک کریں۔",
-        "RadioButtonFormField": "بھرنا",
+        "RadioButtonFormField": "بھریں",
         "ListBoxFormField": "منتخب کریں۔",
         "ComboBoxFormField": "منتخب کریں۔",
         "SignatureFormField": {
@@ -1161,9 +1161,9 @@
     "title": "{{type}} پراپرٹیز",
     "header": {
       "documentIntegrity": "دستاویز کی سالمیت",
-      "identitiesTrust": "شناخت اور اعتماد",
+      "identitiesTrust": "شناخت اور ٹرسٹ",
       "generalErrors": "عمومی غلطیاں",
-      "digestStatus": "ڈائجسٹ کی حیثیت"
+      "digestStatus": "ڈائجسٹ اسٹیٹس"
     },
     "documentPermission": {
       "noChangesAllowed": "{{editor}} نے واضح کیا ہے کہ اس دستاویز میں کسی تبدیلی کی اجازت نہیں ہے۔",
@@ -1183,8 +1183,8 @@
     },
     "signerIdentity": {
       "preamble": "دستخط کرنے والے کی شناخت ہے۔ ",
-      "valid": "درست",
-      "unknown": "نامعلوم"
+      "valid": "درست۔",
+      "unknown": "نامعلوم۔"
     },
     "summaryBox": {
       "summary": "ڈیجیٹل {{type}} ہے {{status}}",
@@ -1192,15 +1192,15 @@
     }
   },
   "digitalSignatureVerification": {
-    "certifier": "تصدیق کرنا",
-    "certified": "تصدیق شدہ",
-    "Certified": "تصدیق شدہ",
+    "certifier": "سرٹیفائر",
+    "certified": "تصدیق کے بعد سے کوئی تبدیلی نہیں کی گئی",
+    "Certified": "مصدقہ",
     "Certification": "سرٹیفیکیشن",
     "signer": "دستخط کنندہ",
-    "signed": "دستخط شدہ",
+    "signed": "دستخط کے بعد سے کوئی تبدیلی نہیں کی گئی",
     "Signed": "دستخط شدہ",
     "Signature": "دستخط",
-    "by": "کی طرف سے",
+    "by": "بذریعہ",
     "on": "پر",
     "disallowedChange": "نامنظور تبدیلی: {{type}}, objnum: {{objnum}}",
     "unsignedSignatureField": "غیر دستخط شدہ دستخطی فیلڈ: {{fieldName}}",
@@ -1217,7 +1217,7 @@
       "permissionsVerificationDisabled": "اجازتوں کی تصدیق کو غیر فعال کر دیا گیا ہے۔",
       "hasAllowedChanges": "دستاویز میں ایسی تبدیلیاں ہیں جن کی اجازت دستخط کی اجازت کی ترتیبات سے ہوتی ہے۔",
       "invalidatedByDisallowedChanges": "دستاویز میں ایسی تبدیلیاں ہیں جن کی دستخط کی اجازت کی ترتیبات کے ذریعے اجازت نہیں دی گئی ہے۔",
-      "unmodified": "دستاویز کے بعد سے اس میں ترمیم نہیں کی گئی ہے۔",
+      "unmodified": "اس دستاویز میں",
       "unsupportedPermissionsFeatures": "غیر تعاون یافتہ اجازت کی خصوصیات کا سامنا کرنا پڑا۔"
     },
     "trustStatus": {
@@ -1260,7 +1260,7 @@
     },
     "verificationStatus": {
       "valid": "{{verificationType}} درست ہے۔",
-      "failed": "{{verificationType}} ناکام ہو گیا۔"
+      "failed": "{{verificationType}} کی تصدیق ناکام ہوگئی۔"
     }
   },
   "cropPopUp": {
@@ -1268,11 +1268,11 @@
     "allPages": "تمام",
     "singlePage": "موجودہ صفحہ",
     "multiPage": "صفحہ کی وضاحت کریں۔",
-    "cropDimensions": "فصل کے طول و عرض",
+    "cropDimensions": "کٹائی کے طول و عرض",
     "dimensionInput": {
-      "unitOfMeasurement": "یونٹ",
-      "autoTrim": "پیش سیٹس",
-      "autoTrimCustom": "حسب ضرورت"
+      "unitOfMeasurement": "اکائی",
+      "autoTrim": "پیش سیٹ",
+      "autoTrimCustom": "اپنی مرضی کے مطابق"
     },
     "cropModal": {
       "applyTitle": "فصل لگائیں؟",
@@ -1282,10 +1282,10 @@
     }
   },
   "snippingPopUp": {
-    "title": "سنپنگ ٹول",
+    "title": "سنیپنگ ٹول",
     "clipboard": "کلپ بورڈ پر کاپی کریں۔",
     "download": "ڈاؤن لوڈ کریں۔",
-    "cropAndRemove": "کٹائیں اور ہٹا دیں۔",
+    "cropAndRemove": "کٹائی اور ہٹا دیں",
     "snippingModal": {
       "applyTitle": "snipping لاگو کریں؟",
       "applyMessage": "یہ کارروائی مخصوص جگہ کو مستقل طور پر کاٹ دے گی اور دوسرے صفحات کو ہٹا دے گی۔ اسے کالعدم نہیں کیا جا سکتا۔",
@@ -1301,12 +1301,12 @@
     "noMarkedRedactions": "متن، علاقوں، صفحات کو نشان زد کرکے یا تلاش کرکے ترمیم کرنا شروع کریں۔",
     "redactionSearchPlaceholder": "کلیدی الفاظ یا پیٹرن کے ذریعے ترمیم کریں۔",
     "redactionCounter": "ریڈیکشن کے لیے نشان زد",
-    "clearMarked": "صاف",
-    "redactAllMarked": "تمام کو ریڈیکٹ کریں۔",
+    "clearMarked": "صاف کریں",
+    "redactAllMarked": "تمام کو ریڈیکٹ کریں",
     "redactionItems": "ریڈیکشن آئٹمز",
     "redactionItem": {
-      "regionRedaction": "خطے کی اصلاح",
-      "fullPageRedaction": "مکمل صفحہ ترمیم",
+      "regionRedaction": "علاقے کی ریڈیکشن",
+      "fullPageRedaction": "مکمل صفحہ ریڈیکشن",
       "fullVideoFrameRedaction": "ویڈیو ریڈیکشن",
       "audioRedaction": "آڈیو ریڈیکشن",
       "fullVideoFrameAndAudioRedaction": "ویڈیو اور آڈیو ریڈیکشن",
@@ -1620,7 +1620,7 @@
         "juniorLegal": "جونیئر قانونی",
         "custom": "حسب ضرورت"
       },
-      "units": "یونٹس"
+      "units": "اکائیاں"
     },
     "browse": "فائلوں کو براؤز کریں۔",
     "fileSelected": {
@@ -1639,20 +1639,20 @@
     "or": "یا",
     "browse": "فائلوں کو براؤز کریں۔",
     "startSync": "مطابقت پذیری شروع کریں۔",
-    "stopSync": "Sync بند کریں۔",
+    "stopSync": "ہم وقت سازی بند کریں",
     "closeDocument": "دستاویز بند کریں۔",
     "save": "دستاویز کو محفوظ کریں۔",
     "comparePanel": {
       "Find": "دستاویز میں تلاش کریں۔",
-      "changesList": "فہرست تبدیل کریں۔",
+      "changesList": "تبدیلیوں کی فہرست",
       "change": "تبدیلی",
       "old": "پرانا",
       "new": "نیا",
       "page": "صفحہ",
       "textContent": "متن کا مواد",
-      "delete": "حذف کریں",
-      "insert": "داخل کریں",
-      "edit": "ترمیم کریں"
+      "delete": "حذف",
+      "insert": "اندراج",
+      "edit": "ترمیم"
     }
   },
   "saveModal": {
@@ -1689,9 +1689,9 @@
       "tool": "ٹول",
       "textStyles": "ٹیکسٹ اسٹائلز",
       "currentColor": "موجودہ رنگ",
-      "customColors": "حسب ضرورت رنگ",
+      "customColors": "اپنی مرضی کے رنگ",
       "redactionTextLabel": "ٹیکسٹ لیبل شامل کریں۔",
-      "redactionMarkOutline": "آؤٹ لائن کو نشان زد کریں۔",
+      "redactionMarkOutline": "نشان کا کنارہ",
       "redactionFill": "ریڈیکشن کا رنگ",
       "redactionTextPlaceholder": "ٹیکسٹ لیبل داخل کریں۔",
       "contentEdit": "مواد میں ترمیم کریں۔",
@@ -1708,7 +1708,7 @@
     "noSharedToolStyle": "منتخب کردہ تشریحات کسی بھی اسٹائل کی خصوصیات کا اشتراک نہیں کرتی ہیں۔",
     "lineEnding": {
       "start": {
-        "dropdownLabel": "لائن اسٹارٹ"
+        "dropdownLabel": "لائن شروع"
       },
       "end": {
         "dropdownLabel": "لائن اینڈ"
@@ -1734,13 +1734,13 @@
     }
   },
   "rubberStampPanel": {
-    "header": "ڈاک ٹکٹ",
-    "standard": "معیاری ڈاک ٹکٹ",
+    "header": "مہریں",
+    "standard": "معیاری مہریں",
     "preset": "پیش سیٹ",
-    "custom": "حسب ضرورت",
+    "custom": "اپنی مرضی کے مطابق",
     "categories": "زمرہ جات",
-    "filter": "فلٹر",
-    "searchStamps": "ڈاک ٹکٹ تلاش کریں۔"
+    "filter": "فلٹر کریں",
+    "searchStamps": "مہریں تلاش کریں"
   },
   "colorPickerModal": {
     "modalTitle": "رنگ چنندہ"
@@ -1750,7 +1750,7 @@
       "topHeader": "ٹاپ ہیڈر",
       "leftHeader": "بائیں ہیڈر",
       "rightHeader": "دائیں ہیڈر",
-      "bottomHeader": "نیچے کا ہیڈر",
+      "bottomHeader": "نیچے ہیڈر",
       "documentContent": "دستاویزی مواد"
     },
     "label": "رسائی",

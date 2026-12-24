@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, fireEvent } from '@testing-library/react';
 import InlineCommentingPopup from './InlineCommentingPopup';
 import DataElements from 'src/constants/dataElement';
 
@@ -40,5 +40,43 @@ describe('InlineCommentingPopup', () => {
 
     const { nodeRef } = mockDraggable.mock.calls[0][0];
     expect(nodeRef.current).toBe(popupElement);
+  });
+
+  describe('keyboard', () => {
+    const renderPopup = (closeAndReset) => {
+      const { container } = render(
+        <TestInlineCommentingPopup
+          isMobile={false}
+          isUndraggable
+          isNotesPanelClosed
+          position={{}}
+          closeAndReset={closeAndReset}
+          commentingAnnotation={{}}
+          contextValue={{}}
+          annotationForAttachment=""
+          addAttachments={() => {}}
+        />
+      );
+      return container.querySelector(`[data-element="${DataElements.INLINE_COMMENT_POPUP}"]`);
+    };
+
+    it('should close the popup when Escape is pressed inside it', () => {
+      const closeAndReset = jest.fn();
+      const popupElement = renderPopup(closeAndReset);
+
+      fireEvent.keyDown(popupElement, { key: 'Escape' });
+
+      expect(closeAndReset).toHaveBeenCalledTimes(1);
+    });
+
+    it('should stay open when a key other than Escape is pressed inside it', () => {
+      const closeAndReset = jest.fn();
+      const popupElement = renderPopup(closeAndReset);
+
+      fireEvent.keyDown(popupElement, { key: 'Enter' });
+      fireEvent.keyDown(popupElement, { key: 'Tab' });
+
+      expect(closeAndReset).not.toHaveBeenCalled();
+    });
   });
 });

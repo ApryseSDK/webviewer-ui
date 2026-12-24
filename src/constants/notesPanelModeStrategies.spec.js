@@ -1,7 +1,7 @@
 import core from 'core';
 import { getNotesPanelModeStrategies, NotesPanelMode } from 'constants/notesPanelModeStrategies';
-import { OfficeEditorEditMode } from 'constants/officeEditor';
-import { SpreadsheetEditorEditMode } from 'constants/spreadsheetEditor';
+import { OfficeEditorEditMode, OFFICE_EDITOR_COMMENT_KEY, OFFICE_EDITOR_TRACKED_CHANGE_KEY } from 'constants/officeEditor';
+import { SpreadsheetEditorEditMode, SPREADSHEET_THREAD_ID_KEY } from 'constants/spreadsheetEditor';
 import DataElements from 'constants/dataElement';
 import {
   BASE_SORT_STRATEGIES,
@@ -9,6 +9,19 @@ import {
   OFFICE_EDITOR_SORT_STRATEGIES,
   SPREADSHEET_EDITOR_SORT_STRATEGIES,
 } from 'constants/sortStrategies';
+
+const createTaggedAnnotation = (Type, customDataKey) => {
+  const annotation = new Type();
+  annotation.setCustomData(customDataKey, '1');
+  return annotation;
+};
+
+const annotationFactories = {
+  officeComment: () => createTaggedAnnotation(window.Core.Annotations.StickyAnnotation, OFFICE_EDITOR_COMMENT_KEY),
+  trackedChange: () => createTaggedAnnotation(window.Core.Annotations.TextHighlightAnnotation, OFFICE_EDITOR_TRACKED_CHANGE_KEY),
+  spreadsheetComment: () => createTaggedAnnotation(window.Core.Annotations.StickyAnnotation, SPREADSHEET_THREAD_ID_KEY),
+  plain: () => new window.Core.Annotations.FreeTextAnnotation(),
+};
 
 describe('notesPanelModeStrategies', () => {
   const strategies = getNotesPanelModeStrategies();
@@ -363,6 +376,52 @@ describe('notesPanelModeStrategies', () => {
       const a = defaultStrategy.getSortStrategyKeys({ isAnnotationNumberingEnabled: true });
       const b = defaultStrategy.getSortStrategyKeys({ isAnnotationNumberingEnabled: true });
       expect(a).toBe(b);
+    });
+
+    it('should include custom strategies added via addSortStrategy in every mode', () => {
+      jest.isolateModules(() => {
+        const { addSortStrategy } = require('constants/sortStrategies');
+        const { getNotesPanelModeStrategies } = require('constants/notesPanelModeStrategies');
+        addSortStrategy({ name: 'myCustom', getSortedNotes: (n) => n, shouldRenderSeparator: () => false, getSeparatorContent: () => '' });
+        addSortStrategy({ name: 'myCustom', getSortedNotes: (n) => n }); // re-adding must not duplicate
+        addSortStrategy({ name: NotesPanelSortStrategy.AUTHOR, getSortedNotes: (n) => n }); // overriding a built-in must not duplicate
+
+        const isolatedDefault = getNotesPanelModeStrategies()[NotesPanelMode.DEFAULT];
+        const keys = isolatedDefault.getSortStrategyKeys();
+        expect(keys).toEqual([...BASE_SORT_STRATEGIES, 'myCustom']);
+        expect(isolatedDefault.getSortStrategyKeys()).toBe(keys);
+        expect(getNotesPanelModeStrategies()[NotesPanelMode.OFFICE_EDITOR].getSortStrategyKeys())
+          .toEqual([...OFFICE_EDITOR_SORT_STRATEGIES, 'myCustom']);
+        expect(getNotesPanelModeStrategies()[NotesPanelMode.SPREADSHEET].getSortStrategyKeys())
+          .toEqual([...SPREADSHEET_EDITOR_SORT_STRATEGIES, 'myCustom']);
+      });
+    });
+  });
+
+  describe('isAnnotationKeyEligible', () => {
+    const { NOTES_PANEL, OFFICE_EDITOR_COMMENT_PANEL, OFFICE_EDITOR_REVIEW_PANEL } = DataElements;
+
+    it.each([NotesPanelMode.DEFAULT, NotesPanelMode.SPREADSHEET])('should accept every annotation key in %s mode', (mode) => {
+      const { isAnnotationKeyEligible } = strategies[mode];
+
+      Object.values(annotationFactories).forEach((createAnnotation) => {
+        expect(isAnnotationKeyEligible({ annotation: createAnnotation(), dataElement: NOTES_PANEL })).toBe(true);
+      });
+    });
+
+    it.each([
+      { description: 'an Office comment in the comment panel', annotation: 'officeComment', dataElement: OFFICE_EDITOR_COMMENT_PANEL, expected: true },
+      { description: 'a tracked change in the comment panel', annotation: 'trackedChange', dataElement: OFFICE_EDITOR_COMMENT_PANEL, expected: false },
+      { description: 'a tracked change in the review panel', annotation: 'trackedChange', dataElement: OFFICE_EDITOR_REVIEW_PANEL, expected: true },
+      { description: 'an Office comment in the review panel', annotation: 'officeComment', dataElement: OFFICE_EDITOR_REVIEW_PANEL, expected: false },
+      { description: 'a plain annotation in the comment panel', annotation: 'plain', dataElement: OFFICE_EDITOR_COMMENT_PANEL, expected: false },
+      { description: 'a plain annotation in the review panel', annotation: 'plain', dataElement: OFFICE_EDITOR_REVIEW_PANEL, expected: false },
+      { description: 'an Office comment in the default notes panel', annotation: 'officeComment', dataElement: NOTES_PANEL, expected: false },
+      { description: 'a tracked change when no dataElement is given', annotation: 'trackedChange', dataElement: undefined, expected: false },
+    ])('should return $expected in office editor mode for $description', ({ annotation, dataElement, expected }) => {
+      const { isAnnotationKeyEligible } = strategies[NotesPanelMode.OFFICE_EDITOR];
+
+      expect(isAnnotationKeyEligible({ annotation: annotationFactories[annotation](), dataElement })).toBe(expected);
     });
   });
 });
